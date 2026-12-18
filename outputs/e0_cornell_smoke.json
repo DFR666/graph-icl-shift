@@ -1,0 +1,15 @@
+{
+ "dataset": "WebKB-Cornell",
+ "nodes": 183,
+ "edges": 740,
+ "features": 1703,
+ "classes": 5,
+ "context_size": 91,
+ "query_size": 92,
+ "accuracy": 0.8152173757553101,
+ "load_seconds": 0.39,
+ "predict_seconds": 8.75,
+ "device": "cpu",
+ "seed": 42,
+ "note": "50/50 stratified context/query split; README demo reports 81.52% for Ephris on Cornell"
+}

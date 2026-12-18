@@ -1,0 +1,12 @@
+[
+ {"tag": "g1_graph_icl", "query": "graph in-context learning", "rows": 20},
+ {"tag": "g1_graph_icl_learner", "query": "graph in-context learner pretrained", "rows": 20},
+ {"tag": "g2_graph_icl_theory", "query": "graph in-context learning theory analysis", "rows": 15},
+ {"tag": "g2_graph_icl_ood", "query": "graph in-context learning distribution shift", "rows": 15},
+ {"tag": "g2_graph_icl_budget", "query": "graph in-context learning label budget context selection", "rows": 15},
+ {"tag": "g2_graph_prompt", "query": "graph prompt learning pretrained model", "rows": 18},
+ {"tag": "g2_graph_fewshot_ptm", "query": "graph few-shot learning pre-trained transfer", "rows": 18},
+ {"tag": "g3_graph_fm_bench", "query": "graph foundation model benchmark evaluation", "rows": 18},
+ {"tag": "g3_graphland", "query": "GraphLand graph benchmark", "rows": 12},
+ {"tag": "g3_node_bench", "query": "node classification benchmark pretrained model in-context", "rows": 15}
+]

@@ -1,0 +1,209 @@
+{
+ "definition": "structure_gain_pp = 100*(Ephris - MLP) under homophily rewiring; discriminant_abs = |C*h - 1|/(C - 1)",
+ "table": [
+  {
+   "dataset": "cora",
+   "level": "h0.2",
+   "n_classes": 7,
+   "edge_homophily": 0.2099,
+   "discriminant_abs": 0.0782,
+   "ephris_acc": 77.05,
+   "mlp_acc": 75.62,
+   "structure_gain_pp": 1.43
+  },
+  {
+   "dataset": "cora",
+   "level": "h0.3",
+   "n_classes": 7,
+   "edge_homophily": 0.31,
+   "discriminant_abs": 0.195,
+   "ephris_acc": 77.37,
+   "mlp_acc": 75.62,
+   "structure_gain_pp": 1.75
+  },
+  {
+   "dataset": "cora",
+   "level": "h0.5",
+   "n_classes": 7,
+   "edge_homophily": 0.5099,
+   "discriminant_abs": 0.4282,
+   "ephris_acc": 81.75,
+   "mlp_acc": 75.62,
+   "structure_gain_pp": 6.13
+  },
+  {
+   "dataset": "cora",
+   "level": "h0.7",
+   "n_classes": 7,
+   "edge_homophily": 0.7097,
+   "discriminant_abs": 0.6614,
+   "ephris_acc": 86.35,
+   "mlp_acc": 75.62,
+   "structure_gain_pp": 10.73
+  },
+  {
+   "dataset": "cornell",
+   "level": "h0.2",
+   "n_classes": 5,
+   "edge_homophily": 0.1913,
+   "discriminant_abs": 0.0108,
+   "ephris_acc": 80.07,
+   "mlp_acc": 75.72,
+   "structure_gain_pp": 4.35
+  },
+  {
+   "dataset": "cornell",
+   "level": "h0.3",
+   "n_classes": 5,
+   "edge_homophily": 0.2924,
+   "discriminant_abs": 0.1155,
+   "ephris_acc": 80.43,
+   "mlp_acc": 75.72,
+   "structure_gain_pp": 4.71
+  },
+  {
+   "dataset": "cornell",
+   "level": "h0.5",
+   "n_classes": 5,
+   "edge_homophily": 0.491,
+   "discriminant_abs": 0.3637,
+   "ephris_acc": 82.97,
+   "mlp_acc": 75.72,
+   "structure_gain_pp": 7.25
+  },
+  {
+   "dataset": "cornell",
+   "level": "h0.7",
+   "n_classes": 5,
+   "edge_homophily": 0.6931,
+   "discriminant_abs": 0.6164,
+   "ephris_acc": 91.3,
+   "mlp_acc": 75.72,
+   "structure_gain_pp": 15.58
+  },
+  {
+   "dataset": "texas",
+   "level": "h0.2",
+   "n_classes": 5,
+   "edge_homophily": 0.1935,
+   "discriminant_abs": 0.0081,
+   "ephris_acc": 84.78,
+   "mlp_acc": 77.17,
+   "structure_gain_pp": 7.61
+  },
+  {
+   "dataset": "texas",
+   "level": "h0.3",
+   "n_classes": 5,
+   "edge_homophily": 0.2903,
+   "discriminant_abs": 0.1129,
+   "ephris_acc": 85.51,
+   "mlp_acc": 77.17,
+   "structure_gain_pp": 8.33
+  },
+  {
+   "dataset": "texas",
+   "level": "h0.5",
+   "n_classes": 5,
+   "edge_homophily": 0.491,
+   "discriminant_abs": 0.3638,
+   "ephris_acc": 88.04,
+   "mlp_acc": 77.17,
+   "structure_gain_pp": 10.87
+  },
+  {
+   "dataset": "texas",
+   "level": "h0.7",
+   "n_classes": 5,
+   "edge_homophily": 0.6882,
+   "discriminant_abs": 0.6102,
+   "ephris_acc": 93.84,
+   "mlp_acc": 77.17,
+   "structure_gain_pp": 16.67
+  },
+  {
+   "dataset": "wisconsin",
+   "level": "h0.2",
+   "n_classes": 5,
+   "edge_homophily": 0.1911,
+   "discriminant_abs": 0.0111,
+   "ephris_acc": 89.95,
+   "mlp_acc": 83.6,
+   "structure_gain_pp": 6.35
+  },
+  {
+   "dataset": "wisconsin",
+   "level": "h0.3",
+   "n_classes": 5,
+   "edge_homophily": 0.2911,
+   "discriminant_abs": 0.1139,
+   "ephris_acc": 90.48,
+   "mlp_acc": 83.6,
+   "structure_gain_pp": 6.88
+  },
+  {
+   "dataset": "wisconsin",
+   "level": "h0.5",
+   "n_classes": 5,
+   "edge_homophily": 0.4911,
+   "discriminant_abs": 0.3639,
+   "ephris_acc": 90.21,
+   "mlp_acc": 83.6,
+   "structure_gain_pp": 6.61
+  },
+  {
+   "dataset": "wisconsin",
+   "level": "h0.7",
+   "n_classes": 5,
+   "edge_homophily": 0.6911,
+   "discriminant_abs": 0.6139,
+   "ephris_acc": 94.71,
+   "mlp_acc": 83.6,
+   "structure_gain_pp": 11.11
+  },
+  {
+   "dataset": "reed98",
+   "level": "h0.2",
+   "n_classes": 2,
+   "edge_homophily": 0.21,
+   "discriminant_abs": 0.5801,
+   "ephris_acc": 95.61,
+   "mlp_acc": 60.89,
+   "structure_gain_pp": 34.72
+  },
+  {
+   "dataset": "reed98",
+   "level": "h0.3",
+   "n_classes": 2,
+   "edge_homophily": 0.31,
+   "discriminant_abs": 0.3801,
+   "ephris_acc": 85.84,
+   "mlp_acc": 60.89,
+   "structure_gain_pp": 24.94
+  },
+  {
+   "dataset": "reed98",
+   "level": "h0.5",
+   "n_classes": 2,
+   "edge_homophily": 0.49,
+   "discriminant_abs": 0.02,
+   "ephris_acc": 70.21,
+   "mlp_acc": 60.89,
+   "structure_gain_pp": 9.31
+  },
+  {
+   "dataset": "reed98",
+   "level": "h0.7",
+   "n_classes": 2,
+   "edge_homophily": 0.69,
+   "discriminant_abs": 0.3801,
+   "ephris_acc": 98.69,
+   "mlp_acc": 60.89,
+   "structure_gain_pp": 37.8
+  }
+ ],
+ "pooled_pearson": 0.498,
+ "within_dataset_demeaned_pearson": 0.749,
+ "within_dataset_demeaned_spearman": 0.83,
+ "n_cells": 20
+}

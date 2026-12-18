@@ -1,0 +1,58 @@
+[
+ {
+  "dataset": "WebKB-Cornell",
+  "nodes": 183,
+  "edges": 740,
+  "features": 1703,
+  "classes": 5,
+  "context_size": 91,
+  "query_size": 92,
+  "accuracy": 0.8152173757553101,
+  "predict_seconds": 8.84,
+  "device": "cpu",
+  "seed": 42,
+  "total_seconds": 9.23
+ },
+ {
+  "dataset": "WebKB-Texas",
+  "nodes": 183,
+  "edges": 757,
+  "features": 1703,
+  "classes": 5,
+  "context_size": 91,
+  "query_size": 92,
+  "accuracy": 0.8695651888847351,
+  "predict_seconds": 8.45,
+  "device": "cpu",
+  "seed": 42,
+  "total_seconds": 54.77
+ },
+ {
+  "dataset": "WebKB-Wisconsin",
+  "nodes": 251,
+  "edges": 1167,
+  "features": 1703,
+  "classes": 5,
+  "context_size": 125,
+  "query_size": 126,
+  "accuracy": 0.9047619104385376,
+  "predict_seconds": 10.6,
+  "device": "cpu",
+  "seed": 42,
+  "total_seconds": 45.34
+ },
+ {
+  "dataset": "LINKX-Reed98",
+  "nodes": 962,
+  "edges": 38586,
+  "features": 745,
+  "classes": 2,
+  "context_size": 432,
+  "query_size": 433,
+  "accuracy": 0.6605080962181091,
+  "predict_seconds": 20.03,
+  "device": "cpu",
+  "seed": 42,
+  "total_seconds": 30.16
+ }
+]

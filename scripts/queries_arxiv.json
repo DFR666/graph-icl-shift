@@ -1,0 +1,12 @@
+[
+ {"tag": "a1_graph_icl_exact", "query": "abs:\"graph in-context learning\"", "max": 30, "min_date": "2024-01-01"},
+ {"tag": "a1_graph_incontext", "query": "abs:\"graph in-context\"", "max": 30, "min_date": "2024-01-01"},
+ {"tag": "a2_graph_fm", "query": "abs:\"graph foundation model\"", "max": 30, "min_date": "2024-01-01"},
+ {"tag": "a2_graph_icl_theory", "query": "abs:\"graph\" AND abs:\"in-context learning\" AND abs:\"theory\"", "max": 20, "min_date": "2024-01-01"},
+ {"tag": "a2_graph_icl_ood", "query": "abs:\"graph\" AND abs:\"in-context learning\" AND abs:\"out-of-distribution\"", "max": 20, "min_date": "2024-01-01"},
+ {"tag": "a2_graph_icl_shift", "query": "abs:\"graph\" AND abs:\"in-context learning\" AND abs:\"distribution shift\"", "max": 20, "min_date": "2024-01-01"},
+ {"tag": "a2_graph_icl_label", "query": "abs:\"graph\" AND abs:\"in-context learning\" AND abs:\"label\"", "max": 25, "min_date": "2024-01-01"},
+ {"tag": "a3_graph_icl_node", "query": "abs:\"in-context learning\" AND abs:\"node classification\"", "max": 25, "min_date": "2024-01-01"},
+ {"tag": "a3_graphland", "query": "abs:\"GraphLand\"", "max": 15, "min_date": "2024-01-01"},
+ {"tag": "a3_graph_fewshot_icl", "query": "abs:\"graph\" AND abs:\"few-shot\" AND abs:\"in-context\"", "max": 20, "min_date": "2024-01-01"}
+]

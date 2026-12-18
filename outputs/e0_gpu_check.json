@@ -1,0 +1,24 @@
+[
+ {
+  "dataset": "WebKB-Cornell",
+  "device": "cuda:0",
+  "nodes": 183,
+  "features": 1703,
+  "classes": 5,
+  "accuracy": 0.8152173757553101,
+  "seconds": 2.12,
+  "torch": "2.14.1+cu126",
+  "cuda_build": "12.6"
+ },
+ {
+  "dataset": "Planetoid-Cora",
+  "device": "cuda:0",
+  "nodes": 2708,
+  "features": 1433,
+  "classes": 7,
+  "accuracy": 0.8922508955001831,
+  "seconds": 10.77,
+  "torch": "2.14.1+cu126",
+  "cuda_build": "12.6"
+ }
+]

@@ -1,0 +1,8 @@
+# E0 pinned environment (Python 3.13, Windows, CPU)
+# torch: pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cpu
+torch==2.11.0
+torch-geometric==2.8.0
+numpy==2.5.5
+scipy==1.18.1
+huggingface-hub==1.20.1
+ephris==1.0.1
