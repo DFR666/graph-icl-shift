@@ -1,0 +1,465 @@
+{
+ "prop1": [
+  {
+   "C": 2,
+   "h": 0.1,
+   "alpha": -0.8,
+   "cos_analytic": -1.0,
+   "cos_mc": -1.0,
+   "norm_ratio_mc": 0.7997,
+   "abs_alpha": 0.8
+  },
+  {
+   "C": 2,
+   "h": 0.2,
+   "alpha": -0.6,
+   "cos_analytic": -1.0,
+   "cos_mc": -1.0,
+   "norm_ratio_mc": 0.5957,
+   "abs_alpha": 0.6
+  },
+  {
+   "C": 2,
+   "h": 0.5,
+   "alpha": 0.0,
+   "cos_analytic": null,
+   "cos_mc": null,
+   "norm_ratio_mc": 0.0037,
+   "abs_alpha": 0.0
+  },
+  {
+   "C": 2,
+   "h": 0.5,
+   "alpha": 0.0,
+   "cos_analytic": null,
+   "cos_mc": null,
+   "norm_ratio_mc": 0.0026,
+   "abs_alpha": 0.0
+  },
+  {
+   "C": 2,
+   "h": 0.7,
+   "alpha": 0.4,
+   "cos_analytic": 1.0,
+   "cos_mc": 1.0,
+   "norm_ratio_mc": 0.4058,
+   "abs_alpha": 0.4
+  },
+  {
+   "C": 2,
+   "h": 0.9,
+   "alpha": 0.8,
+   "cos_analytic": 1.0,
+   "cos_mc": 1.0,
+   "norm_ratio_mc": 0.7972,
+   "abs_alpha": 0.8
+  },
+  {
+   "C": 3,
+   "h": 0.1,
+   "alpha": -0.35,
+   "cos_analytic": -1.0,
+   "cos_mc": -1.0,
+   "norm_ratio_mc": 0.3512,
+   "abs_alpha": 0.35
+  },
+  {
+   "C": 3,
+   "h": 0.2,
+   "alpha": -0.2,
+   "cos_analytic": -1.0,
+   "cos_mc": -1.0,
+   "norm_ratio_mc": 0.202,
+   "abs_alpha": 0.2
+  },
+  {
+   "C": 3,
+   "h": 0.3333,
+   "alpha": 0.0,
+   "cos_analytic": null,
+   "cos_mc": null,
+   "norm_ratio_mc": 0.0023,
+   "abs_alpha": 0.0
+  },
+  {
+   "C": 3,
+   "h": 0.5,
+   "alpha": 0.25,
+   "cos_analytic": 1.0,
+   "cos_mc": 0.9999,
+   "norm_ratio_mc": 0.2488,
+   "abs_alpha": 0.25
+  },
+  {
+   "C": 3,
+   "h": 0.7,
+   "alpha": 0.55,
+   "cos_analytic": 1.0,
+   "cos_mc": 1.0,
+   "norm_ratio_mc": 0.5494,
+   "abs_alpha": 0.55
+  },
+  {
+   "C": 3,
+   "h": 0.9,
+   "alpha": 0.85,
+   "cos_analytic": 1.0,
+   "cos_mc": 1.0,
+   "norm_ratio_mc": 0.8486,
+   "abs_alpha": 0.85
+  },
+  {
+   "C": 5,
+   "h": 0.1,
+   "alpha": -0.125,
+   "cos_analytic": -1.0,
+   "cos_mc": -0.9996,
+   "norm_ratio_mc": 0.1243,
+   "abs_alpha": 0.125
+  },
+  {
+   "C": 5,
+   "h": 0.2,
+   "alpha": 0.0,
+   "cos_analytic": null,
+   "cos_mc": null,
+   "norm_ratio_mc": 0.0026,
+   "abs_alpha": 0.0
+  },
+  {
+   "C": 5,
+   "h": 0.2,
+   "alpha": 0.0,
+   "cos_analytic": null,
+   "cos_mc": null,
+   "norm_ratio_mc": 0.0036,
+   "abs_alpha": 0.0
+  },
+  {
+   "C": 5,
+   "h": 0.5,
+   "alpha": 0.375,
+   "cos_analytic": 1.0,
+   "cos_mc": 1.0,
+   "norm_ratio_mc": 0.3749,
+   "abs_alpha": 0.375
+  },
+  {
+   "C": 5,
+   "h": 0.7,
+   "alpha": 0.625,
+   "cos_analytic": 1.0,
+   "cos_mc": 1.0,
+   "norm_ratio_mc": 0.6245,
+   "abs_alpha": 0.625
+  },
+  {
+   "C": 5,
+   "h": 0.9,
+   "alpha": 0.875,
+   "cos_analytic": 1.0,
+   "cos_mc": 1.0,
+   "norm_ratio_mc": 0.8755,
+   "abs_alpha": 0.875
+  }
+ ],
+ "prop2": [
+  {
+   "C": 2,
+   "h": 0.05,
+   "alpha": -0.9,
+   "abs_alpha": 0.9,
+   "bayes_acc": 0.9803,
+   "feat_only_acc": 0.841,
+   "gain": 0.1393
+  },
+  {
+   "C": 2,
+   "h": 0.1,
+   "alpha": -0.8,
+   "abs_alpha": 0.8,
+   "bayes_acc": 0.9706,
+   "feat_only_acc": 0.841,
+   "gain": 0.1296
+  },
+  {
+   "C": 2,
+   "h": 0.2,
+   "alpha": -0.6,
+   "abs_alpha": 0.6,
+   "bayes_acc": 0.9407,
+   "feat_only_acc": 0.841,
+   "gain": 0.0997
+  },
+  {
+   "C": 2,
+   "h": 0.3,
+   "alpha": -0.4,
+   "abs_alpha": 0.4,
+   "bayes_acc": 0.8995,
+   "feat_only_acc": 0.841,
+   "gain": 0.0585
+  },
+  {
+   "C": 2,
+   "h": 0.4,
+   "alpha": -0.2,
+   "abs_alpha": 0.2,
+   "bayes_acc": 0.8595,
+   "feat_only_acc": 0.841,
+   "gain": 0.0185
+  },
+  {
+   "C": 2,
+   "h": 0.5,
+   "alpha": 0.0,
+   "abs_alpha": 0.0,
+   "bayes_acc": 0.8408,
+   "feat_only_acc": 0.841,
+   "gain": -0.0002
+  },
+  {
+   "C": 2,
+   "h": 0.6,
+   "alpha": 0.2,
+   "abs_alpha": 0.2,
+   "bayes_acc": 0.8592,
+   "feat_only_acc": 0.841,
+   "gain": 0.0182
+  },
+  {
+   "C": 2,
+   "h": 0.7,
+   "alpha": 0.4,
+   "abs_alpha": 0.4,
+   "bayes_acc": 0.9001,
+   "feat_only_acc": 0.841,
+   "gain": 0.0591
+  },
+  {
+   "C": 2,
+   "h": 0.8,
+   "alpha": 0.6,
+   "abs_alpha": 0.6,
+   "bayes_acc": 0.9408,
+   "feat_only_acc": 0.841,
+   "gain": 0.0998
+  },
+  {
+   "C": 2,
+   "h": 0.9,
+   "alpha": 0.8,
+   "abs_alpha": 0.8,
+   "bayes_acc": 0.9702,
+   "feat_only_acc": 0.841,
+   "gain": 0.1292
+  },
+  {
+   "C": 2,
+   "h": 0.95,
+   "alpha": 0.9,
+   "abs_alpha": 0.9,
+   "bayes_acc": 0.9804,
+   "feat_only_acc": 0.841,
+   "gain": 0.1394
+  },
+  {
+   "C": 3,
+   "h": 0.05,
+   "alpha": -0.425,
+   "abs_alpha": 0.425,
+   "bayes_acc": 0.7911,
+   "feat_only_acc": 0.6959,
+   "gain": 0.0952
+  },
+  {
+   "C": 3,
+   "h": 0.1,
+   "alpha": -0.35,
+   "abs_alpha": 0.35,
+   "bayes_acc": 0.7639,
+   "feat_only_acc": 0.6959,
+   "gain": 0.068
+  },
+  {
+   "C": 3,
+   "h": 0.2,
+   "alpha": -0.2,
+   "abs_alpha": 0.2,
+   "bayes_acc": 0.7218,
+   "feat_only_acc": 0.6959,
+   "gain": 0.0259
+  },
+  {
+   "C": 3,
+   "h": 0.3,
+   "alpha": -0.05,
+   "abs_alpha": 0.05,
+   "bayes_acc": 0.6977,
+   "feat_only_acc": 0.6959,
+   "gain": 0.0018
+  },
+  {
+   "C": 3,
+   "h": 0.4,
+   "alpha": 0.1,
+   "abs_alpha": 0.1,
+   "bayes_acc": 0.7028,
+   "feat_only_acc": 0.6959,
+   "gain": 0.007
+  },
+  {
+   "C": 3,
+   "h": 0.5,
+   "alpha": 0.25,
+   "abs_alpha": 0.25,
+   "bayes_acc": 0.7348,
+   "feat_only_acc": 0.6959,
+   "gain": 0.0389
+  },
+  {
+   "C": 3,
+   "h": 0.6,
+   "alpha": 0.4,
+   "abs_alpha": 0.4,
+   "bayes_acc": 0.7817,
+   "feat_only_acc": 0.6959,
+   "gain": 0.0858
+  },
+  {
+   "C": 3,
+   "h": 0.7,
+   "alpha": 0.55,
+   "abs_alpha": 0.55,
+   "bayes_acc": 0.8338,
+   "feat_only_acc": 0.6959,
+   "gain": 0.1379
+  },
+  {
+   "C": 3,
+   "h": 0.8,
+   "alpha": 0.7,
+   "abs_alpha": 0.7,
+   "bayes_acc": 0.8828,
+   "feat_only_acc": 0.6959,
+   "gain": 0.1869
+  },
+  {
+   "C": 3,
+   "h": 0.9,
+   "alpha": 0.85,
+   "abs_alpha": 0.85,
+   "bayes_acc": 0.9224,
+   "feat_only_acc": 0.6959,
+   "gain": 0.2265
+  },
+  {
+   "C": 3,
+   "h": 0.95,
+   "alpha": 0.925,
+   "abs_alpha": 0.925,
+   "bayes_acc": 0.9386,
+   "feat_only_acc": 0.6959,
+   "gain": 0.2428
+  },
+  {
+   "C": 5,
+   "h": 0.05,
+   "alpha": -0.1875,
+   "abs_alpha": 0.1875,
+   "bayes_acc": 0.5568,
+   "feat_only_acc": 0.5308,
+   "gain": 0.0259
+  },
+  {
+   "C": 5,
+   "h": 0.1,
+   "alpha": -0.125,
+   "abs_alpha": 0.125,
+   "bayes_acc": 0.5435,
+   "feat_only_acc": 0.5308,
+   "gain": 0.0126
+  },
+  {
+   "C": 5,
+   "h": 0.2,
+   "alpha": 0.0,
+   "abs_alpha": 0.0,
+   "bayes_acc": 0.5319,
+   "feat_only_acc": 0.5308,
+   "gain": 0.0011
+  },
+  {
+   "C": 5,
+   "h": 0.3,
+   "alpha": 0.125,
+   "abs_alpha": 0.125,
+   "bayes_acc": 0.5428,
+   "feat_only_acc": 0.5308,
+   "gain": 0.0119
+  },
+  {
+   "C": 5,
+   "h": 0.4,
+   "alpha": 0.25,
+   "abs_alpha": 0.25,
+   "bayes_acc": 0.5759,
+   "feat_only_acc": 0.5308,
+   "gain": 0.045
+  },
+  {
+   "C": 5,
+   "h": 0.5,
+   "alpha": 0.375,
+   "abs_alpha": 0.375,
+   "bayes_acc": 0.6216,
+   "feat_only_acc": 0.5308,
+   "gain": 0.0907
+  },
+  {
+   "C": 5,
+   "h": 0.6,
+   "alpha": 0.5,
+   "abs_alpha": 0.5,
+   "bayes_acc": 0.677,
+   "feat_only_acc": 0.5308,
+   "gain": 0.1461
+  },
+  {
+   "C": 5,
+   "h": 0.7,
+   "alpha": 0.625,
+   "abs_alpha": 0.625,
+   "bayes_acc": 0.7349,
+   "feat_only_acc": 0.5308,
+   "gain": 0.204
+  },
+  {
+   "C": 5,
+   "h": 0.8,
+   "alpha": 0.75,
+   "abs_alpha": 0.75,
+   "bayes_acc": 0.792,
+   "feat_only_acc": 0.5308,
+   "gain": 0.2612
+  },
+  {
+   "C": 5,
+   "h": 0.9,
+   "alpha": 0.875,
+   "abs_alpha": 0.875,
+   "bayes_acc": 0.8416,
+   "feat_only_acc": 0.5308,
+   "gain": 0.3108
+  },
+  {
+   "C": 5,
+   "h": 0.95,
+   "alpha": 0.9375,
+   "abs_alpha": 0.9375,
+   "bayes_acc": 0.8644,
+   "feat_only_acc": 0.5308,
+   "gain": 0.3336
+  }
+ ]
+}

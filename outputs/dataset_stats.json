@@ -1,0 +1,58 @@
+{
+ "cora": {
+  "nodes": 2708,
+  "edges": 6632,
+  "features": 1433,
+  "classes": 7,
+  "homophily": 0.81,
+  "mean_degree": 4.9
+ },
+ "citeseer": {
+  "nodes": 3327,
+  "edges": 6215,
+  "features": 3703,
+  "classes": 6,
+  "homophily": 0.736,
+  "mean_degree": 3.74
+ },
+ "pubmed": {
+  "nodes": 19717,
+  "edges": 54182,
+  "features": 500,
+  "classes": 3,
+  "homophily": 0.802,
+  "mean_degree": 5.5
+ },
+ "cornell": {
+  "nodes": 183,
+  "edges": 368,
+  "features": 1703,
+  "classes": 5,
+  "homophily": 0.123,
+  "mean_degree": 4.02
+ },
+ "texas": {
+  "nodes": 183,
+  "edges": 370,
+  "features": 1703,
+  "classes": 5,
+  "homophily": 0.061,
+  "mean_degree": 4.04
+ },
+ "wisconsin": {
+  "nodes": 251,
+  "edges": 575,
+  "features": 1703,
+  "classes": 5,
+  "homophily": 0.178,
+  "mean_degree": 4.58
+ },
+ "reed98": {
+  "nodes": 962,
+  "edges": 19293,
+  "features": 745,
+  "classes": 2,
+  "homophily": 0.45,
+  "mean_degree": 40.11
+ }
+}
