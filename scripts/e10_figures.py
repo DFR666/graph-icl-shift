@@ -41,7 +41,7 @@ def clean_acc(rows, ds, reg, m):
 def fig1():
     e1, e6, e7 = load("e1_baselines.json"), load("e6_hardened_baselines.json"), load("e7_new_graphs.json")
     methods = ["Ephris", "MLP", "H2GCN", "GPRGNN", "SAGE", "APPNP"]
-    fig, axes = plt.subplots(1, 2, figsize=(11, 3.4), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(11, 3.7), sharey=True)
     x = np.arange(len(GRAPHS7))
     w = 0.13
     for ax, reg in zip(axes, ["high", "low"]):
@@ -62,8 +62,8 @@ def fig1():
         ax.set_ylim(20, 100)
     axes[0].set_ylabel("Accuracy (%)")
     handles, labels = axes[0].get_legend_handles_labels()
-    fig.legend(handles, labels, loc="upper center", ncol=6, frameon=False, bbox_to_anchor=(0.5, 1.08))
-    fig.subplots_adjust(wspace=0.08, top=0.85)
+    fig.legend(handles, labels, loc="upper center", ncol=6, frameon=False, bbox_to_anchor=(0.5, 0.995))
+    fig.subplots_adjust(wspace=0.08, top=0.80)
     save(fig, "fig1_v2_baselines")
 
 
@@ -105,7 +105,7 @@ def fig2():
 
 def fig3():
     e3 = load("e3_shift.json")
-    fig, axes = plt.subplots(1, 5, figsize=(13, 2.8), sharey=True)
+    fig, axes = plt.subplots(1, 5, figsize=(13, 3.1), sharey=True)
     hs = [0.7, 0.5, 0.3, 0.2]
     for ax, g in zip(axes, ["cora", "cornell", "texas", "wisconsin", "reed98"]):
         for m in ["Ephris", "SAGE", "GCN", "MLP"]:
@@ -121,20 +121,20 @@ def fig3():
         ax.set_xlabel("target h")
     axes[0].set_ylabel("Accuracy (%)")
     handles, labels = axes[0].get_legend_handles_labels()
-    fig.legend(handles, labels, loc="upper center", ncol=4, frameon=False, bbox_to_anchor=(0.5, 1.1))
-    fig.subplots_adjust(wspace=0.15, top=0.8)
+    fig.legend(handles, labels, loc="upper center", ncol=4, frameon=False, bbox_to_anchor=(0.5, 0.995))
+    fig.subplots_adjust(wspace=0.15, top=0.80, bottom=0.22)
     save(fig, "fig3_v2_homophily")
 
 
 def fig4():
     e3, e6b = load("e3_shift.json"), load("e6b_shift_baselines.json")
     fams = ["homophily", "feature_noise", "query_prior", "context_imbalance", "degree", "budget"]
-    methods = ["Ephris", "H2GCN", "GPRGNN", "SAGE", "MLP"]
-    clean = {g: 100 * np.mean([r["accuracy"] for r in e3 if r["dataset"] == g and r["shift"] == "clean"
-                               and r["method"] == "Ephris"]) for g in CORE4}
+    methods = ["Ephris", "H2GCN", "GPRGNN", "SAGE", "MLP", "APPNP"]
+    clean = {g: np.mean([r["accuracy"] for r in e3 if r["dataset"] == g and r["shift"] == "clean"
+                         and r["method"] == "Ephris"]) for g in CORE4}
     fig, ax = plt.subplots(figsize=(8, 3.4))
     x = np.arange(len(fams))
-    w = 0.15
+    w = 0.13
     for i, m in enumerate(methods):
         src = e3 if m == "Ephris" else e6b
         gaps = []
@@ -146,13 +146,16 @@ def fig4():
                 if a:
                     vals.append(100 * (clean[c[0]] - np.mean(a)))
             gaps.append(np.mean(vals))
-        ax.bar(x + (i - 2) * w, gaps, w, label=m, color=COLORS.get(m))
+        ax.bar(x + (i - (len(methods) - 1) / 2) * w, gaps, w, label=m, color=COLORS.get(m))
     ax.set_xticks(x)
-    ax.set_xticklabels(fams, rotation=15)
+    ax.set_xticklabels(["homophily", "feature noise", "query prior", "context imbalance", "degree", "budget"],
+                       rotation=12, ha="right")
     ax.set_ylabel("Mean OOD gap (pp)")
     ax.axhline(0, color="k", lw=0.8)
-    ax.legend(ncol=5, frameon=False, fontsize=7, loc="upper left")
-    fig.subplots_adjust(top=0.85)
+    handles, labels = ax.get_legend_handles_labels()
+    fig.legend(handles, labels, loc="upper center", ncol=6, frameon=False, fontsize=7.5,
+               bbox_to_anchor=(0.5, 0.995))
+    fig.subplots_adjust(top=0.80, bottom=0.22)
     save(fig, "fig4_v2_shift_families")
 
 

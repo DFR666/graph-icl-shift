@@ -2,12 +2,12 @@
 
 Code, result files, and paper tables for the study:
 
-> **When Does Graph In-Context Learning Pay Off? Structural Bias, Shift Robustness, and the Boundaries of Training-Free Correction**
+> **When Does Graph In-Context Learning Pay Off? A Study of Ephris on Structural Bias, Shift Robustness, and Training-Free Correction**
 > Fengrui Dong, Shandong Agricultural University
 
 The study analyzes a pretrained graph in-context learning (graph ICL) backbone, Ephris, with GILT as a second backbone, on seven public node classification graphs (Cora, Citeseer, PubMed, Cornell, Texas, Wisconsin, Reed98). It covers (i) a first-moment theory and controlled CSBM analysis of when graph structure helps, (ii) a hardened stress test under six families of structural shift with eight baselines (including GPRGNN and H2GCN) and five seeds, (iii) a normalization control for feature noise, and (iv) training-free corrections (LP fusion, regime-aware fusion F2R, cross-validated fusion F2R-CV, context temperature scaling, PPR context selection) evaluated against a matched holdout control.
 
-The current manuscript is `paper/DRAFT_V2.md` with tables in `paper/TABLES_V2.md`. The earlier version (`paper/DRAFT.md`, `paper/TABLES.md`) is kept for history.
+The current manuscript is `paper/DRAFT_V2.md` with tables in `paper/TABLES_V2.md`. The earlier version (`paper/DRAFT.md`, `paper/TABLES.md`) is kept for history. The submission document is assembled from these two files by `scripts/make_docx_html_v2.py`, which writes `paper/_build/manuscript_v2.html` (text, 21 table blocks, 6 figures) and is then converted to .docx with the html-to-doc tool; `scripts/fix_docx_pagination_v2.py` adds keep-with-next and no-row-split properties to the converted file.
 
 ## Repository layout
 
