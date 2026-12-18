@@ -2,12 +2,12 @@
 
 Code, result files, and paper tables for the study:
 
-> **When Does Graph In-Context Learning Pay Off? A Study of Ephris on Structural Bias, Shift Robustness, and Training-Free Correction**
+> **When Does Graph Structure Help Graph In-Context Learning? A Finite-Context Law and a Principled Fusion Rule**
 > Fengrui Dong, Shandong Agricultural University
 
-The study analyzes a pretrained graph in-context learning (graph ICL) backbone, Ephris, with GILT as a second backbone, on seven public node classification graphs (Cora, Citeseer, PubMed, Cornell, Texas, Wisconsin, Reed98). It covers (i) a first-moment theory and controlled CSBM analysis of when graph structure helps, (ii) a hardened stress test under six families of structural shift with eight baselines (including GPRGNN and H2GCN) and five seeds, (iii) a normalization control for feature noise, and (iv) training-free corrections (LP fusion, regime-aware fusion F2R, cross-validated fusion F2R-CV, context temperature scaling, PPR context selection) evaluated against a matched holdout control.
+The study analyzes a pretrained graph in-context learning (graph ICL) backbone, Ephris, with GILT as a second backbone, on seven public node classification graphs (Cora, Citeseer, PubMed, Cornell, Texas, Wisconsin, Reed98). The v3 study adds (i) a finite-context theory: two first-moment propositions for the neighbor-mean discriminant alpha = (C h - 1)/(C - 1), a finite-context proposition for the plug-in prototype variance V(k) = L^2 + 2 mu^2/k + 2 d/k + d/k^2, and a Brier-optimal fusion proposition with a closed-form weight lambda* and an automatic fusion test; (ii) a 3000-run CSBM phase diagram that confirms the law for k >= 10 (Spearman 0.966, MAE 3.64 pp), locates its failure at k <= 5 (Spearman 0.251, MAE 8.84 pp) and measures the in-context efficiency gap that edges can fill; (iii) a hardened stress test under six families of structural shift with eight baselines (including GPRGNN and H2GCN) and five seeds, with a normalization control for feature noise; and (iv) training-free corrections, including the cross-validated grid rule F2R-CV and the plug-in Brier rule on six graphs with design and held-out seeds, evaluated against matched controls and a second backbone.
 
-The current manuscript is `paper/DRAFT_V2.md` with tables in `paper/TABLES_V2.md`. The earlier version (`paper/DRAFT.md`, `paper/TABLES.md`) is kept for history. The submission document is assembled from these two files by `scripts/make_docx_html_v2.py`, which writes `paper/_build/manuscript_v2.html` (text, 21 table blocks, 6 figures) and is then converted to .docx with the html-to-doc tool; `scripts/fix_docx_pagination_v2.py` adds keep-with-next and no-row-split properties to the converted file.
+The current manuscript is `paper/DRAFT_V3.md` with tables in `paper/TABLES_V3.md`; the theoretical statements and proofs are in `paper/THEORY_V3.md` and the v3 design notes in `paper/UPGRADE_PLAN_V3.md`. The v2 manuscript (`paper/DRAFT_V2.md`, `paper/TABLES_V2.md`) and v1 (`paper/DRAFT.md`, `paper/TABLES.md`) are kept for history. The v3 document is assembled by `scripts/build_draft_v3.py` from `paper/DRAFT_V2.md` (shared sections) and `paper/v3_parts/`, tables by `scripts/make_tables_v3.py`, and the submission HTML by `scripts/make_docx_html_v3.py` (25 table blocks, 9 figures), which is then converted to .docx with the html-to-doc tool; `scripts/clean_docx_meta.py` sets the author metadata and `scripts/fix_docx_pagination_v3.py` adds keep-with-next and no-row-split properties. `scripts/check_manuscript_v3.py` checks references, captions and placeholders.
 
 ## Repository layout
 
@@ -15,9 +15,14 @@ The current manuscript is `paper/DRAFT_V2.md` with tables in `paper/TABLES_V2.md
 graph-icl-shift/
   scripts/                  experiment, analysis, and figure scripts
   outputs/                  raw result JSON files and summary markdown files
-  outputs/figures/          paper figures (PDF and PNG; *_v2_* are used by the v2 manuscript)
+  outputs/figures/          paper figures (PDF and PNG; *_v2_* for v2, *_v3_* for v3)
+  paper/DRAFT_V3.md         v3 manuscript draft (current)
+  paper/TABLES_V3.md        v3 tables generated from outputs/*.json
+  paper/v3_parts/           new v3 sections and table blocks used by build_draft_v3.py
+  paper/THEORY_V3.md        Propositions 3-4 with proofs (v3)
+  paper/UPGRADE_PLAN_V3.md  v3 design notes: predictions, experiments, decision gates
   paper/DRAFT_V2.md         v2 manuscript draft
-  paper/TABLES_V2.md        v2 tables generated from outputs/*.json
+  paper/TABLES_V2.md        v2 tables
   paper/THEORY.md           Propositions 1-2 with proofs
   paper/RELATED_WORK_V2.md  related-work text and citation notes
   requirements.txt          base environment for the analysis scripts
@@ -109,7 +114,7 @@ PY_GPU scripts/e6b_shift_baselines.py
 # E8: regime-aware LP fusion (F2R), 7 graphs x budget k3/k5 x 3 seeds x 5 methods
 PY_GPU scripts/e8_f2r.py --datasets cora,citeseer,pubmed,cornell,texas,wisconsin,reed98 \
   --shifts budget --levels k3,k5 --out outputs/e8_f2r.json
-# E8b: pre-registered cross-validated fusion (F2R-CV), 3 graphs x budget k3/k5 x 3 seeds x 2 methods
+# E8b: a priori cross-validated fusion (F2R-CV), 3 graphs x budget k3/k5 x 3 seeds x 2 methods
 PY_GPU scripts/e8b_f2rcv.py --datasets cora,citeseer,pubmed --seeds 42,0,1 \
   --shifts budget --levels k3,k5 --out outputs/e8b_f2rcv.json
 # E9: numerical check of Propositions 1-2
@@ -119,6 +124,24 @@ PY_ANA scripts/e9_theory_check.py
 PY_ANA scripts/e10_stats.py
 PY_ANA scripts/e10_tables.py
 PY_ANA scripts/e10_figures.py
+
+# E11: CSBM phase diagram (3000 runs) and analysis of Proposition 3
+PY_GPU scripts/e11_csbm_grid.py --out outputs/e11_csbm_grid.json
+PY_ANA scripts/e11_theory.py
+
+# E12: plug-in Brier fusion vs the grid rule (six graphs, five seeds)
+PY_GPU scripts/e12_plugin_fusion.py --datasets cora,citeseer,pubmed --seeds 42,0,1,2,3 --levels k3,k5
+PY_GPU scripts/e12_plugin_fusion.py --datasets cornell,texas,wisconsin --seeds 42,0,1 --levels k3,k5
+PY_ANA scripts/e12_analyze.py
+
+# E13: second backbone GILT with the same plug-in rule (needs code/gilt)
+PY_GILT scripts/e13_gilt_budget.py
+
+# v3 manuscript: draft, tables, submission HTML, checks
+PY_ANA scripts/build_draft_v3.py
+PY_ANA scripts/make_tables_v3.py
+PY_ANA scripts/make_docx_html_v3.py
+PY_ANA scripts/check_manuscript_v3.py
 ```
 
 Notes:
@@ -128,7 +151,27 @@ Notes:
 - `e6b_shift_baselines.py` reads `outputs/e6_hardened_baselines.json` to pick, per (dataset, method), the most frequent cross-validated configuration, and `e8b_f2rcv.py` reuses the trigger of `e8_f2r.py`.
 - `e5_stats.py`, `e10_stats.py`, `e10_tables.py`, `e10_figures.py` read the JSON files in `outputs/` and require only numpy, scipy, and matplotlib.
 
-## Result files and paper mapping (v2 manuscript)
+## Result files and paper mapping (v3 manuscript)
+
+| Paper item | File |
+| --- | --- |
+| Table 1, Table 2, Fig. 1 | `outputs/e2_synthetic.json`, `outputs/e2b_budget.json`, `outputs/e2c_c2.json`, `outputs/e2c_c5.json` |
+| Table 3, Table 4, Fig. 2, Fig. 3 | `outputs/e11_csbm_grid.json`, `outputs/e11_theory_v3.json`, `outputs/e11_theory_v3.md` |
+| Table 5 | `outputs/dataset_stats.json` |
+| Table 6, Table A1, Fig. 4 | `outputs/e1_baselines.json`, `outputs/e6_hardened_baselines.json`, `outputs/e7_new_graphs.json`, `outputs/e10_stats.json` |
+| Table 7 | `outputs/e3_shift.json`, `outputs/e3_gilt.json`, `outputs/e1b_gilt_extra.json` |
+| Table 8, Table 9, Table 10, Table A2, Fig. 6 | `outputs/e3_shift.json`, `outputs/e6b_shift_baselines.json`, `outputs/e10_stats.json` |
+| Table 11, Fig. 7 | `outputs/e3c_noise_control.json` |
+| Table 12 | `outputs/e4_fixes.json`, `outputs/e4_f1.json`, `outputs/e5_stats.json` |
+| Table 13, Table A3, Table A3b, Fig. 8 | `outputs/e8_f2r.json`, `outputs/e8b_f2rcv.json`, `outputs/e10_stats.json` |
+| Table 14, Fig. 9 | `outputs/e12_plugin_fusion.json`, `outputs/e12_stats.json`, `outputs/e12_stats.md` |
+| Table 15 | `outputs/e13_gilt_budget.json` |
+| Propositions 1-2 | `paper/THEORY.md`, `outputs/e9_theory_check.json` |
+| Propositions 3-4 | `paper/THEORY_V3.md`, `outputs/e11_theory_v3.json`, `outputs/e12_stats.json` |
+| Fig. 5 | `outputs/e3_shift.json` |
+| Table source map | `paper/TABLES_V3.md` (v2: `paper/TABLES_V2.md`) |
+
+## Result files and paper mapping (v2 manuscript, for reference)
 
 | Paper item | File |
 | --- | --- |
@@ -149,11 +192,11 @@ Every JSON record stores the dataset, shift family, level, seed, method, context
 ## Protocol summary
 
 - **Metrics**: accuracy, macro-F1, ECE with 15 equal-width confidence bins. OOD gap is clean accuracy minus shifted accuracy in percentage points; ECE gap is shifted ECE minus clean ECE.
-- **Seeds**: 42, 0, 1, 2, 3 for E1/E1b/E6/E7; 42, 0, 1 for E2/E3/E6b/E8/E8b; 42, 0 for E3c/E4.
+- **Seeds**: 42, 0, 1, 2, 3 for E1/E1b/E6/E7; 42, 0, 1 for E2/E3/E6b/E8/E8b; 42, 0 for E3c/E4; 42, 0, 1 for the E11 CSBM grid; 42, 0, 1 (design) and 2, 3 (held-out) for E12 on the citation graphs, 42, 0, 1 on WebKB; 42, 0, 1, 2, 3 for E13.
 - **Hardened baselines** (`scripts/e6_hardened_baselines.py`): 200 full-batch epochs, dropout 0.5, weight decay 5e-4, learning rate in {0.01, 0.005} and hidden width in {64, 128} selected by three-fold stratified cross-validation inside the context, then refit on the full context. Baselines: GCN, GAT, GraphSAGE, APPNP, GPRGNN, H2GCN, label propagation, MLP.
 - **Paired statistics**: pairing by (dataset, configuration, seed); 10,000 bootstrap resamples for 95% confidence intervals; two-sided Wilcoxon signed-rank tests; bootstrap generator seeded at 2026.
 - **Shift operators** (`scripts/shifts.py`): degree-preserving double-edge swaps toward target homophily, Gaussian feature noise at target SNR, long-tailed query prior (rho = 0.5), 20:1 context class imbalance with disjoint query set, degree strata (top/bottom 25%), and label budgets k = 1, 3, 5, 10, 20.
-- **Fixes**: F1 PPR context selection (alpha = 0.9); F2 context-CV lambda fusion with label propagation over lambda in {0, 0.25, 0.5, 0.75, 1}; F3 temperature scaling over an 80-point log grid from 0.05 to 10; F3a holds out 10% when context size is at least 200; Ephris-75 is the matched control on the same 75% fit context. F2R fires only when 2 <= k_hat <= 5, C >= 3, and the label-free feature homophily ratio h_feat >= 1.5, and fuses Ephris and LP posteriors with a weight chosen by cross-validation inside the context. F2R-CV keeps the trigger and replaces the single holdout by three-fold stratified cross-validation: the weight is chosen on pooled out-of-fold predictions (accuracy, NLL tie-break) and deployed on the full context, so lambda = 0 reproduces Ephris exactly.
+- **Fixes**: F1 PPR context selection (alpha = 0.9); F2 context-CV lambda fusion with label propagation over lambda in {0, 0.25, 0.5, 0.75, 1}; F3 temperature scaling over an 80-point log grid from 0.05 to 10; F3a holds out 10% when context size is at least 200; Ephris-75 is the matched control on the same 75% fit context. F2R fires only when 2 <= k_hat <= 5, C >= 3, and the label-free feature homophily ratio h_feat >= 1.5, and fuses Ephris and LP posteriors with a weight chosen by cross-validation inside the context. F2R-CV keeps the trigger and replaces the single holdout by three-fold stratified cross-validation: the weight is chosen on pooled out-of-fold predictions (accuracy, NLL tie-break) and deployed on the full context, so lambda = 0 reproduces Ephris exactly. The v3 plug-in rule drops the trigger and the grid: lambda_hat* = <e - p_E, p_L - p_E>/||p_L - p_E||^2 is averaged over the same three out-of-fold splits, the deployed weight is clip(lambda_hat*, 0, 1) if lambda_hat* > 0 and zero otherwise, and an optional out-of-fold guard fuses only when the out-of-fold accuracy of the fused prediction exceeds that of the backbone. E12 compares the plug-in rule with the trigger-free grid rule, the guarded variant, and a convex mixture-NLL variant.
 
 ## Main findings
 
@@ -161,7 +204,9 @@ Every JSON record stores the dataset, shift family, level, seed, method, context
 2. **Clean accuracy with hardened baselines.** Under the high budget, Ephris is best on five of seven graphs (Cornell, Texas, Wisconsin, PubMed, Reed98) and tied on Cora and Citeseer, with a paired margin of +5.7 to +7.3 pp over the three strongest hardened baselines. Under the low budget, global propagation is better on the three multi-class citation graphs.
 3. **Robustness under structural shift.** Over 64 shifted cells with hardened baselines, Ephris attains the best or tied accuracy in 48 of 64 cells (46 strictly best, 2 ties) with a paired margin of +1.79 pp over the best hardened baseline (95% CI [+0.60, +2.94], p = 3e-6) and lower ECE than every baseline (0.0970 versus 0.1303-0.1872). The budget family is its main failure mode (-3.95 pp).
 4. **Normalization artifact.** Part of the apparent feature-noise robustness of graph ICL under the L1 protocol is an artifact of row-L1 input normalization; with L2, z-score, or PCA inputs the GNN baselines are much more noise-robust.
-5. **Training-free correction and its boundary.** On 104 shifted cells, always-on LP fusion loses 0.45 pp and raises ECE by 0.025; temperature scaling restores about 70% of the calibration cost of a holdout (-0.0105 ECE versus the matched control) but cannot recover accuracy; PPR context selection loses 2.17 pp. The pre-registered regime-aware fusion F2R gains +1.42 pp on the budget grid but raises ECE. The cross-validated variant F2R-CV gains +10.06 pp over Ephris on the six triggered cells (95% CI [+6.72, +13.82], 17 wins and 1 loss, p = 2.3e-5) without raising ECE (0.0951 to 0.0905), and is positive in every triggered cell; a temperature fitted on out-of-fold fusion does not transfer to the deployed full-context fusion (+0.0256 ECE).
+5. **Finite-context law and its boundary (v3).** Proposition 3 predicts the gain of the graph over features as Delta_ref(alpha, k) = A_C(m_graph(k)) - A_C(m_feat(k)) with no free parameter. On the 3000-run CSBM grid the prediction is quantitative for k >= 10 (Spearman 0.966, MAE 3.64 pp, bias -3.43 pp, n = 80) and fails for k <= 5 (Spearman 0.251, MAE 8.84 pp, bias +4.91 pp, n = 120); the in-context efficiency gap is largest in the failing regime (13.08 pp at k = 3, up to 21.07 pp at C = 2, against 3.62 pp at k = 10).
+6. **Brier-optimal plug-in fusion (v3).** On six graphs the plug-in rule gains +8.70 pp over Ephris on the design seeds (95% CI [+5.23, +12.72], 16 wins, 0 losses, p = 4.4e-4) and +7.82 pp on the held-out seeds (95% CI [+4.83, +10.94], 12 wins, 0 losses, p = 4.9e-4), matches the trigger-free grid rule within 1.4 pp in either direction, lowers ECE from 0.0961 to 0.0825 and 0.0735, and loses only 0.40 pp on the WebKB cells where the hand-set trigger never fires (grid rule -1.97 pp; out-of-fold guard 1 of 18 cells, -0.07 pp). The mixture-NLL variant is discarded (-20.65 pp on WebKB). A second backbone (GILT) confirms that the fusion boundary is a property of the pair of predictors, while the plug-in rule's advantage over the grid depends on the strength of the backbone.
+7. **Training-free correction and its boundary.** On 104 shifted cells, always-on LP fusion loses 0.45 pp and raises ECE by 0.025; temperature scaling restores about 70% of the calibration cost of a holdout (-0.0105 ECE versus the matched control) but cannot recover accuracy; PPR context selection loses 2.17 pp. The a priori regime-aware fusion F2R gains +1.42 pp on the budget grid but raises ECE. The cross-validated variant F2R-CV gains +10.06 pp over Ephris on the six triggered cells (95% CI [+6.72, +13.82], 17 wins and 1 loss, p = 2.3e-5) without raising ECE (0.0951 to 0.0905), and is positive in every triggered cell; a temperature fitted on out-of-fold fusion does not transfer to the deployed full-context fusion (+0.0256 ECE).
 
 ## License
 

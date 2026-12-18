@@ -1,0 +1,764 @@
+{
+ "Citation graphs, design seeds 42/0/1": {
+  "n": 18,
+  "means": {
+   "Ephris": 49.9,
+   "Ephris+F2R-CV": 59.7,
+   "Ephris+LPplug": 58.6,
+   "Ephris+LPplugNLL": 49.09
+  },
+  "Ephris+F2R-CV - Ephris": {
+   "n": 18,
+   "mean_pp": 9.8,
+   "ci95": [
+    6.29,
+    13.68
+   ],
+   "wins": 15,
+   "losses": 0,
+   "p": 0.000655
+  },
+  "Ephris+LPplug - Ephris": {
+   "n": 18,
+   "mean_pp": 8.7,
+   "ci95": [
+    5.23,
+    12.72
+   ],
+   "wins": 16,
+   "losses": 0,
+   "p": 0.000438
+  },
+  "Ephris+LPplugNLL - Ephris": {
+   "n": 18,
+   "mean_pp": -0.81,
+   "ci95": [
+    -2.92,
+    1.47
+   ],
+   "wins": 2,
+   "losses": 6,
+   "p": 0.575
+  },
+  "LPplug - F2R-CV": {
+   "n": 18,
+   "mean_pp": -1.1,
+   "ci95": [
+    -2.06,
+    -0.1
+   ],
+   "wins": 2,
+   "losses": 13,
+   "p": 0.0356
+  },
+  "rules": {
+   "plug": {
+    "mean": 58.6,
+    "decisions": 16,
+    "vs_ephris": {
+     "n": 18,
+     "mean_pp": 8.7,
+     "ci95": [
+      5.14,
+      12.79
+     ],
+     "wins": 16,
+     "losses": 0,
+     "p": 0.000438
+    },
+    "vs_grid": {
+     "n": 18,
+     "mean_pp": -1.1,
+     "ci95": [
+      -2.07,
+      -0.08
+     ],
+     "wins": 2,
+     "losses": 13,
+     "p": 0.0356
+    }
+   },
+   "plug_guard": {
+    "mean": 57.46,
+    "decisions": 11,
+    "vs_ephris": {
+     "n": 18,
+     "mean_pp": 7.56,
+     "ci95": [
+      3.88,
+      11.9
+     ],
+     "wins": 11,
+     "losses": 0,
+     "p": 0.00335
+    },
+    "vs_grid": {
+     "n": 18,
+     "mean_pp": -2.24,
+     "ci95": [
+      -3.61,
+      -1.15
+     ],
+     "wins": 0,
+     "losses": 14,
+     "p": 0.000982
+    },
+    "vs_plug": {
+     "n": 18,
+     "mean_pp": -1.14,
+     "ci95": [
+      -2.86,
+      -0.1
+     ],
+     "wins": 0,
+     "losses": 5,
+     "p": 0.0431
+    }
+   },
+   "grid": {
+    "mean": 59.7,
+    "decisions": 15,
+    "vs_ephris": {
+     "n": 18,
+     "mean_pp": 9.8,
+     "ci95": [
+      6.4,
+      13.84
+     ],
+     "wins": 15,
+     "losses": 0,
+     "p": 0.000655
+    }
+   },
+   "grid_guard": {
+    "mean": 59.44,
+    "decisions": 14,
+    "vs_ephris": {
+     "n": 18,
+     "mean_pp": 9.54,
+     "ci95": [
+      5.99,
+      13.57
+     ],
+     "wins": 14,
+     "losses": 0,
+     "p": 0.000982
+    }
+   }
+  },
+  "spearman_lam": 0.859,
+  "spearman_lam_pos": 0.816,
+  "n_pos": 16,
+  "ece": {
+   "Ephris": 0.0961,
+   "Ephris+F2R-CV": 0.0878,
+   "Ephris+LPplug": 0.0825,
+   "Ephris+LPplugNLL": 0.1146
+  }
+ },
+ "Citation graphs, independent seeds 2/3": {
+  "n": 12,
+  "means": {
+   "Ephris": 48.88,
+   "Ephris+F2R-CV": 55.27,
+   "Ephris+LPplug": 56.69,
+   "Ephris+LPplugNLL": 46.41
+  },
+  "Ephris+F2R-CV - Ephris": {
+   "n": 12,
+   "mean_pp": 6.39,
+   "ci95": [
+    3.0,
+    9.64
+   ],
+   "wins": 9,
+   "losses": 1,
+   "p": 0.00586
+  },
+  "Ephris+LPplug - Ephris": {
+   "n": 12,
+   "mean_pp": 7.82,
+   "ci95": [
+    4.83,
+    10.94
+   ],
+   "wins": 12,
+   "losses": 0,
+   "p": 0.000488
+  },
+  "Ephris+LPplugNLL - Ephris": {
+   "n": 12,
+   "mean_pp": -2.47,
+   "ci95": [
+    -5.73,
+    0.64
+   ],
+   "wins": 1,
+   "losses": 4,
+   "p": 0.188
+  },
+  "LPplug - F2R-CV": {
+   "n": 12,
+   "mean_pp": 1.43,
+   "ci95": [
+    -0.49,
+    3.67
+   ],
+   "wins": 6,
+   "losses": 5,
+   "p": 0.365
+  },
+  "rules": {
+   "plug": {
+    "mean": 56.69,
+    "decisions": 12,
+    "vs_ephris": {
+     "n": 12,
+     "mean_pp": 7.82,
+     "ci95": [
+      4.8,
+      10.97
+     ],
+     "wins": 12,
+     "losses": 0,
+     "p": 0.000488
+    },
+    "vs_grid": {
+     "n": 12,
+     "mean_pp": 1.43,
+     "ci95": [
+      -0.51,
+      3.62
+     ],
+     "wins": 6,
+     "losses": 5,
+     "p": 0.365
+    }
+   },
+   "plug_guard": {
+    "mean": 55.39,
+    "decisions": 8,
+    "vs_ephris": {
+     "n": 12,
+     "mean_pp": 6.51,
+     "ci95": [
+      3.0,
+      10.21
+     ],
+     "wins": 8,
+     "losses": 0,
+     "p": 0.00781
+    },
+    "vs_grid": {
+     "n": 12,
+     "mean_pp": 0.12,
+     "ci95": [
+      -2.24,
+      2.77
+     ],
+     "wins": 3,
+     "losses": 6,
+     "p": 0.82
+    },
+    "vs_plug": {
+     "n": 12,
+     "mean_pp": -1.3,
+     "ci95": [
+      -2.71,
+      -0.18
+     ],
+     "wins": 0,
+     "losses": 4,
+     "p": 0.125
+    }
+   },
+   "grid": {
+    "mean": 55.27,
+    "decisions": 10,
+    "vs_ephris": {
+     "n": 12,
+     "mean_pp": 6.39,
+     "ci95": [
+      2.9,
+      9.63
+     ],
+     "wins": 9,
+     "losses": 1,
+     "p": 0.00586
+    }
+   },
+   "grid_guard": {
+    "mean": 54.32,
+    "decisions": 8,
+    "vs_ephris": {
+     "n": 12,
+     "mean_pp": 5.44,
+     "ci95": [
+      1.81,
+      9.05
+     ],
+     "wins": 7,
+     "losses": 1,
+     "p": 0.0234
+    }
+   }
+  },
+  "spearman_lam": 0.864,
+  "spearman_lam_pos": 0.864,
+  "n_pos": 12,
+  "ece": {
+   "Ephris": 0.0961,
+   "Ephris+F2R-CV": 0.0832,
+   "Ephris+LPplug": 0.0735,
+   "Ephris+LPplugNLL": 0.1523
+  }
+ },
+ "WebKB graphs, seeds 42/0/1 (old grid trigger never fires)": {
+  "n": 18,
+  "means": {
+   "Ephris": 56.5,
+   "Ephris+F2R-CV": 54.53,
+   "Ephris+LPplug": 56.1,
+   "Ephris+LPplugNLL": 35.84
+  },
+  "Ephris+F2R-CV - Ephris": {
+   "n": 18,
+   "mean_pp": -1.97,
+   "ci95": [
+    -5.76,
+    0.06
+   ],
+   "wins": 2,
+   "losses": 4,
+   "p": 0.173
+  },
+  "Ephris+LPplug - Ephris": {
+   "n": 18,
+   "mean_pp": -0.4,
+   "ci95": [
+    -1.19,
+    0.07
+   ],
+   "wins": 1,
+   "losses": 2,
+   "p": 0.285
+  },
+  "Ephris+LPplugNLL - Ephris": {
+   "n": 18,
+   "mean_pp": -20.65,
+   "ci95": [
+    -30.1,
+    -11.72
+   ],
+   "wins": 0,
+   "losses": 11,
+   "p": 0.00335
+  },
+  "LPplug - F2R-CV": {
+   "n": 18,
+   "mean_pp": 1.57,
+   "ci95": [
+    -0.03,
+    4.65
+   ],
+   "wins": 3,
+   "losses": 1,
+   "p": 0.273
+  },
+  "rules": {
+   "plug": {
+    "mean": 56.1,
+    "decisions": 6,
+    "vs_ephris": {
+     "n": 18,
+     "mean_pp": -0.4,
+     "ci95": [
+      -1.15,
+      0.07
+     ],
+     "wins": 1,
+     "losses": 2,
+     "p": 0.285
+    },
+    "vs_grid": {
+     "n": 18,
+     "mean_pp": 1.57,
+     "ci95": [
+      -0.03,
+      4.65
+     ],
+     "wins": 3,
+     "losses": 1,
+     "p": 0.273
+    }
+   },
+   "plug_guard": {
+    "mean": 56.42,
+    "decisions": 1,
+    "vs_ephris": {
+     "n": 18,
+     "mean_pp": -0.07,
+     "ci95": [
+      -0.21,
+      0.0
+     ],
+     "wins": 0,
+     "losses": 1,
+     "p": 0.317
+    },
+    "vs_grid": {
+     "n": 18,
+     "mean_pp": 1.9,
+     "ci95": [
+      -0.1,
+      5.72
+     ],
+     "wins": 3,
+     "losses": 2,
+     "p": 0.345
+    },
+    "vs_plug": {
+     "n": 18,
+     "mean_pp": 0.33,
+     "ci95": [
+      -0.1,
+      1.08
+     ],
+     "wins": 1,
+     "losses": 1,
+     "p": 0.655
+    }
+   },
+   "grid": {
+    "mean": 54.53,
+    "decisions": 6,
+    "vs_ephris": {
+     "n": 18,
+     "mean_pp": -1.97,
+     "ci95": [
+      -5.76,
+      0.06
+     ],
+     "wins": 2,
+     "losses": 4,
+     "p": 0.173
+    }
+   },
+   "grid_guard": {
+    "mean": 56.36,
+    "decisions": 4,
+    "vs_ephris": {
+     "n": 18,
+     "mean_pp": -0.14,
+     "ci95": [
+      -0.35,
+      0.03
+     ],
+     "wins": 1,
+     "losses": 3,
+     "p": 0.273
+    }
+   }
+  },
+  "spearman_lam": 0.565,
+  "spearman_lam_pos": 0.676,
+  "n_pos": 6,
+  "ece": {
+   "Ephris": 0.1561,
+   "Ephris+F2R-CV": 0.1529,
+   "Ephris+LPplug": 0.1566,
+   "Ephris+LPplugNLL": 0.2029
+  }
+ },
+ "All six graphs, all seeds (pooled)": {
+  "n": 48,
+  "means": {
+   "Ephris": 52.12,
+   "Ephris+F2R-CV": 56.65,
+   "Ephris+LPplug": 57.19,
+   "Ephris+LPplugNLL": 43.45
+  },
+  "Ephris+F2R-CV - Ephris": {
+   "n": 48,
+   "mean_pp": 4.54,
+   "ci95": [
+    1.91,
+    7.02
+   ],
+   "wins": 26,
+   "losses": 5,
+   "p": 0.000133
+  },
+  "Ephris+LPplug - Ephris": {
+   "n": 48,
+   "mean_pp": 5.07,
+   "ci95": [
+    3.16,
+    7.18
+   ],
+   "wins": 29,
+   "losses": 2,
+   "p": 8.65e-06
+  },
+  "Ephris+LPplugNLL - Ephris": {
+   "n": 48,
+   "mean_pp": -8.66,
+   "ci95": [
+    -13.38,
+    -4.57
+   ],
+   "wins": 3,
+   "losses": 21,
+   "p": 0.000546
+  },
+  "LPplug - F2R-CV": {
+   "n": 48,
+   "mean_pp": 0.53,
+   "ci95": [
+    -0.54,
+    2.03
+   ],
+   "wins": 11,
+   "losses": 19,
+   "p": 0.6
+  },
+  "rules": {
+   "plug": {
+    "mean": 57.19,
+    "decisions": 34,
+    "vs_ephris": {
+     "n": 48,
+     "mean_pp": 5.07,
+     "ci95": [
+      3.14,
+      7.21
+     ],
+     "wins": 29,
+     "losses": 2,
+     "p": 8.65e-06
+    },
+    "vs_grid": {
+     "n": 48,
+     "mean_pp": 0.53,
+     "ci95": [
+      -0.55,
+      1.98
+     ],
+     "wins": 11,
+     "losses": 19,
+     "p": 0.6
+    }
+   },
+   "plug_guard": {
+    "mean": 56.55,
+    "decisions": 20,
+    "vs_ephris": {
+     "n": 48,
+     "mean_pp": 4.44,
+     "ci95": [
+      2.59,
+      6.52
+     ],
+     "wins": 19,
+     "losses": 1,
+     "p": 0.00012
+    },
+    "vs_grid": {
+     "n": 48,
+     "mean_pp": -0.1,
+     "ci95": [
+      -1.46,
+      1.72
+     ],
+     "wins": 6,
+     "losses": 22,
+     "p": 0.0323
+    },
+    "vs_plug": {
+     "n": 48,
+     "mean_pp": -0.63,
+     "ci95": [
+      -1.43,
+      0.02
+     ],
+     "wins": 1,
+     "losses": 10,
+     "p": 0.0329
+    }
+   },
+   "grid": {
+    "mean": 56.65,
+    "decisions": 31,
+    "vs_ephris": {
+     "n": 48,
+     "mean_pp": 4.54,
+     "ci95": [
+      1.93,
+      7.07
+     ],
+     "wins": 26,
+     "losses": 5,
+     "p": 0.000133
+    }
+   },
+   "grid_guard": {
+    "mean": 57.0,
+    "decisions": 26,
+    "vs_ephris": {
+     "n": 48,
+     "mean_pp": 4.89,
+     "ci95": [
+      2.91,
+      7.05
+     ],
+     "wins": 22,
+     "losses": 4,
+     "p": 6.33e-05
+    }
+   }
+  },
+  "spearman_lam": 0.865,
+  "spearman_lam_pos": 0.803,
+  "n_pos": 34,
+  "ece": {
+   "Ephris": 0.1186,
+   "Ephris+F2R-CV": 0.1111,
+   "Ephris+LPplug": 0.108,
+   "Ephris+LPplugNLL": 0.1571
+  }
+ },
+ "per_dataset_level": {
+  "cora k3": {
+   "n": 5,
+   "lam_brier": 0.76,
+   "lam_cv": 0.6,
+   "decisions": 5,
+   "guard": 5,
+   "Ephris": 42.5,
+   "F2R-CV": 61.2,
+   "LPplug": 61.5,
+   "plug_guard": 61.5
+  },
+  "cora k5": {
+   "n": 5,
+   "lam_brier": 0.93,
+   "lam_cv": 0.7,
+   "decisions": 5,
+   "guard": 5,
+   "Ephris": 56.1,
+   "F2R-CV": 67.1,
+   "LPplug": 65.0,
+   "plug_guard": 65.0
+  },
+  "citeseer k3": {
+   "n": 5,
+   "lam_brier": 0.22,
+   "lam_cv": 0.3,
+   "decisions": 4,
+   "guard": 2,
+   "Ephris": 41.1,
+   "F2R-CV": 42.6,
+   "LPplug": 43.7,
+   "plug_guard": 43.1
+  },
+  "citeseer k5": {
+   "n": 5,
+   "lam_brier": 0.22,
+   "lam_cv": 0.2,
+   "decisions": 5,
+   "guard": 2,
+   "Ephris": 46.8,
+   "F2R-CV": 48.7,
+   "LPplug": 48.7,
+   "plug_guard": 47.5
+  },
+  "pubmed k3": {
+   "n": 5,
+   "lam_brier": 0.55,
+   "lam_cv": 0.55,
+   "decisions": 5,
+   "guard": 1,
+   "Ephris": 52.4,
+   "F2R-CV": 61.0,
+   "LPplug": 61.1,
+   "plug_guard": 55.7
+  },
+  "pubmed k5": {
+   "n": 5,
+   "lam_brier": 0.53,
+   "lam_cv": 0.5,
+   "decisions": 4,
+   "guard": 4,
+   "Ephris": 58.0,
+   "F2R-CV": 67.0,
+   "LPplug": 67.0,
+   "plug_guard": 67.0
+  },
+  "cornell k3": {
+   "n": 3,
+   "lam_brier": -0.07,
+   "lam_cv": 0.08,
+   "decisions": 1,
+   "guard": 0,
+   "Ephris": 41.9,
+   "F2R-CV": 42.1,
+   "LPplug": 41.9,
+   "plug_guard": 41.9
+  },
+  "cornell k5": {
+   "n": 3,
+   "lam_brier": 0.06,
+   "lam_cv": 0.08,
+   "decisions": 2,
+   "guard": 1,
+   "Ephris": 54.2,
+   "F2R-CV": 53.8,
+   "LPplug": 53.8,
+   "plug_guard": 53.8
+  },
+  "texas k3": {
+   "n": 3,
+   "lam_brier": 0.01,
+   "lam_cv": 0.42,
+   "decisions": 2,
+   "guard": 0,
+   "Ephris": 49.8,
+   "F2R-CV": 38.6,
+   "LPplug": 47.8,
+   "plug_guard": 49.8
+  },
+  "texas k5": {
+   "n": 3,
+   "lam_brier": -0.09,
+   "lam_cv": 0.08,
+   "decisions": 1,
+   "guard": 0,
+   "Ephris": 69.1,
+   "F2R-CV": 68.7,
+   "LPplug": 69.1,
+   "plug_guard": 69.1
+  },
+  "wisconsin k3": {
+   "n": 3,
+   "lam_brier": -0.23,
+   "lam_cv": 0.0,
+   "decisions": 0,
+   "guard": 0,
+   "Ephris": 62.1,
+   "F2R-CV": 62.1,
+   "LPplug": 62.1,
+   "plug_guard": 62.1
+  },
+  "wisconsin k5": {
+   "n": 3,
+   "lam_brier": -0.18,
+   "lam_cv": 0.0,
+   "decisions": 0,
+   "guard": 0,
+   "Ephris": 61.8,
+   "F2R-CV": 61.8,
+   "LPplug": 61.8,
+   "plug_guard": 61.8
+  }
+ }
+}
