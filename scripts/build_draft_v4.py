@@ -164,10 +164,13 @@ def main():
         "(Spearman 0.718), and it averages +13.2 pp in the 30 cells where the trigger fires against -0.58 pp "
         "in the 18 cells where it does not. Removing the graph instead of fusing does not help either: in a "
         "separate control on the WebKB graphs the no-edge variant of Ephris averages -2.13 pp against Ephris "
-        "and wins in 6 of 18 cells, while on the citation graphs it is far worse than Ephris (-11.9 pp on "
-        "Cora and -6.7 pp on Citeseer, no wins in 20 cells; `outputs/e14_abstain.json`), so abstention "
-        "from the graph is not a free lunch; what the signed law supports is abstention from fusion, "
-        "which the sign condition of Proposition 6 already provides."
+        "and wins in 6 of 18 cells, and on Cora and Citeseer it is far worse than Ephris (-11.9 pp and "
+        "-6.7 pp, no wins in 20 cells). PubMed is the one exception: at the same low budgets the no-edge "
+        "control is +0.62 pp over Ephris (7 of 10 cells), which is the graph with the highest feature "
+        "homophily (h_feat = 3.80), where the harm region is thin; even there the no-edge control remains "
+        "9.0 pp below label propagation (55.9 against 64.8; `outputs/e14_abstain.json`). Abstention "
+        "from the graph is therefore not a free lunch; what the signed law supports is abstention from "
+        "fusion, which the sign condition of Proposition 6 already provides."
     )
     s = s.replace(h85, s8 + "\n\n" + h85, 1)
 
