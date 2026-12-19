@@ -163,6 +163,38 @@ evidence for the sign-identification mechanism, not as a measurement of an
 internal parameter.  The ceiling cells (Ephris at 100%) are excluded from the
 alpha > 0 means and reduce their sample size at k >= 10.
 
+## 4b. Numerical check of Propositions 4-5
+
+A direct Monte Carlo of the plug-in classifier on z_b (orthogonal simplex, d = 10,
+400 queries per class, 480 cells: C in {2, 3, 5}, s in {0.5, 1.0}, h in
+{0.1, ..., 0.9}, k in {1, 3, 5, 10}, b in {0.5, 1, 2, 5}) gives:
+
+| k | MAE vs A_C(m_b(k)) (pp) | sign agree |
+|---|---|---|
+| 1 | 5.16 | 104/120 |
+| 3 | 2.56 | 114/120 |
+| 5 | 1.94 | 116/120 |
+| 10 | 1.42 | 117/120 |
+
+For alpha < 0 and b > 0 the simulated gain is negative in 90.6% of the 160 cells.
+The k = 1 row is the same regime in which the Gaussian approximation of Remark
+3.3 is weakest.  Source: `outputs/e19_props45_check.json`.
+
+## 4c. Independent validation (E17)
+
+A second CSBM grid uses new seeds (7 and 8), new budgets k in {2, 4, 6, 8, 12, 15}
+and new class counts C in {2, ..., 7}, with Ephris and its no-edge control only
+(1440 runs, 360 cells; `outputs/e17_boundary_validation.json`,
+`outputs/e18_boundary_validation.json`).  The fixed boundary k* = 3.75 - 3.25 alpha
+(no refit) agrees with the observed sign in 312/360 cells (86.7%) and in 237/247
+cells with |gain| >= 2 pp (96.0%).  By C = 2..7: 48, 53, 51, 52, 56, 52 of 60; by
+s = 0.5/1.0: 156/180 each; by k = 2/4/6/8/12/15: 42, 52, 49, 54, 58, 57 of 60.
+The harm region reproduces: alpha < 0 and k <= 4 has mean gain -2.67 pp and 75.0%
+negative cells (n = 32), k in {6, 8} has +1.21 pp and 28.1%, and k >= 12 has
++3.44 pp and 6.2%; for alpha > 0 the negative fraction falls from 17.9% at k <= 4
+to 1.2% at k >= 12.  A refit on E17 gives k0 = 2.75, slope 6.25, 314/360: the level
+of the boundary generalizes, its slope is less tightly identified.
+
 ## 5. What the signed law adds
 
 1. It explains why Proposition 3 fails at low context: the model's effective
@@ -178,7 +210,9 @@ alpha > 0 means and reduce their sample size at k >= 10.
 
 (i) The boundary (3) is calibrated on the grid; k_0^emp and s^emp are not
 derived from first principles.  Proposition 5 fixes the functional form (2), not
-the constants.  (ii) The Gaussian reference A_C(m; 1/2) is an approximation
+the constants.  The fixed-boundary test on E17 gives 86.7% sign accuracy, so the
+level generalizes, but a refit changes the slope (6.25), so the slope is not
+tightly identified.  (ii) The Gaussian reference A_C(m; 1/2) is an approximation
 (Remark 3.3), and at k = 1 it over-predicts the gain even for positive alpha.
 (iii) The effective-weight diagnostic is model-based.  (iv) The constants were
 fitted on the same grid used for evaluation; the transfer numbers in Section 4

@@ -52,7 +52,9 @@ def main():
         "predicts the sign of the observed gain in 173 of 200 cells (125 of 132 with |gain| >= 2 pp) and "
         "transfers to held-out signal scale and class count at 81-84%. An inversion of the observed "
         "accuracy locates the mechanism: at small k the effective neighbor weight has the wrong sign "
-        "relative to the sign-adaptive optimum, and it is corrected later when alpha < 0."
+        "relative to the sign-adaptive optimum, and it is corrected later when alpha < 0. On an "
+        "independent grid with new seeds, budgets and class counts the same fixed boundary predicts "
+        "312 of 360 signs (237 of 247 with |gain| >= 2 pp)."
     )
     s = s.replace(key, key + signed_par, 1)
 
@@ -70,7 +72,8 @@ def main():
         "theory on a 3000-run CSBM grid: the sign-adaptive reference is quantitative for k >= 10 and fails "
         "for k <= 5, the signed boundary predicts the sign of the gain in 173 of 200 cells (125 of 132 "
         "with |gain| >= 2 pp), and the harm region alpha < 0 with small k is where the feature-channel "
-        "headroom that edges can fill is largest (Section 5). Third, we provide a hardened stress test "
+        "headroom that edges can fill is largest; the fixed boundary predicts 312 of 360 signs on an "
+        "independent grid with new seeds, budgets and class counts (Section 5.4). Third, we provide a hardened stress test "
         "over seven graphs, eight baselines, and six shift families, with paired statistics and a "
         "normalization control (Sections 6 and 7). Fourth, we derive and evaluate a training-free fusion "
         "rule from Proposition 6, compare it with the cross-validated grid rule on six graphs with held-out "
@@ -183,7 +186,9 @@ def main():
         "sign of the discriminant and not only by its magnitude: alpha < 0 with a small context is a "
         "different regime from small |alpha|. For pretraining, the prior that helps on homophilous graphs is "
         "a liability on heterophilous graphs when the context is short, which suggests augmenting synthetic "
-        "pretraining with anti-aligned graphs and short contexts."
+        "pretraining with anti-aligned graphs and short contexts. The boundary is not an artifact of "
+        "the grid on which it was fitted: on an independent 1440-run grid with new seeds, new budgets "
+        "and new class counts the fixed line predicts 312 of 360 signs (237 of 247 with |gain| >= 2 pp)."
     )
     s = s.replace(key_d, key_d + disc, 1)
 
@@ -192,7 +197,10 @@ def main():
     assert key_l in s
     lim = (
         " (vi) The signed boundary of Proposition 5 is calibrated on the E11 grid: the constants k_0 = 3.75 "
-        "and slope 3.25 are fitted, the out-of-sample transfer is 81-84% sign accuracy, and the "
+        "and slope 3.25 are fitted, the transfer within E11 is 81-84% sign accuracy, and a fixed-boundary "
+        "test on the independent E17 grid (new seeds, budgets and class counts) gives 312/360 = 86.7% "
+        "(237/247 with |gain| >= 2 pp). A refit on E17 gives the same accuracy with a different slope "
+        "(k_0 = 2.75, slope 6.25), so the level of the boundary is better identified than its slope, and the "
         "effective-weight inversion is model-based. The harm region has been tested on the CSBM grid; on real "
         "graphs the discriminant is not observable without labels, and the label-free feature homophily is "
         "only a coarse proxy for its sign (Section 8.4)."
@@ -219,8 +227,9 @@ def main():
               "its failure at k <= 5 (Spearman 0.251, MAE 8.84 pp), shows that the sign of the gain follows "
               "the boundary k* = 3.75 - 3.25 alpha in 173 of 200 cells (125 of 132 with |gain| >= 2 pp), with "
               "structure losing to its own no-edge control in 61% of the cells with alpha < 0 and k <= 5 "
-              "against 4% at k >= 10, and shows that the headroom that edges can fill is largest in the "
-              "failing regime.")
+              "against 4% at k >= 10, shows that the headroom that edges can fill is largest in the "
+              "failing regime, and, on an independent 1440-run grid with new seeds, budgets and class "
+              "counts, predicts 312 of 360 signs (237 of 247 with |gain| >= 2 pp).")
     assert old_c2 in s
     s = s.replace(old_c2, new_c2, 1)
 
