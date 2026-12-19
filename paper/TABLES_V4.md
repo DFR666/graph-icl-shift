@@ -126,7 +126,12 @@ Note: top: the boundary k* = k0 - slope * alpha is fitted by maximizing sign agr
 | alpha > 0, k in {6, 8} | 84 | +18.58 | 4.8% |
 | alpha > 0, k >= 12 | 84 | +17.31 | 1.2% |
 
-Note: the boundary k* = 3.75 - 3.25 alpha is fixed from E11 and not refitted; cells are means over two seeds. A refit on E17 gives k0 = 2.75, slope 6.25, 314/360. Source: `outputs/e17_boundary_validation.json`, `outputs/e18_boundary_validation.json`.
+| predictor | sign accuracy | harmful cells detected | balanced accuracy | MCC |
+|---|---|---|---|---|
+| v3 reference (Proposition 3) | 298/360 (82.8%) | 6/61 (9.8%) | 53.9% | 0.163 |
+| signed boundary (Proposition 5) | 312/360 (86.7%) | 33/61 (54.1%) | 73.9% | 0.509 |
+
+Note: the boundary k* = 3.75 - 3.25 alpha is fixed from E11 and not refitted; cells are means over two seeds. A refit on E17 gives k0 = 2.75, slope 6.25, 314/360. The last block compares the two predictors on the same 360 cells (61 harmful); Wilson 95% CI for the signed sign accuracy is [82.8, 89.8] and [92.7, 97.8] for |gain| >= 2 pp. Source: `outputs/e17_boundary_validation.json`, `outputs/e18_boundary_validation.json`, `outputs/e20_law_comparison.json`.
 
 ## Table 4. In-context efficiency gap EG = A_C(m_feat(k)) - acc(no-edge) (pp) by C and k (E11)
 
@@ -295,6 +300,26 @@ Note: GCN uses the fixed-protocol baseline run (E3); SAGE, APPNP, MLP, GPRGNN, H
 | all six graphs, all seeds | 48 | 52.12 | 56.65 | 57.19 | 56.55 | 43.45 | 34 / 20 / 31 | 0.865 |
 
 Note: grid = F2R-CV weight selection applied to every cell without the hand-set trigger; plug-in = lambda_hat* > 0 with lambda = clip(lambda_hat*, 0, 1); guard = plug-in with the out-of-fold accuracy guard of Section 3.5; mixture NLL = convex log-loss minimiser. Paired differences against Ephris on the citation design seeds: plug-in +8.70 pp (95% CI [+5.23, +12.72], 16/0, p = 4.4 x 10^-4), grid +9.80 pp ([+6.29, +13.68], 15/0, p = 6.6 x 10^-4), plug-in - grid -1.10 pp (p = 0.036); on the held-out seeds: plug-in +7.82 pp ([+4.83, +10.94], 12/0, p = 4.9 x 10^-4), grid +6.39 pp ([+3.00, +9.64], 9/1, p = 0.0059), plug-in - grid +1.43 pp (p = 0.37); on WebKB: grid -1.97 pp ([−5.76, +0.06], p = 0.17), plug-in -0.40 pp ([−1.19, +0.07], p = 0.29). Mean ECE on the citation cells (design / held-out): Ephris 0.0961 / 0.0961, grid 0.0878 / 0.0832, plug-in 0.0825 / 0.0735. Source: `outputs/e12_plugin_fusion.json`, `outputs/e12_stats.json`.
+
+## Table 14b. Plug-in rule on Reed98, the seventh graph (E21: C = 2, k in {3, 5}, seeds 42/0/1)
+
+| arm | mean accuracy (%) | mean ECE |
+|---|---|---|
+| Ephris | 50.78 | 0.1563 |
+| grid (trigger-free) | 50.56 | 0.1174 |
+| plug-in | 50.41 | 0.1234 |
+| mixture NLL | 52.43 | 0.1202 |
+
+| cell | n_oof | lambda_hat* | lambda_cv | Ephris | grid | plug-in | NLL |
+|---|---|---|---|---|---|---|---|
+| k = 3, seed 0 | 6 | 1.80 | 1.00 | 56.46 | 47.61 | 47.61 | 47.61 |
+| k = 3, seed 1 | 6 | 2.36 | 1.00 | 47.26 | 55.88 | 55.88 | 55.88 |
+| k = 3, seed 42 | 6 | 0.03 | 0.25 | 50.29 | 51.11 | 50.52 | 57.51 |
+| k = 5, seed 0 | 10 | 1.17 | 1.00 | 52.16 | 44.91 | 44.91 | 52.16 |
+| k = 5, seed 1 | 10 | 2.99 | 1.00 | 49.12 | 52.05 | 52.05 | 52.05 |
+| k = 5, seed 42 | 10 | 0.52 | 0.50 | 49.36 | 51.81 | 51.46 | 49.36 |
+
+Note: Reed98 is binary (h = 0.45, alpha = -0.10) and was not used in any design step; its out-of-fold context has 6 or 10 nodes, the smallest in the study. lambda_hat* exceeds 1 in 4 of 6 cells and is clipped to 1, so the plug-in rule reduces to label propagation there; the rule fires in all 6 cells. Plug-in - Ephris: -0.37 pp (95% CI [-5.14, +4.24], 4 wins / 2 losses, p = 1.0); grid - Ephris: -0.21 pp ([-5.01, +4.47], 4 / 2, p = 1.0). Source: `outputs/e21_reed98.json`, `outputs/e21_reed98_stats.json`.
 
 ## Table 15. Second backbone: GILT on the budget grid with the plug-in and grid rules (E13)
 

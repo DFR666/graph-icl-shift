@@ -1,0 +1,70 @@
+{
+ "n_cells": 360,
+ "old_reference": {
+  "sign_acc": [
+   298,
+   360
+  ],
+  "sign_acc_big": [
+   228,
+   247
+  ],
+  "predicted_negative": 12,
+  "mae": 5.81,
+  "bias": -1.09,
+  "confusion": {
+   "tp": 6,
+   "fn": 55,
+   "fp": 6,
+   "tn": 292,
+   "neg_recall": 9.8,
+   "pos_specificity": 98.0,
+   "balanced_acc": 53.9,
+   "mcc": 0.163
+  }
+ },
+ "signed_boundary": {
+  "sign_acc": [
+   312,
+   360
+  ],
+  "sign_acc_big": [
+   237,
+   247
+  ],
+  "predicted_negative": 52,
+  "confusion": {
+   "tp": 33,
+   "fn": 28,
+   "fp": 19,
+   "tn": 279,
+   "neg_recall": 54.1,
+   "pos_specificity": 93.6,
+   "balanced_acc": 73.9,
+   "mcc": 0.509
+  }
+ },
+ "observed_negative": 61,
+ "ci95": {
+  "e17_signed": [
+   82.8,
+   89.8
+  ],
+  "e17_signed_big": [
+   92.7,
+   97.8
+  ],
+  "e17_old": [
+   78.5,
+   86.3
+  ],
+  "e11_signed": [
+   81.1,
+   90.6
+  ],
+  "e11_signed_big": [
+   89.5,
+   97.4
+  ]
+ }
+}

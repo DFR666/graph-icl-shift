@@ -48,4 +48,9 @@ Note: top: the boundary k* = k0 - slope * alpha is fitted by maximizing sign agr
 | alpha > 0, k in {6, 8} | 84 | +18.58 | 4.8% |
 | alpha > 0, k >= 12 | 84 | +17.31 | 1.2% |
 
-Note: the boundary k* = 3.75 - 3.25 alpha is fixed from E11 and not refitted; cells are means over two seeds. A refit on E17 gives k0 = 2.75, slope 6.25, 314/360. Source: `outputs/e17_boundary_validation.json`, `outputs/e18_boundary_validation.json`.
+| predictor | sign accuracy | harmful cells detected | balanced accuracy | MCC |
+|---|---|---|---|---|
+| v3 reference (Proposition 3) | 298/360 (82.8%) | 6/61 (9.8%) | 53.9% | 0.163 |
+| signed boundary (Proposition 5) | 312/360 (86.7%) | 33/61 (54.1%) | 73.9% | 0.509 |
+
+Note: the boundary k* = 3.75 - 3.25 alpha is fixed from E11 and not refitted; cells are means over two seeds. A refit on E17 gives k0 = 2.75, slope 6.25, 314/360. The last block compares the two predictors on the same 360 cells (61 harmful); Wilson 95% CI for the signed sign accuracy is [82.8, 89.8] and [92.7, 97.8] for |gain| >= 2 pp. Source: `outputs/e17_boundary_validation.json`, `outputs/e18_boundary_validation.json`, `outputs/e20_law_comparison.json`.

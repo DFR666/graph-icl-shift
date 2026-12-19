@@ -174,6 +174,29 @@ def main():
     )
     s = s.replace(h85, s8 + "\n\n" + h85, 1)
 
+    # 10b. context-size limit of the plug-in rule (E21, Reed98)
+    anchor_85 = ("while it removes three hand-set thresholds and the five-point grid and improves calibration "
+                 "on both splits.")
+    assert anchor_85 in s
+    s = s.replace(anchor_85, anchor_85 + "\n\n" + (
+        "**Context-size limit of the rule (E21: Reed98).** Reed98 is the seventh graph of the benchmark "
+        "and was not used in any design step. It is binary (C = 2, h = 0.45, alpha = -0.10), so its "
+        "budget cells have only 6 or 10 out-of-fold context nodes, the smallest in the study. On the six "
+        "cells (k in {3, 5}, seeds 42/0/1; Table 14b; `outputs/e21_reed98.json`) the rule fires in all six, but the "
+        "closed-form weight leaves the convex range in four (lambda_hat* = 1.17, 1.80, 2.36 and 2.99) and "
+        "is clipped to 1, so the plug-in rule reduces to label propagation. The plug-in rule averages "
+        "50.41% against 50.78% for Ephris (-0.37 pp, 95% CI [-5.14, +4.24], 4 wins and 2 losses, p = 1.0) "
+        "and 50.56% for the grid rule, while calibration improves (ECE 0.1563 to 0.1234). The two large "
+        "losses (-8.85 and -7.25 pp) are cells where label propagation alone reaches 47.6% and 44.9% and "
+        "an estimate from 6 or 10 nodes cannot detect it. The failure boundary of the rule is therefore "
+        "the size of the out-of-fold context rather than the graph: lambda_hat* is a ratio of two sample "
+        "covariances with O(1/n_oof) noise. Even at n_oof >= 9 the rule is not risk-free: on the six graphs "
+        "of Table 14 the smallest out-of-fold context is 9 (PubMed, C = 3, k = 3), lambda_hat* exceeds 1 in "
+        "3 of 48 cells (maximum 1.17), and single-cell losses of up to 6.47 pp occur (Texas, k = 3, seed 0: "
+        "64.12% against 57.65% at lambda_hat* = 0.42); the out-of-fold guard of Section 8.5 abstains on "
+        "that cell and restores the Ephris accuracy."
+    ), 1)
+
     # 11. discussion paragraph after "A law with a boundary."
     key_d = "points to a second mechanism, denoising by aggregation, that a first-moment analysis does not capture."
     assert key_d in s
@@ -195,7 +218,7 @@ def main():
     )
     s = s.replace(key_d, key_d + disc, 1)
 
-    # 12. limitation (vi)
+    # 12. limitation (vi) and (vii)
     key_l = "which would require pooling contexts from several graphs or a hierarchical prior over lambda."
     assert key_l in s
     lim = (
@@ -208,7 +231,14 @@ def main():
         "graphs the discriminant is not observable without labels, and the label-free feature homophily is "
         "only a coarse proxy for its sign (Section 8.4)."
     )
-    s = s.replace(key_l, key_l + lim, 1)
+    lim7 = (
+        " (vii) The plug-in rule of Proposition 6 is a small-sample estimate: lambda_hat* is a ratio of two "
+        "out-of-fold sample covariances, and when the out-of-fold context is tiny the weight overshoots the "
+        "convex range (on Reed98, C = 2, k in {3, 5}, n_oof in {6, 10}, lambda_hat* exceeds 1 in 4 of 6 "
+        "cells and the mean gain is -0.37 pp; E21). On the six graphs of Table 14 the smallest out-of-fold "
+        "context is 9 and single-cell losses of up to 6.47 pp occur, which the out-of-fold guard removes."
+    )
+    s = s.replace(key_l, key_l + lim + lim7, 1)
 
     # 13. conclusion
     old_c1 = ("Proposition 3 adds the prototype-estimation variance V(k) = L^2 + 2 mu^2/k + 2 d/k + d/k^2 and "
