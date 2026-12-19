@@ -114,6 +114,11 @@ def parse_tables():
     return blocks
 
 
+def protect_math_stars(text):
+    """Protect the math tokens lambda*, lambda_hat* from emphasis parsing."""
+    return re.sub(r"(lambda_hat|lambda)\*", r"\1@@AST@@", text)
+
+
 def parse_figures():
     txt = open(os.path.join(PAPER, "DRAFT_V3.md"), encoding="utf-8").read()
     m = re.search(r"## Figure captions\n(.*)$", txt, re.S)
@@ -144,7 +149,7 @@ def build():
     body = re.sub(r"\n---\n\n## Figure captions\n.*$", "\n", body, flags=re.S)
 
     # References: markdown paragraphs -> hanging indent
-    md_html = markdown.markdown(body, extensions=["tables", "sane_lists"])
+    md_html = markdown.markdown(protect_math_stars(body), extensions=["tables", "sane_lists"]).replace("@@AST@@", "*")
     idx = md_html.find("<h2>References</h2>")
     if idx >= 0:
         end = md_html.find("<h2>", idx + 5)
