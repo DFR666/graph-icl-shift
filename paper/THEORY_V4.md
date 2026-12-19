@@ -3,7 +3,12 @@
 Companion to `THEORY.md` (Propositions 1-2) and `THEORY_V3.md` (Propositions 3-4).
 This note adds the signed part of the theory (Propositions 4-5; the Brier-optimal
 fusion proposition of `THEORY_V3.md` is Proposition 6 in the manuscript) and records the
-empirical validation on the 3000-run E11 grid (`outputs/e16_signed_law.json`).
+empirical validation on the 3000-run E11 grid (`outputs/e16_signed_law.json`), the
+independent E17/E18 grid (`outputs/e17_boundary_validation.json`), the Monte Carlo check
+of Propositions 4-5 (`outputs/e19_props45_check.json`), the comparison against the
+v3 reference (`outputs/e20_law_comparison.json`) and the two scope results of the
+plug-in fusion rule (E21 Reed98, `outputs/e21_reed98_stats.json`; E22 per-query
+weights, `outputs/e22_stats.json`).
 
 ## 0. Why a signed law
 
@@ -195,6 +200,82 @@ negative cells (n = 32), k in {6, 8} has +1.21 pp and 28.1%, and k >= 12 has
 to 1.2% at k >= 12.  A refit on E17 gives k0 = 2.75, slope 6.25, 314/360: the level
 of the boundary generalizes, its slope is less tightly identified.
 
+## 4d. Harmful-cell detection: signed boundary against the v3 reference (E20)
+
+Sign accuracy over all cells is dominated by the positive majority (299 of the 360
+E17 cells have gain > 0), so a non-negative reference is right by default.  The
+discriminating test is the 61 harmful cells (gain < 0).  On the same 360 E17 cells
+(`e20_oldlaw_vs_signed.py`, `outputs/e20_law_comparison.json`):
+
+| predictor | sign accuracy | predicted negative | harmful detected | balanced accuracy | MCC |
+|---|---|---|---|---|---|
+| v3 reference (Prop. 3, non-negative) | 298/360 (82.8%) | 12 | 6/61 (recall 9.8%) | 53.9% | 0.163 |
+| signed boundary (Eq. 3, fixed) | 312/360 (86.7%) | 52 | 33/61 (recall 54.1%) | 73.9% | 0.509 |
+
+Wilson 95% intervals for the E17 sign accuracy are [82.8, 89.8] for the signed
+boundary and [78.5, 86.3] for the v3 reference; for |gain| >= 2 pp they are
+[92.7, 97.8] (237/247).  The signed law is not merely more accurate on average; it
+is the only one of the two that locates the harm region at all (precision 33/52 =
+63.5% against 6/12 = 50.0% for the reference).
+
+## 4e. Context-size floor of the plug-in fusion rule (E21)
+
+Proposition 6 estimates the Brier-optimal mixture weight lambda* from pooled
+out-of-fold (OOF) predictions of a 3-fold split of the context.  Its error is
+O(1/n_oof), where n_oof is the number of context nodes held out across the folds.
+On the six design graphs of E12 the smallest n_oof is 9 (PubMed, k = 3) and
+lambda* > 1 in 3 of 48 cells (maximum 1.17); on Reed98, a binary graph with k = 3
+or 5 per class, n_oof is only 6 or 10 and lambda* exceeds the convex range in 4 of
+6 cells (1.17, 1.80, 2.36, 2.99), so the deployed weight is clipped to 1.  The
+mean accuracy on the 6 Reed98 cells is 50.78 (Ephris), 50.56 (grid, F2R-CV), 50.41
+(plug-in, clip to [0, 1]) and 52.43 (NLL weight); the paired difference plug-in
+minus Ephris is -0.37 pp (bootstrap 95% CI [-5.14, +4.24], 4 wins / 2 losses,
+p = 1.0), and the grid variant is -0.21 pp ([-5.01, +4.47], 4/2).  Calibration
+still improves (ECE 0.1563 -> 0.1234) and the plug-in weight tracks the grid
+weight (Spearman 0.845).  In E12 the worst single cell loses 6.47 pp (Texas, k = 3,
+seed 0: 64.12 -> 57.65, lambda* = 0.42) and an OOF abstention guard recovers the
+Ephris accuracy there (acc_pluglam 0.231 < acc_ephris 0.308 on OOF).  The rule
+therefore has a context-size floor: below roughly ten OOF nodes its estimate is
+noise, and the safe deployment is the global plug-in with an abstention guard.
+
+## 4f. Per-query weights: oracle headroom versus estimation error (E22)
+
+Proposition 6 is stated for a single scalar weight per cell.  A per-query weight
+lambda_i = clip(<e_i - p_E,i, p_L,i - p_E,i> / ||p_L,i - p_E,i||^2, 0, 1) is
+available in closed form only with the query label; for deployment one needs a
+label-free mapping from query features (seven: max p_L, entropy(p_L), max p_E,
+entropy(p_E), ||p_L - p_E||, argmax agreement, LP top-two margin) to lambda.
+On 48 cells (citation graphs, 5 seeds, k = 3, 5; WebKB, 3 seeds, k = 3, 5) the
+oracle weight gains +11.9 pp over the global plug-in (CI [10.37, 13.65], 48/0;
+design +14.14, held-out +12.07, WebKB +9.53), but a ridge mapping fitted on the
+OOF nodes of the same cell loses 1.88 pp (CI [-4.04, -0.30], p = 0.082) and a
+binned mapping loses 0.41 pp (p = 0.866) pooled; on WebKB both lose more than
+2.6 pp.  OOF lambda_i is 0 in 47.2% of nodes and 1 in 35.5%.  The oracle gap is
+thus an estimation problem (9 to 35 OOF nodes against 7 features), not a
+functional-form problem, and the scalar rule of Proposition 6 is kept.
+
+## 4g. Real-graph test (E24)
+
+The boundary is about the sign of the structure gain, so it can be tested on public graphs by
+measuring the gain directly as accuracy(Ephris with edges) - accuracy(Ephris without edges).
+Six graphs are evaluated at k in {1, 3, 5, 10, 20} per class (21 cells): the three citation
+graphs (alpha = 0.68 to 0.78) at k = 3 and 5, and the three WebKB graphs (alpha = -0.17 to
+-0.03) at all five budgets.  With alpha = (C h - 1)/(C - 1) from the graph's class count and
+edge homophily and the E11 constants left untouched, Eq. (3) predicts the sign in 18/21 cells
+(85.7%, Wilson 95% CI [65.4, 95.0]); recall on the 5 negative cells is 4/5 (80.0%),
+specificity 14/16 (87.5%), balanced accuracy 83.8%, MCC 0.636.  On the heterophilous graphs
+the contrast is present: below the boundary (k <= k*, n = 6) the mean gain is +0.01 pp with
+67% negative cells, above it (k > k*, n = 9) +3.73 pp with no negative cell (one-sided
+Mann-Whitney p = 0.0088).  On the citation graphs the gain is positive in 5 of 6 cells (mean
++6.00 pp; PubMed at k = 5 is -1.25 pp).  The harm is shallow on real graphs (at most 1.9 pp),
+unlike the CSBM grid (-2.95 pp in the alpha < 0, k <= 5 region), and a boundary-gated predictor
+that switches to the no-edge variant wherever k <= k* changes 6 of 21 cells and is neutral
+(net -0.07 pp, 4 wins / 2 losses).  The label-free feature homophily h_feat ranks the six
+graphs in the same order as alpha (Spearman 0.957).  Caveats: the citation graphs were not
+run at k = 1, 10, 20 (their harm region, k* = 1.22 to 1.53, is untested), and alpha itself
+needs labels.  Source: `outputs/e14_abstain.json`, `outputs/e24_realgraph_boundary.json`,
+`outputs/e24_realgraph_boundary_stats.json`; script `e24_realgraph_analyze.py`.
+
 ## 5. What the signed law adds
 
 1. It explains why Proposition 3 fails at low context: the model's effective
@@ -216,4 +297,9 @@ tightly identified.  (ii) The Gaussian reference A_C(m; 1/2) is an approximation
 (Remark 3.3), and at k = 1 it over-predicts the gain even for positive alpha.
 (iii) The effective-weight diagnostic is model-based.  (iv) The constants were
 fitted on the same grid used for evaluation; the transfer numbers in Section 4
-are the honest out-of-sample estimates.
+are the honest out-of-sample estimates.  (v) The plug-in fusion rule of
+Proposition 6 has a context-size floor (Section 4e): below about ten OOF nodes
+the lambda* estimate is noise (Reed98: 6 or 10 OOF nodes, lambda* > 1 in 4 of 6
+cells, mean gain -0.37 pp).  (vi) Per-query weights have a large oracle headroom
+(+11.9 pp) that a label-free mapping fitted on 9 to 35 OOF nodes does not
+realise (Section 4f), so the theory does not claim per-query adaptivity.  (vii) The real-graph test (Section 4g) covers 21 cells on six graphs; the citation graphs were not run at k = 1, 10, 20, alpha needs labels, and the harm on real graphs is shallow (at most 1.9 pp), so the test supports the sign of the boundary rather than its magnitude.

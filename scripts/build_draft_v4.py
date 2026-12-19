@@ -246,24 +246,28 @@ def main():
     key_l = "which would require pooling contexts from several graphs or a hierarchical prior over lambda."
     assert key_l in s
     lim = (
-        " (vi) The signed boundary of Proposition 5 is calibrated on the E11 grid: the constants k_0 = 3.75 "
+        " (viii) The signed boundary of Proposition 5 is calibrated on the E11 grid: the constants k_0 = 3.75 "
         "and slope 3.25 are fitted, the transfer within E11 is 81-84% sign accuracy, and a fixed-boundary "
         "test on the independent E17 grid (new seeds, budgets and class counts) gives 312/360 = 86.7% "
         "(237/247 with |gain| >= 2 pp). A refit on E17 gives the same accuracy with a different slope "
         "(k_0 = 2.75, slope 6.25), so the level of the boundary is better identified than its slope, and the "
-        "effective-weight inversion is model-based. The harm region has been tested on the CSBM grid; on real "
-        "graphs the discriminant is not observable without labels, and the label-free feature homophily is "
-        "only a coarse proxy for its sign (Section 8.4)."
+        "effective-weight inversion is model-based. The harm region has been tested on the CSBM grid "
+        "(E11, E17) and, with the fixed constants, on six real graphs at k in {1, 3, 5, 10, 20} (E24: "
+        "18/21 signs, 85.7%; below the boundary on the heterophilous graphs the mean gain is +0.01 pp "
+        "with 67% negative cells against +3.73 pp and none negative above it, p = 0.0088), where the harm "
+        "is shallow (at most 1.9 pp) and the citation graphs were not run at k = 1, 10, 20; alpha itself "
+        "needs labels, and the label-free feature homophily ranks the six graphs in the same order "
+        "(Spearman 0.957) but is only a proxy for its sign (Section 8.4)."
     )
     lim7 = (
-        " (vii) The plug-in rule of Proposition 6 is a small-sample estimate: lambda_hat* is a ratio of two "
+        " (ix) The plug-in rule of Proposition 6 is a small-sample estimate: lambda_hat* is a ratio of two "
         "out-of-fold sample covariances, and when the out-of-fold context is tiny the weight overshoots the "
         "convex range (on Reed98, C = 2, k in {3, 5}, n_oof in {6, 10}, lambda_hat* exceeds 1 in 4 of 6 "
         "cells and the mean gain is -0.37 pp; E21). On the six graphs of Table 14 the smallest out-of-fold "
         "context is 9 and single-cell losses of up to 6.47 pp occur, which the out-of-fold guard removes."
     )
     lim8 = (
-        " (viii) The per-query extension of Proposition 6 is closed-form only with query labels: label-free "
+        " (x) The per-query extension of Proposition 6 is closed-form only with query labels: label-free "
         "mappings fitted on the 9 to 35 out-of-fold nodes of a cell do not improve on the global weight "
         "(ridge -1.88 pp, bin -0.41 pp pooled over 48 cells; E22), so the oracle headroom of +11.9 pp "
         "remains unrealised."
@@ -292,7 +296,10 @@ def main():
               "structure losing to its own no-edge control in 61% of the cells with alpha < 0 and k <= 5 "
               "against 4% at k >= 10, shows that the headroom that edges can fill is largest in the "
               "failing regime, and, on an independent 1440-run grid with new seeds, budgets and class "
-              "counts, predicts 312 of 360 signs (237 of 247 with |gain| >= 2 pp).")
+              "counts, predicts 312 of 360 signs (237 of 247 with |gain| >= 2 pp), and, with the fixed constants on "
+              "six real graphs at k in {1, 3, 5, 10, 20}, predicts 18 of 21 signs (85.7%), with the "
+              "harm region below the boundary on the heterophilous graphs (+0.01 pp, 67% negative) "
+              "separated from the region above it (+3.73 pp, none negative, p = 0.0088).")
     assert old_c2 in s
     s = s.replace(old_c2, new_c2, 1)
 

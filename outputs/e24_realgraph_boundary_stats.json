@@ -1,0 +1,621 @@
+{
+ "n_cells": 21,
+ "boundary": {
+  "k0": 3.75,
+  "slope": 3.25
+ },
+ "sign_agree": [
+  18,
+  21
+ ],
+ "sign_agree_pct": 85.7,
+ "sign_agree_ci95": [
+  65.4,
+  95.0
+ ],
+ "confusion": {
+  "tp": 4,
+  "fn": 1,
+  "fp": 2,
+  "tn": 14,
+  "neg_recall": 80.0,
+  "pos_specificity": 87.5,
+  "balanced_acc": 83.8,
+  "mcc": 0.636
+ },
+ "predicted_negative": 6,
+ "observed_negative": 5,
+ "regions": {
+  "alpha_neg_k_below_kstar": {
+   "n": 6,
+   "mean_gain_pp": 0.012,
+   "median_gain_pp": -0.481,
+   "frac_negative": 0.667,
+   "min": -1.897,
+   "max": 2.745
+  },
+  "alpha_neg_k_above_kstar": {
+   "n": 9,
+   "mean_gain_pp": 3.73,
+   "median_gain_pp": 2.582,
+   "frac_negative": 0.0,
+   "min": 0.442,
+   "max": 9.259
+  },
+  "alpha_pos_k_below_kstar": {
+   "n": 0,
+   "mean_gain_pp": null,
+   "median_gain_pp": null,
+   "frac_negative": null,
+   "min": null,
+   "max": null
+  },
+  "alpha_pos_k_above_kstar": {
+   "n": 6,
+   "mean_gain_pp": 6.001,
+   "median_gain_pp": 6.702,
+   "frac_negative": 0.167,
+   "min": -1.253,
+   "max": 15.758
+  }
+ },
+ "by_k": {
+  "1": {
+   "n": 3,
+   "mean_gain_pp": -0.57,
+   "median_gain_pp": -0.749,
+   "frac_negative": 0.667,
+   "min": -1.897,
+   "max": 0.936
+  },
+  "3": {
+   "n": 6,
+   "mean_gain_pp": 2.625,
+   "median_gain_pp": 1.377,
+   "frac_negative": 0.333,
+   "min": -0.565,
+   "max": 8.091
+  },
+  "5": {
+   "n": 6,
+   "mean_gain_pp": 5.502,
+   "median_gain_pp": 4.403,
+   "frac_negative": 0.167,
+   "min": -1.253,
+   "max": 15.758
+  },
+  "10": {
+   "n": 3,
+   "mean_gain_pp": 1.861,
+   "median_gain_pp": 2.506,
+   "frac_negative": 0.0,
+   "min": 0.495,
+   "max": 2.582
+  },
+  "20": {
+   "n": 3,
+   "mean_gain_pp": 5.674,
+   "median_gain_pp": 6.522,
+   "frac_negative": 0.0,
+   "min": 2.881,
+   "max": 7.619
+  }
+ },
+ "spearman_hfeat_alpha": {
+  "rho": 0.957,
+  "p": 0.0
+ },
+ "gate": {
+  "cells_changed": 6,
+  "mean_gain_over_ephris_pp": -0.003,
+  "total_gain_over_ephris_pp": -0.072,
+  "wins": 4,
+  "losses": 2,
+  "oracle_gain_pp": 4.861
+ },
+ "contrast_alpha_neg": {
+  "n_below": 6,
+  "n_above": 9,
+  "mean_below_pp": 0.012,
+  "mean_above_pp": 3.73,
+  "diff_pp": 3.718,
+  "mwu_p_one_sided": 0.0088
+ },
+ "cells": [
+  {
+   "dataset": "citeseer",
+   "level": "k3",
+   "k": 3,
+   "n_seeds": 5,
+   "classes": 6,
+   "homophily": 0.736,
+   "alpha": 0.6832,
+   "k_star": 1.53,
+   "pred_neg": false,
+   "gain_pp": 5.863,
+   "gain_seed_sd": 1.987,
+   "seed_neg_frac": 0.0,
+   "seeds": [
+    2.871,
+    8.371,
+    6.346,
+    6.256,
+    5.47
+   ],
+   "acc_Ephris": 41.185,
+   "acc_noEdge": 35.322,
+   "acc_LP": 35.781,
+   "h_feat": 4.366
+  },
+  {
+   "dataset": "citeseer",
+   "level": "k5",
+   "k": 5,
+   "n_seeds": 5,
+   "classes": 6,
+   "homophily": 0.736,
+   "alpha": 0.6832,
+   "k_star": 1.53,
+   "pred_neg": false,
+   "gain_pp": 7.54,
+   "gain_seed_sd": 2.029,
+   "seed_neg_frac": 0.0,
+   "seeds": [
+    4.095,
+    9.281,
+    8.735,
+    7.825,
+    7.765
+   ],
+   "acc_Ephris": 46.909,
+   "acc_noEdge": 39.369,
+   "acc_LP": 37.913,
+   "h_feat": 4.366
+  },
+  {
+   "dataset": "cora",
+   "level": "k3",
+   "k": 3,
+   "n_seeds": 5,
+   "classes": 7,
+   "homophily": 0.81,
+   "alpha": 0.7783,
+   "k_star": 1.22,
+   "pred_neg": false,
+   "gain_pp": 8.091,
+   "gain_seed_sd": 5.138,
+   "seed_neg_frac": 0.0,
+   "seeds": [
+    3.387,
+    15.184,
+    11.686,
+    6.178,
+    4.019
+   ],
+   "acc_Ephris": 42.36,
+   "acc_noEdge": 34.269,
+   "acc_LP": 59.419,
+   "h_feat": 3.006
+  },
+  {
+   "dataset": "cora",
+   "level": "k5",
+   "k": 5,
+   "n_seeds": 5,
+   "classes": 7,
+   "homophily": 0.81,
+   "alpha": 0.7783,
+   "k_star": 1.22,
+   "pred_neg": false,
+   "gain_pp": 15.758,
+   "gain_seed_sd": 2.668,
+   "seed_neg_frac": 0.0,
+   "seeds": [
+    18.593,
+    17.77,
+    16.311,
+    13.917,
+    12.196
+   ],
+   "acc_Ephris": 56.221,
+   "acc_noEdge": 40.464,
+   "acc_LP": 63.113,
+   "h_feat": 3.006
+  },
+  {
+   "dataset": "cornell",
+   "level": "k1",
+   "k": 1,
+   "n_seeds": 3,
+   "classes": 5,
+   "homophily": 0.123,
+   "alpha": -0.0963,
+   "k_star": 4.063,
+   "pred_neg": true,
+   "gain_pp": 0.936,
+   "gain_seed_sd": 8.186,
+   "seed_neg_frac": 0.667,
+   "seeds": [
+    -1.685,
+    10.112,
+    -5.618
+   ],
+   "acc_Ephris": 43.258,
+   "acc_noEdge": 42.322,
+   "acc_LP": 22.472,
+   "h_feat": 1.108
+  },
+  {
+   "dataset": "cornell",
+   "level": "k3",
+   "k": 3,
+   "n_seeds": 3,
+   "classes": 5,
+   "homophily": 0.123,
+   "alpha": -0.0963,
+   "k_star": 4.063,
+   "pred_neg": true,
+   "gain_pp": -0.397,
+   "gain_seed_sd": 1.913,
+   "seed_neg_frac": 0.667,
+   "seeds": [
+    -1.19,
+    1.786,
+    -1.786
+   ],
+   "acc_Ephris": 41.865,
+   "acc_noEdge": 42.262,
+   "acc_LP": 21.429,
+   "h_feat": 1.108
+  },
+  {
+   "dataset": "cornell",
+   "level": "k5",
+   "k": 5,
+   "n_seeds": 3,
+   "classes": 5,
+   "homophily": 0.123,
+   "alpha": -0.0963,
+   "k_star": 4.063,
+   "pred_neg": false,
+   "gain_pp": 1.266,
+   "gain_seed_sd": 1.096,
+   "seed_neg_frac": 0.0,
+   "seeds": [
+    1.899,
+    1.899,
+    0.0
+   ],
+   "acc_Ephris": 54.219,
+   "acc_noEdge": 52.954,
+   "acc_LP": 28.903,
+   "h_feat": 1.108
+  },
+  {
+   "dataset": "cornell",
+   "level": "k10",
+   "k": 10,
+   "n_seeds": 3,
+   "classes": 5,
+   "homophily": 0.123,
+   "alpha": -0.0963,
+   "k_star": 4.063,
+   "pred_neg": false,
+   "gain_pp": 2.506,
+   "gain_seed_sd": 3.709,
+   "seed_neg_frac": 0.0,
+   "seeds": [
+    0.0,
+    6.767,
+    0.752
+   ],
+   "acc_Ephris": 67.669,
+   "acc_noEdge": 65.163,
+   "acc_LP": 22.055,
+   "h_feat": 1.108
+  },
+  {
+   "dataset": "cornell",
+   "level": "k20",
+   "k": 20,
+   "n_seeds": 3,
+   "classes": 5,
+   "homophily": 0.123,
+   "alpha": -0.0963,
+   "k_star": 4.063,
+   "pred_neg": false,
+   "gain_pp": 6.522,
+   "gain_seed_sd": 1.883,
+   "seed_neg_frac": 0.0,
+   "seeds": [
+    7.609,
+    7.609,
+    4.348
+   ],
+   "acc_Ephris": 82.246,
+   "acc_noEdge": 75.725,
+   "acc_LP": 11.594,
+   "h_feat": 1.108
+  },
+  {
+   "dataset": "pubmed",
+   "level": "k3",
+   "k": 3,
+   "n_seeds": 5,
+   "classes": 3,
+   "homophily": 0.802,
+   "alpha": 0.703,
+   "k_star": 1.465,
+   "pred_neg": false,
+   "gain_pp": 0.01,
+   "gain_seed_sd": 1.994,
+   "seed_neg_frac": 0.8,
+   "seeds": [
+    -0.249,
+    3.329,
+    -0.817,
+    -0.198,
+    -2.014
+   ],
+   "acc_Ephris": 52.429,
+   "acc_noEdge": 52.419,
+   "acc_LP": 61.616,
+   "h_feat": 3.797
+  },
+  {
+   "dataset": "pubmed",
+   "level": "k5",
+   "k": 5,
+   "n_seeds": 5,
+   "classes": 3,
+   "homophily": 0.802,
+   "alpha": 0.703,
+   "k_star": 1.465,
+   "pred_neg": false,
+   "gain_pp": -1.253,
+   "gain_seed_sd": 1.906,
+   "seed_neg_frac": 0.6,
+   "seeds": [
+    -1.33,
+    1.178,
+    -3.248,
+    0.081,
+    -2.944
+   ],
+   "acc_Ephris": 58.08,
+   "acc_noEdge": 59.333,
+   "acc_LP": 68.058,
+   "h_feat": 3.797
+  },
+  {
+   "dataset": "texas",
+   "level": "k1",
+   "k": 1,
+   "n_seeds": 3,
+   "classes": 5,
+   "homophily": 0.061,
+   "alpha": -0.1738,
+   "k_star": 4.315,
+   "pred_neg": true,
+   "gain_pp": -0.749,
+   "gain_seed_sd": 1.806,
+   "seed_neg_frac": 0.333,
+   "seeds": [
+    0.0,
+    0.562,
+    -2.809
+   ],
+   "acc_Ephris": 32.022,
+   "acc_noEdge": 32.772,
+   "acc_LP": 11.798,
+   "h_feat": 1.043
+  },
+  {
+   "dataset": "texas",
+   "level": "k3",
+   "k": 3,
+   "n_seeds": 3,
+   "classes": 5,
+   "homophily": 0.061,
+   "alpha": -0.1738,
+   "k_star": 4.315,
+   "pred_neg": true,
+   "gain_pp": 2.745,
+   "gain_seed_sd": 1.891,
+   "seed_neg_frac": 0.0,
+   "seeds": [
+    3.529,
+    4.118,
+    0.588
+   ],
+   "acc_Ephris": 49.804,
+   "acc_noEdge": 47.059,
+   "acc_LP": 25.686,
+   "h_feat": 1.043
+  },
+  {
+   "dataset": "texas",
+   "level": "k5",
+   "k": 5,
+   "n_seeds": 3,
+   "classes": 5,
+   "homophily": 0.061,
+   "alpha": -0.1738,
+   "k_star": 4.315,
+   "pred_neg": false,
+   "gain_pp": 9.259,
+   "gain_seed_sd": 9.093,
+   "seed_neg_frac": 0.333,
+   "seeds": [
+    17.284,
+    11.111,
+    -0.617
+   ],
+   "acc_Ephris": 68.724,
+   "acc_noEdge": 59.465,
+   "acc_LP": 26.543,
+   "h_feat": 1.043
+  },
+  {
+   "dataset": "texas",
+   "level": "k10",
+   "k": 10,
+   "n_seeds": 3,
+   "classes": 5,
+   "homophily": 0.061,
+   "alpha": -0.1738,
+   "k_star": 4.315,
+   "pred_neg": false,
+   "gain_pp": 2.582,
+   "gain_seed_sd": 6.543,
+   "seed_neg_frac": 0.333,
+   "seeds": [
+    5.634,
+    -4.93,
+    7.042
+   ],
+   "acc_Ephris": 69.014,
+   "acc_noEdge": 66.432,
+   "acc_LP": 15.023,
+   "h_feat": 1.043
+  },
+  {
+   "dataset": "texas",
+   "level": "k20",
+   "k": 20,
+   "n_seeds": 3,
+   "classes": 5,
+   "homophily": 0.061,
+   "alpha": -0.1738,
+   "k_star": 4.315,
+   "pred_neg": false,
+   "gain_pp": 7.619,
+   "gain_seed_sd": 3.434,
+   "seed_neg_frac": 0.0,
+   "seeds": [
+    11.429,
+    4.762,
+    6.667
+   ],
+   "acc_Ephris": 83.492,
+   "acc_noEdge": 75.873,
+   "acc_LP": 27.302,
+   "h_feat": 1.043
+  },
+  {
+   "dataset": "wisconsin",
+   "level": "k1",
+   "k": 1,
+   "n_seeds": 3,
+   "classes": 5,
+   "homophily": 0.178,
+   "alpha": -0.0275,
+   "k_star": 3.839,
+   "pred_neg": true,
+   "gain_pp": -1.897,
+   "gain_seed_sd": 8.76,
+   "seed_neg_frac": 0.333,
+   "seeds": [
+    -11.789,
+    4.878,
+    1.22
+   ],
+   "acc_Ephris": 44.986,
+   "acc_noEdge": 46.883,
+   "acc_LP": 16.938,
+   "h_feat": 1.129
+  },
+  {
+   "dataset": "wisconsin",
+   "level": "k3",
+   "k": 3,
+   "n_seeds": 3,
+   "classes": 5,
+   "homophily": 0.178,
+   "alpha": -0.0275,
+   "k_star": 3.839,
+   "pred_neg": true,
+   "gain_pp": -0.565,
+   "gain_seed_sd": 3.845,
+   "seed_neg_frac": 0.667,
+   "seeds": [
+    3.814,
+    -2.119,
+    -3.39
+   ],
+   "acc_Ephris": 62.147,
+   "acc_noEdge": 62.712,
+   "acc_LP": 23.305,
+   "h_feat": 1.129
+  },
+  {
+   "dataset": "wisconsin",
+   "level": "k5",
+   "k": 5,
+   "n_seeds": 3,
+   "classes": 5,
+   "homophily": 0.178,
+   "alpha": -0.0275,
+   "k_star": 3.839,
+   "pred_neg": false,
+   "gain_pp": 0.442,
+   "gain_seed_sd": 2.902,
+   "seed_neg_frac": 0.333,
+   "seeds": [
+    0.885,
+    3.097,
+    -2.655
+   ],
+   "acc_Ephris": 61.357,
+   "acc_noEdge": 60.914,
+   "acc_LP": 21.091,
+   "h_feat": 1.129
+  },
+  {
+   "dataset": "wisconsin",
+   "level": "k10",
+   "k": 10,
+   "n_seeds": 3,
+   "classes": 5,
+   "homophily": 0.178,
+   "alpha": -0.0275,
+   "k_star": 3.839,
+   "pred_neg": false,
+   "gain_pp": 0.495,
+   "gain_seed_sd": 5.513,
+   "seed_neg_frac": 0.667,
+   "seeds": [
+    6.436,
+    -0.495,
+    -4.455
+   ],
+   "acc_Ephris": 71.782,
+   "acc_noEdge": 71.287,
+   "acc_LP": 25.413,
+   "h_feat": 1.129
+  },
+  {
+   "dataset": "wisconsin",
+   "level": "k20",
+   "k": 20,
+   "n_seeds": 3,
+   "classes": 5,
+   "homophily": 0.178,
+   "alpha": -0.0275,
+   "k_star": 3.839,
+   "pred_neg": false,
+   "gain_pp": 2.881,
+   "gain_seed_sd": 3.772,
+   "seed_neg_frac": 0.333,
+   "seeds": [
+    3.704,
+    6.173,
+    -1.235
+   ],
+   "acc_Ephris": 85.597,
+   "acc_noEdge": 82.716,
+   "acc_LP": 23.663,
+   "h_feat": 1.129
+  }
+ ]
+}

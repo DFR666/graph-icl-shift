@@ -36,10 +36,16 @@ def main():
     ap.add_argument("--datasets", default="cornell,texas,wisconsin")
     ap.add_argument("--seeds", default="42,0,1")
     ap.add_argument("--levels", default="k3,k5")
+    ap.add_argument("--device", default="auto", help="auto, cpu or cuda")
     ap.add_argument("--out", default=os.path.join(OUT_DIR, "e14_abstain.json"))
     args = ap.parse_args()
 
-    device = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
+    if args.device == "cpu":
+        device = torch.device("cpu")
+    elif args.device == "cuda":
+        device = torch.device("cuda:0")
+    else:
+        device = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
     datasets = [s.strip() for s in args.datasets.split(",") if s.strip()]
     seeds = [int(s) for s in args.seeds.split(",") if s.strip()]
     levels = set(s.strip() for s in args.levels.split(",") if s.strip())

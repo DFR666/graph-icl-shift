@@ -16,6 +16,10 @@ def main():
     block = open(os.path.join(PARTS, "tables_3bc.md"), encoding="utf-8").read().strip()
     assert "## Table 4." in s
     s = s.replace("## Table 4.", block + "\n\n## Table 4.", 1)
+    block_e = open(os.path.join(PARTS, "tables_3e.md"), encoding="utf-8").read().strip()
+    assert "## Table 4." in s
+    s = s.replace("## Table 4.", block_e + chr(10) + chr(10) + "## Table 4.", 1)
+
     block2 = open(os.path.join(PARTS, "tables_14b.md"), encoding="utf-8").read().strip()
     assert "## Table 15." in s
     block3 = open(os.path.join(PARTS, "tables_14c.md"), encoding="utf-8").read().strip()
