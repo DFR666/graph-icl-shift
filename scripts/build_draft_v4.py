@@ -197,6 +197,30 @@ def main():
         "that cell and restores the Ephris accuracy."
     ), 1)
 
+    # 10c. per-query adaptive weight (E22, R2)
+    anchor_22 = "that cell and restores the Ephris accuracy."
+    assert anchor_22 in s
+    s = s.replace(anchor_22, anchor_22 + "\n\n" + (
+        "**Per-query weights (E22: R2).** Proposition 6 estimates one weight per cell. The Brier-optimal "
+        "weight of a single query i is lambda_i = clip(<e_i - p_E,i, p_L,i - p_E,i>/||p_L,i - p_E,i||^2, 0, 1), "
+        "which varies across queries: on the 48 cells, 47% of the out-of-fold nodes have lambda_i = 0 and "
+        "36% have lambda_i = 1. With query labels this oracle weight gains +11.9 pp over the global plug-in "
+        "rule (95% CI [+10.37, +13.65], 48 wins, 0 losses), and the headroom is present in every group "
+        "(design +14.1, held-out +12.1, WebKB +9.5 pp; Table 14c), so the single scalar leaves per-query "
+        "structure unused. A label-free mapping from query-time observables (LP confidence, entropies, "
+        "||p_L - p_E||, argmax agreement, LP margin) to lambda_i, fitted on the 9 to 35 out-of-fold nodes "
+        "of a cell, does not realise this headroom out of sample. A ridge regression gives +0.58 pp over "
+        "the plug-in rule on the design seeds (p = 0.17), -0.62 pp on the held-out seeds and -5.19 pp on "
+        "WebKB (p = 0.001); a three-bin rule on the LP margin gives +1.31 pp (p = 0.006), +0.30 pp and "
+        "-2.60 pp (p = 0.001). Pooled over the 48 cells the bin rule is -0.41 pp (p = 0.87) and the ridge "
+        "rule -1.88 pp (p = 0.08), and neither improves ECE (0.1072 for the global rule, 0.1153 and 0.1095 "
+        "for ridge and bin). The oracle gap is therefore a limit of estimation rather than of the functional "
+        "form: the mapping is fitted on fewer calibration nodes than it has parameters and does not transfer "
+        "from the context to the queries. We keep the global plug-in rule as the deployed rule and read E22 "
+        "as the per-query counterpart of the context-size limit in E21: the Brier weight is closed-form at "
+        "the cell level and needs labels to be closed-form at the query level."
+    ), 1)
+
     # 11. discussion paragraph after "A law with a boundary."
     key_d = "points to a second mechanism, denoising by aggregation, that a first-moment analysis does not capture."
     assert key_d in s
@@ -238,7 +262,13 @@ def main():
         "cells and the mean gain is -0.37 pp; E21). On the six graphs of Table 14 the smallest out-of-fold "
         "context is 9 and single-cell losses of up to 6.47 pp occur, which the out-of-fold guard removes."
     )
-    s = s.replace(key_l, key_l + lim + lim7, 1)
+    lim8 = (
+        " (viii) The per-query extension of Proposition 6 is closed-form only with query labels: label-free "
+        "mappings fitted on the 9 to 35 out-of-fold nodes of a cell do not improve on the global weight "
+        "(ridge -1.88 pp, bin -0.41 pp pooled over 48 cells; E22), so the oracle headroom of +11.9 pp "
+        "remains unrealised."
+    )
+    s = s.replace(key_l, key_l + lim + lim7 + lim8, 1)
 
     # 13. conclusion
     old_c1 = ("Proposition 3 adds the prototype-estimation variance V(k) = L^2 + 2 mu^2/k + 2 d/k + d/k^2 and "

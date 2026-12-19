@@ -18,7 +18,8 @@ def main():
     s = s.replace("## Table 4.", block + "\n\n## Table 4.", 1)
     block2 = open(os.path.join(PARTS, "tables_14b.md"), encoding="utf-8").read().strip()
     assert "## Table 15." in s
-    s = s.replace("## Table 15.", block2 + "\n\n## Table 15.", 1)
+    block3 = open(os.path.join(PARTS, "tables_14c.md"), encoding="utf-8").read().strip()
+    s = s.replace("## Table 15.", block2 + "\n\n" + block3 + "\n\n## Table 15.", 1)
     out = os.path.join(PAPER, "TABLES_V4.md")
     open(out, "w", encoding="utf-8").write(s)
     print("wrote", out, "chars", len(s))
