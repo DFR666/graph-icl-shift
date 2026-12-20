@@ -221,6 +221,32 @@ def main():
         "the cell level and needs labels to be closed-form at the query level."
     ), 1)
 
+    # 10d. large graph (E23, Coauthor-CS)
+    anchor_23 = "the cell level and needs labels to be closed-form at the query level."
+    assert anchor_23 in s
+    s = s.replace(anchor_23, anchor_23 + "\n\n" + (
+        "**Large graph (E23: Coauthor-CS).** Coauthor-CS (18,333 nodes, 6,805 features, 15 classes, "
+        "homophily 0.808) is the only graph in the study large enough to test the rule at scale. Because "
+        "15 classes exceed the 10-way head of the checkpoint, Ephris decodes with an eight-column ECOC "
+        "codebook and one inference takes 10 to 12 minutes, so the six cells (k in {3, 5}, seeds 42/0/1; "
+        "Table 14d; `outputs/e23_coauthor.json`) are run once each, with out-of-fold contexts of 45 and 75 "
+        "nodes. The plug-in rule averages 84.51% against 84.31% for Ephris (+0.20 pp, 95% CI [0.00, +0.57], "
+        "3 wins, 0 losses, p = 0.25), the grid rule 84.47% (+0.15 pp, 2 wins, 1 loss) and the NLL arm "
+        "68.91%: lambda_nll leaves [0, 1] in all six cells and clipping sends it to pure label propagation "
+        "in five and pure Ephris in one. The scalar is small and mostly abstains: lambda_hat* is 0.216, "
+        "0.038 and 0.014 in the three cells where it is positive, and -0.070, -0.152 and -0.188 where it is "
+        "negative and clipped to 0, so the rule never fuses more than 22% label propagation, never exceeds "
+        "1, and never falls below Ephris. The abstentions are earned: out-of-fold accuracy is 57.8-66.7% "
+        "for label propagation against 74.7-88.9% for Ephris, and the Brier weight reads that gap "
+        "correctly. Calibration does not improve on this graph (ECE 0.1941 for Ephris, 0.2077 for the "
+        "plug-in rule, 0.2408 for the grid rule), which fits the six-graph result that the calibration "
+        "gain of the rule travels with a large fusion weight. With n_oof = 45 and 75 the weight also stays "
+        "inside the convex range in all six cells, the counterpart of the Reed98 overshoot at n_oof = 6 "
+        "and 10. Coauthor-CS therefore behaves like the citation graphs rather than like Reed98: the rule "
+        "is safe, gains 0.2 pp on average, and its value at scale is that it decides not to fuse when "
+        "label propagation is weaker than the backbone."
+    ), 1)
+
     # 11. discussion paragraph after "A law with a boundary."
     key_d = "points to a second mechanism, denoising by aggregation, that a first-moment analysis does not capture."
     assert key_d in s
@@ -272,7 +298,13 @@ def main():
         "(ridge -1.88 pp, bin -0.41 pp pooled over 48 cells; E22), so the oracle headroom of +11.9 pp "
         "remains unrealised."
     )
-    s = s.replace(key_l, key_l + lim + lim7 + lim8, 1)
+    lim9 = (
+        " (xi) The large-graph test (E23: Coauthor-CS, 15 classes) covers six cells at k in {3, 5} with "
+        "three seeds and one run per cell, because the eight-column ECOC decoder makes a single inference "
+        "take 10 to 12 minutes; there the plug-in rule is safe (never below Ephris, +0.20 pp, 3 wins and "
+        "0 losses) and abstains in three cells, but it does not lower ECE (0.2077 against 0.1941 for Ephris)."
+    )
+    s = s.replace(key_l, key_l + lim + lim7 + lim8 + lim9, 1)
 
     # 13. conclusion
     old_c1 = ("Proposition 3 adds the prototype-estimation variance V(k) = L^2 + 2 mu^2/k + 2 d/k + d/k^2 and "
@@ -306,6 +338,34 @@ def main():
     old_c3 = "Proposition 6 converts the fusion into a single cross-fitted scalar:"
     assert old_c3 in s
     # already Proposition 6 from the global replace; nothing to do
+
+    # 15. E23 large-graph test: dataset sentence, limitation (iii), conclusion
+    old_ds = ("An eighth graph, Coauthor-CS (18333 nodes, 6805 features, 15 classes, 0.808), was downloaded "
+              "and preprocessed but not included in the main experiments because a single Ephris inference "
+              "takes more than 11 minutes on our hardware; we note this in the limitations.")
+    assert old_ds in s
+    new_ds = ("An eighth graph, Coauthor-CS (18333 nodes, 6805 features, 15 classes, homophily 0.808), is "
+              "used only for the large-graph test of the plug-in fusion rule (Section 8.5, E23): a single "
+              "Ephris inference takes 10 to 12 minutes on our hardware because 15 classes exceed the 10-way "
+              "head of the checkpoint and trigger an eight-column ECOC decoder, so the graph is run at "
+              "k in {3, 5} with three seeds (six cells).")
+    s = s.replace(old_ds, new_ds, 1)
+
+    old_l3 = ("(iii) The shift comparison with hardened baselines covers four graphs and three seeds; "
+              "Reed98 is evaluated with the original protocol only, and Coauthor-CS could not be included "
+              "because a single inference takes more than 11 minutes on our hardware.")
+    assert old_l3 in s
+    new_l3 = ("(iii) The shift comparison with hardened baselines covers four graphs and three seeds; "
+              "Reed98 and Coauthor-CS are evaluated with the original protocol only (Coauthor-CS in the "
+              "large-graph test of Section 8.5).")
+    s = s.replace(old_l3, new_l3, 1)
+
+    old_c3b = "depends on the strength of the backbone."
+    assert old_c3b in s
+    new_c3b = (old_c3b + " On the large graph Coauthor-CS (18,333 nodes, 15 classes, eight-column ECOC) the "
+               "rule is safe and mostly abstains: lambda_hat* stays in [-0.19, 0.22], it never falls below "
+               "Ephris, and it gains +0.20 pp with three wins and no losses.")
+    s = s.replace(old_c3b, new_c3b, 1)
 
     # 14. Fig. 10 caption
     fig10 = (

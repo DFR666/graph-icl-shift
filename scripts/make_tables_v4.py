@@ -23,7 +23,8 @@ def main():
     block2 = open(os.path.join(PARTS, "tables_14b.md"), encoding="utf-8").read().strip()
     assert "## Table 15." in s
     block3 = open(os.path.join(PARTS, "tables_14c.md"), encoding="utf-8").read().strip()
-    s = s.replace("## Table 15.", block2 + "\n\n" + block3 + "\n\n## Table 15.", 1)
+    block4 = open(os.path.join(PARTS, "tables_14d.md"), encoding="utf-8").read().strip()
+    s = s.replace("## Table 15.", block2 + "\n\n" + block3 + "\n\n" + block4 + "\n\n## Table 15.", 1)
     out = os.path.join(PAPER, "TABLES_V4.md")
     open(out, "w", encoding="utf-8").write(s)
     print("wrote", out, "chars", len(s))

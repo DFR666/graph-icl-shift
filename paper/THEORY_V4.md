@@ -276,6 +276,23 @@ run at k = 1, 10, 20 (their harm region, k* = 1.22 to 1.53, is untested), and al
 needs labels.  Source: `outputs/e14_abstain.json`, `outputs/e24_realgraph_boundary.json`,
 `outputs/e24_realgraph_boundary_stats.json`; script `e24_realgraph_analyze.py`.
 
+## 4h. Large-graph test (E23)
+
+Coauthor-CS (18,333 nodes, 6,805 features, 15 classes, homophily 0.808) is the largest graph in
+the study.  Because 15 classes exceed the 10-way head of the checkpoint, Ephris decodes with an
+eight-column ECOC codebook, so one inference takes 10 to 12 minutes and each cell is run once
+(3-fold out-of-fold context, n_oof = 45 at k = 3 and 75 at k = 5).  Six cells (k in {3, 5},
+seeds 42/0/1): Ephris 84.31%, grid 84.47%, plug-in 84.51%, NLL 68.91% mean accuracy.  plug-in -
+Ephris = +0.20 pp (95% CI [0.00, +0.57], 3 wins / 0 losses, p = 0.25); grid - Ephris +0.15 pp
+(2 wins / 1 loss); plug-in - grid +0.05 pp.  lambda* = 0.216, 0.038, 0.014 in the three cells
+where it is positive, and -0.070, -0.152, -0.188 in the three where it is negative (clipped to 0,
+so the rule abstains and coincides with Ephris); no cell exceeds 1.  Out-of-fold accuracy of label
+propagation is 57.8-66.7% against 74.7-88.9% for Ephris.  ECE: Ephris 0.1941, plug-in 0.2077,
+grid 0.2408, NLL 0.2172, so on this graph the rule does not improve calibration.  With n_oof = 45
+and 75 the weight stays inside [0, 1], the counterpart of the Reed98 overshoot at n_oof = 6 and
+10.  Source: `outputs/e23_coauthor.json`, `outputs/e23_coauthor_stats.json`; script
+`e23_coauthor_analyze.py`.
+
 ## 5. What the signed law adds
 
 1. It explains why Proposition 3 fails at low context: the model's effective
@@ -302,4 +319,4 @@ Proposition 6 has a context-size floor (Section 4e): below about ten OOF nodes
 the lambda* estimate is noise (Reed98: 6 or 10 OOF nodes, lambda* > 1 in 4 of 6
 cells, mean gain -0.37 pp).  (vi) Per-query weights have a large oracle headroom
 (+11.9 pp) that a label-free mapping fitted on 9 to 35 OOF nodes does not
-realise (Section 4f), so the theory does not claim per-query adaptivity.  (vii) The real-graph test (Section 4g) covers 21 cells on six graphs; the citation graphs were not run at k = 1, 10, 20, alpha needs labels, and the harm on real graphs is shallow (at most 1.9 pp), so the test supports the sign of the boundary rather than its magnitude.
+realise (Section 4f), so the theory does not claim per-query adaptivity.  (vii) The real-graph test (Section 4g) covers 21 cells on six graphs; the citation graphs were not run at k = 1, 10, 20, alpha needs labels, and the harm on real graphs is shallow (at most 1.9 pp), so the test supports the sign of the boundary rather than its magnitude.  (viii) The large-graph test (Section 4h) covers six cells on one graph with one run per cell; the plug-in rule is safe and abstains in half of them but does not lower ECE there, so the calibration gain of the rule is a six-graph result rather than a scale-invariant property.
