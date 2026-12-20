@@ -279,11 +279,11 @@ def main():
         "(k_0 = 2.75, slope 6.25), so the level of the boundary is better identified than its slope, and the "
         "effective-weight inversion is model-based. The harm region has been tested on the CSBM grid "
         "(E11, E17) and, with the fixed constants, on six real graphs at k in {1, 3, 5, 10, 20} (E24: "
-        "18/21 signs, 85.7%; below the boundary on the heterophilous graphs the mean gain is +0.01 pp "
+        "19/24 signs, 79.2%; below the boundary on the heterophilous graphs the mean gain is +0.01 pp "
         "with 67% negative cells against +3.73 pp and none negative above it, p = 0.0088), where the harm "
-        "is shallow (at most 1.9 pp) and the citation graphs were not run at k = 1, 10, 20; alpha itself "
+        "is shallow (at most 1.9 pp) and the citation graphs were not run at k = 10, 20; alpha itself "
         "needs labels, and the label-free feature homophily ranks the six graphs in the same order "
-        "(Spearman 0.957) but is only a proxy for its sign (Section 8.4)."
+        "(Spearman 0.903 over the 24 cells, 0.771 per graph) but is only a proxy for its sign (Section 8.4)."
     )
     lim7 = (
         " (ix) The plug-in rule of Proposition 6 is a small-sample estimate: lambda_hat* is a ratio of two "
@@ -329,7 +329,7 @@ def main():
               "against 4% at k >= 10, shows that the headroom that edges can fill is largest in the "
               "failing regime, and, on an independent 1440-run grid with new seeds, budgets and class "
               "counts, predicts 312 of 360 signs (237 of 247 with |gain| >= 2 pp), and, with the fixed constants on "
-              "six real graphs at k in {1, 3, 5, 10, 20}, predicts 18 of 21 signs (85.7%), with the "
+              "six real graphs at k in {1, 3, 5, 10, 20}, predicts 19 of 24 signs (79.2%), with the "
               "harm region below the boundary on the heterophilous graphs (+0.01 pp, 67% negative) "
               "separated from the region above it (+3.73 pp, none negative, p = 0.0088).")
     assert old_c2 in s

@@ -2,12 +2,14 @@
 
 Gain = accuracy(Ephris) - accuracy(Ephris-noEdge), mean over seeds (pp). alpha = (C h - 1)/(C - 1); k* = 3.75 - 3.25 alpha; boundary predicts negative iff k <= k*.
 
-Sign agreement: 18/21 (85.7%), Wilson 95% CI [65.4, 95.0]. Predicted negative 6, observed negative 5. Recall 80.0%, balanced accuracy 83.8%, MCC 0.636.
+Sign agreement: 19/24 (79.2%), Wilson 95% CI [59.5, 90.8]. Predicted negative 9, observed negative 6. Recall 83.3%, balanced accuracy 80.6%, MCC 0.547.
 
 | dataset | C | h | alpha | k* | k | seeds | pred | gain (pp) | sd | neg seeds | Ephris | noEdge | LP | agree |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| citeseer | 6 | 0.74 | +0.683 | 1.53 | 1 | 5 | neg | -0.69 | 2.292 | 0.60 | 25.0 | 25.6 | 26.8 | Y |
 | citeseer | 6 | 0.74 | +0.683 | 1.53 | 3 | 5 | pos | +5.86 | 1.987 | 0.00 | 41.2 | 35.3 | 35.8 | Y |
 | citeseer | 6 | 0.74 | +0.683 | 1.53 | 5 | 5 | pos | +7.54 | 2.029 | 0.00 | 46.9 | 39.4 | 37.9 | Y |
+| cora | 7 | 0.81 | +0.778 | 1.22 | 1 | 5 | neg | +0.46 | 2.173 | 0.40 | 20.6 | 20.2 | 40.9 | N |
 | cora | 7 | 0.81 | +0.778 | 1.22 | 3 | 5 | pos | +8.09 | 5.138 | 0.00 | 42.4 | 34.3 | 59.4 | Y |
 | cora | 7 | 0.81 | +0.778 | 1.22 | 5 | 5 | pos | +15.76 | 2.668 | 0.00 | 56.2 | 40.5 | 63.1 | Y |
 | cornell | 5 | 0.12 | -0.096 | 4.06 | 1 | 3 | neg | +0.94 | 8.186 | 0.67 | 43.3 | 42.3 | 22.5 | N |
@@ -15,6 +17,7 @@ Sign agreement: 18/21 (85.7%), Wilson 95% CI [65.4, 95.0]. Predicted negative 6,
 | cornell | 5 | 0.12 | -0.096 | 4.06 | 5 | 3 | pos | +1.27 | 1.096 | 0.00 | 54.2 | 53.0 | 28.9 | Y |
 | cornell | 5 | 0.12 | -0.096 | 4.06 | 10 | 3 | pos | +2.51 | 3.709 | 0.00 | 67.7 | 65.2 | 22.1 | Y |
 | cornell | 5 | 0.12 | -0.096 | 4.06 | 20 | 3 | pos | +6.52 | 1.883 | 0.00 | 82.2 | 75.7 | 11.6 | Y |
+| pubmed | 3 | 0.80 | +0.703 | 1.47 | 1 | 5 | neg | +0.51 | 1.32 | 0.20 | 42.1 | 41.6 | 45.3 | N |
 | pubmed | 3 | 0.80 | +0.703 | 1.47 | 3 | 5 | pos | +0.01 | 1.994 | 0.80 | 52.4 | 52.4 | 61.6 | Y |
 | pubmed | 3 | 0.80 | +0.703 | 1.47 | 5 | 5 | pos | -1.25 | 1.906 | 0.60 | 58.1 | 59.3 | 68.1 | N |
 | texas | 5 | 0.06 | -0.174 | 4.32 | 1 | 3 | neg | -0.75 | 1.806 | 0.33 | 32.0 | 32.8 | 11.8 | Y |
@@ -35,20 +38,20 @@ Contrast on alpha < 0: below boundary n = 6 mean +0.01 pp vs above n = 9 mean +3
 |---|---|---|---|---|
 | alpha_neg_k_below_kstar | 6 | +0.01 | -0.48 | 0.67 |
 | alpha_neg_k_above_kstar | 9 | +3.73 | +2.58 | 0.00 |
-| alpha_pos_k_below_kstar | 0 | - | - | - |
+| alpha_pos_k_below_kstar | 3 | +0.09 | +0.46 | 0.33 |
 | alpha_pos_k_above_kstar | 6 | +6.00 | +6.70 | 0.17 |
 
 ## By k
 
 | k | n | mean gain (pp) | frac negative |
 |---|---|---|---|
-| 1 | 3 | -0.57 | 0.67 |
+| 1 | 6 | -0.24 | 0.50 |
 | 3 | 6 | +2.62 | 0.33 |
 | 5 | 6 | +5.50 | 0.17 |
 | 10 | 3 | +1.86 | 0.00 |
 | 20 | 3 | +5.67 | 0.00 |
 
-Spearman(h_feat, alpha) over cells: rho = 0.957, p = 0.0.
+Spearman(h_feat, alpha) over cells: rho = 0.903, p = 0.0.
 
-Gate: changes 6 of 21 cells; mean -0.00 pp/cell (total -0.07 pp, 4W/2L); oracle switch +4.86 pp.
+Gate: changes 9 of 24 cells; mean -0.01 pp/cell (total -0.35 pp, 5W/4L); oracle switch +5.55 pp.
 Source: `outputs/e14_abstain.json` (k = 3, 5) and `outputs/e24_realgraph_boundary*.json` (k = 1, 10, 20); script `scripts/e24_realgraph_analyze.py`.

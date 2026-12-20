@@ -1,30 +1,30 @@
 {
- "n_cells": 21,
+ "n_cells": 24,
  "boundary": {
   "k0": 3.75,
   "slope": 3.25
  },
  "sign_agree": [
-  18,
-  21
+  19,
+  24
  ],
- "sign_agree_pct": 85.7,
+ "sign_agree_pct": 79.2,
  "sign_agree_ci95": [
-  65.4,
-  95.0
+  59.5,
+  90.8
  ],
  "confusion": {
-  "tp": 4,
+  "tp": 5,
   "fn": 1,
-  "fp": 2,
+  "fp": 4,
   "tn": 14,
-  "neg_recall": 80.0,
-  "pos_specificity": 87.5,
-  "balanced_acc": 83.8,
-  "mcc": 0.636
+  "neg_recall": 83.3,
+  "pos_specificity": 77.8,
+  "balanced_acc": 80.6,
+  "mcc": 0.547
  },
- "predicted_negative": 6,
- "observed_negative": 5,
+ "predicted_negative": 9,
+ "observed_negative": 6,
  "regions": {
   "alpha_neg_k_below_kstar": {
    "n": 6,
@@ -43,12 +43,12 @@
    "max": 9.259
   },
   "alpha_pos_k_below_kstar": {
-   "n": 0,
-   "mean_gain_pp": null,
-   "median_gain_pp": null,
-   "frac_negative": null,
-   "min": null,
-   "max": null
+   "n": 3,
+   "mean_gain_pp": 0.092,
+   "median_gain_pp": 0.459,
+   "frac_negative": 0.333,
+   "min": -0.693,
+   "max": 0.51
   },
   "alpha_pos_k_above_kstar": {
    "n": 6,
@@ -61,10 +61,10 @@
  },
  "by_k": {
   "1": {
-   "n": 3,
-   "mean_gain_pp": -0.57,
-   "median_gain_pp": -0.749,
-   "frac_negative": 0.667,
+   "n": 6,
+   "mean_gain_pp": -0.239,
+   "median_gain_pp": -0.117,
+   "frac_negative": 0.5,
    "min": -1.897,
    "max": 0.936
   },
@@ -102,16 +102,16 @@
   }
  },
  "spearman_hfeat_alpha": {
-  "rho": 0.957,
+  "rho": 0.903,
   "p": 0.0
  },
  "gate": {
-  "cells_changed": 6,
-  "mean_gain_over_ephris_pp": -0.003,
-  "total_gain_over_ephris_pp": -0.072,
-  "wins": 4,
-  "losses": 2,
-  "oracle_gain_pp": 4.861
+  "cells_changed": 9,
+  "mean_gain_over_ephris_pp": -0.015,
+  "total_gain_over_ephris_pp": -0.349,
+  "wins": 5,
+  "losses": 4,
+  "oracle_gain_pp": 5.554
  },
  "contrast_alpha_neg": {
   "n_below": 6,
@@ -122,6 +122,31 @@
   "mwu_p_one_sided": 0.0088
  },
  "cells": [
+  {
+   "dataset": "citeseer",
+   "level": "k1",
+   "k": 1,
+   "n_seeds": 5,
+   "classes": 6,
+   "homophily": 0.736,
+   "alpha": 0.6832,
+   "k_star": 1.53,
+   "pred_neg": true,
+   "gain_pp": -0.693,
+   "gain_seed_sd": 2.292,
+   "seed_neg_frac": 0.6,
+   "seeds": [
+    -0.843,
+    0.482,
+    -0.241,
+    1.596,
+    -4.456
+   ],
+   "acc_Ephris": 24.956,
+   "acc_noEdge": 25.649,
+   "acc_LP": 26.775,
+   "h_feat": 4.366
+  },
   {
    "dataset": "citeseer",
    "level": "k3",
@@ -171,6 +196,31 @@
    "acc_noEdge": 39.369,
    "acc_LP": 37.913,
    "h_feat": 4.366
+  },
+  {
+   "dataset": "cora",
+   "level": "k1",
+   "k": 1,
+   "n_seeds": 5,
+   "classes": 7,
+   "homophily": 0.81,
+   "alpha": 0.7783,
+   "k_star": 1.22,
+   "pred_neg": true,
+   "gain_pp": 0.459,
+   "gain_seed_sd": 2.173,
+   "seed_neg_frac": 0.4,
+   "seeds": [
+    0.74,
+    -2.073,
+    -1.111,
+    1.222,
+    3.517
+   ],
+   "acc_Ephris": 20.637,
+   "acc_noEdge": 20.178,
+   "acc_LP": 40.94,
+   "h_feat": 3.006
   },
   {
    "dataset": "cora",
@@ -336,6 +386,31 @@
    "acc_noEdge": 75.725,
    "acc_LP": 11.594,
    "h_feat": 1.108
+  },
+  {
+   "dataset": "pubmed",
+   "level": "k1",
+   "k": 1,
+   "n_seeds": 5,
+   "classes": 3,
+   "homophily": 0.802,
+   "alpha": 0.703,
+   "k_star": 1.465,
+   "pred_neg": true,
+   "gain_pp": 0.51,
+   "gain_seed_sd": 1.32,
+   "seed_neg_frac": 0.2,
+   "seeds": [
+    -1.78,
+    0.984,
+    0.604,
+    1.415,
+    1.329
+   ],
+   "acc_Ephris": 42.076,
+   "acc_noEdge": 41.565,
+   "acc_LP": 45.289,
+   "h_feat": 3.797
   },
   {
    "dataset": "pubmed",

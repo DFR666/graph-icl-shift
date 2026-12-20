@@ -258,23 +258,27 @@ functional-form problem, and the scalar rule of Proposition 6 is kept.
 
 The boundary is about the sign of the structure gain, so it can be tested on public graphs by
 measuring the gain directly as accuracy(Ephris with edges) - accuracy(Ephris without edges).
-Six graphs are evaluated at k in {1, 3, 5, 10, 20} per class (21 cells): the three citation
-graphs (alpha = 0.68 to 0.78) at k = 3 and 5, and the three WebKB graphs (alpha = -0.17 to
+Six graphs are evaluated at k in {1, 3, 5, 10, 20} per class (24 cells): the three citation
+graphs (alpha = 0.68 to 0.78) at k = 1, 3 and 5, and the three WebKB graphs (alpha = -0.17 to
 -0.03) at all five budgets.  With alpha = (C h - 1)/(C - 1) from the graph's class count and
-edge homophily and the E11 constants left untouched, Eq. (3) predicts the sign in 18/21 cells
-(85.7%, Wilson 95% CI [65.4, 95.0]); recall on the 5 negative cells is 4/5 (80.0%),
-specificity 14/16 (87.5%), balanced accuracy 83.8%, MCC 0.636.  On the heterophilous graphs
+edge homophily and the E11 constants left untouched, Eq. (3) predicts the sign in 19/24 cells
+(79.2%, Wilson 95% CI [59.5, 90.8]); recall on the 6 negative cells is 5/6 (83.3%),
+specificity 14/18 (77.8%), balanced accuracy 80.6%, MCC 0.547.  On the heterophilous graphs
 the contrast is present: below the boundary (k <= k*, n = 6) the mean gain is +0.01 pp with
 67% negative cells, above it (k > k*, n = 9) +3.73 pp with no negative cell (one-sided
-Mann-Whitney p = 0.0088).  On the citation graphs the gain is positive in 5 of 6 cells (mean
-+6.00 pp; PubMed at k = 5 is -1.25 pp).  The harm is shallow on real graphs (at most 1.9 pp),
-unlike the CSBM grid (-2.95 pp in the alpha < 0, k <= 5 region), and a boundary-gated predictor
-that switches to the no-edge variant wherever k <= k* changes 6 of 21 cells and is neutral
-(net -0.07 pp, 4 wins / 2 losses).  The label-free feature homophily h_feat ranks the six
-graphs in the same order as alpha (Spearman 0.957).  Caveats: the citation graphs were not
-run at k = 1, 10, 20 (their harm region, k* = 1.22 to 1.53, is untested), and alpha itself
-needs labels.  Source: `outputs/e14_abstain.json`, `outputs/e24_realgraph_boundary.json`,
-`outputs/e24_realgraph_boundary_stats.json`; script `e24_realgraph_analyze.py`.
+Mann-Whitney p = 0.0088).  The predicted harm region of the citation graphs is the cell at
+k = 1: the gain there is +0.46 (Cora), -0.69 (Citeseer) and +0.51 (PubMed) pp, mean +0.09 pp
+with 1 of 3 negative, so the boundary locates the weakest citation cell but misses its sign on
+two of the three graphs; above the boundary the citation cells are positive in 5 of 6 cases
+(mean +6.00 pp; PubMed at k = 5 is -1.25 pp).  The harm is shallow on real graphs (at most
+1.9 pp), unlike the CSBM grid (-2.95 pp in the alpha < 0, k <= 5 region), and a
+boundary-gated predictor that switches to the no-edge variant wherever k <= k* changes 9 of
+24 cells and is neutral (net -0.35 pp, 5 wins / 4 losses).  The label-free feature homophily
+h_feat ranks the 24 cells as alpha does (Spearman 0.903; 0.771 over the six graphs).
+Caveats: the citation graphs were not run at k = 10 and 20, and alpha itself needs labels.
+Source: `outputs/e14_abstain.json`, `outputs/e24_realgraph_boundary.json`,
+`outputs/e24_realgraph_boundary_cite_k1.json`, `outputs/e24_realgraph_boundary_stats.json`;
+script `e24_realgraph_analyze.py`.
 
 ## 4h. Large-graph test (E23)
 
@@ -319,4 +323,4 @@ Proposition 6 has a context-size floor (Section 4e): below about ten OOF nodes
 the lambda* estimate is noise (Reed98: 6 or 10 OOF nodes, lambda* > 1 in 4 of 6
 cells, mean gain -0.37 pp).  (vi) Per-query weights have a large oracle headroom
 (+11.9 pp) that a label-free mapping fitted on 9 to 35 OOF nodes does not
-realise (Section 4f), so the theory does not claim per-query adaptivity.  (vii) The real-graph test (Section 4g) covers 21 cells on six graphs; the citation graphs were not run at k = 1, 10, 20, alpha needs labels, and the harm on real graphs is shallow (at most 1.9 pp), so the test supports the sign of the boundary rather than its magnitude.  (viii) The large-graph test (Section 4h) covers six cells on one graph with one run per cell; the plug-in rule is safe and abstains in half of them but does not lower ECE there, so the calibration gain of the rule is a six-graph result rather than a scale-invariant property.
+realise (Section 4f), so the theory does not claim per-query adaptivity.  (vii) The real-graph test (Section 4g) covers 24 cells on six graphs; the citation graphs were not run at k = 10 and 20, alpha needs labels, and the harm on real graphs is shallow (at most 1.9 pp), so the test supports the sign of the boundary rather than its magnitude.  (viii) The large-graph test (Section 4h) covers six cells on one graph with one run per cell; the plug-in rule is safe and abstains in half of them but does not lower ECE there, so the calibration gain of the rule is a six-graph result rather than a scale-invariant property.
