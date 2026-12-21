@@ -1,0 +1,132 @@
+"""Assemble paper/DRAFT_V5.md (compressed main text) from paper/v5_parts,
+the references of DRAFT_V4.md, and selected appendix tables relabelled B1..Bn.
+
+Main text: abstract <= 250 words, 10 sections, 5 tables, 3 figures.
+Appendix A: proofs. Appendix B: additional tables. Appendix C: remaining figure captions.
+"""
+import os
+import re
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PAPER = os.path.join(ROOT, "paper")
+PARTS = os.path.join(PAPER, "v5_parts")
+
+TITLE = ("# When Does Graph Structure Hurt Graph In-Context Learning? "
+         "A Semi-Empirical Signed Boundary and a Principled Fusion Rule")
+
+KEYWORDS = ("**Keywords:** graph in-context learning; graph foundation models; "
+            "finite-context estimation; structural bias; calibration; label propagation; node classification")
+
+SECTIONS = [
+    ("01_intro.md", "## 1. Introduction"),
+    ("02_related.md", "## 2. Related Work"),
+    ("03_setup.md", "## 3. Problem Setup and Protocol"),
+    ("04_theory.md", "## 4. A Finite-Context Theory of Graph Structure in In-Context Learning"),
+    ("05_synthetic.md", "## 5. Synthetic Evidence: The Semi-Empirical Signed Boundary"),
+    ("06_clean.md", "## 6. Graph ICL versus Hardened Baselines on Seven Graphs"),
+    ("07_shift.md", "## 7. Structural Shift and the L1 Artifact"),
+    ("08_correction.md", "## 8. Training-Free Corrections: From a Grid Rule to a Principled Rule"),
+    ("09_discussion.md", "## 9. Discussion and Limitations"),
+    ("10_conclusion.md", "## 10. Conclusion"),
+]
+
+# appendix table relabelling: source heading in TABLES_V4.md -> (new label, keep note)
+APPENDIX = [
+    ("Table 3.", "B1"), ("Table 3b.", "B2"), ("Table 3c.", "B3"), ("Table 3d.", "B4"),
+    ("Table 3e.", "B5"), ("Table 6 (high).", "B6"), ("Table 6 (low).", "B7"), ("Table 7.", "B8"),
+    ("Table 8.", "B9"), ("Table 9.", "B10"), ("Table 11.", "B11"), ("Table 9b.", "B12"),
+    ("Table 10.", "B13"), ("Table 14.", "B14"), ("Table 14b.", "B15"), ("Table 14c.", "B16"),
+    ("Table 14d.", "B17"), ("Table 15.", "B18"), ("Table 12.", "B19"), ("Table 13.", "B20"),
+    ("Table A1.", "B21"), ("Table A2.", "B22"), ("Table A3.", "B23"), ("Table A3b.", "B24"),
+]
+SECTION_FIX = {
+    "Section 8.5": "Section 8.2", "Section 8.4": "Section 8.1", "Section 5.4": "Section 5",
+    "Section 7.4": "Section 7.2", "Section 3.5": "Section 3.2", "Section 3.6": "Section 3.2",
+}
+TABLE_FIX = {"Table 14": "Table B14", "Table 15": "Table B18", "Table 12": "Table B19",
+             "Table 13": "Table B20", "Table 11": "Table B11", "Table 3e": "Table B5",
+             "Table 3d": "Table B4", "Table 3c": "Table B3", "Table 3b": "Table B2",
+             "Table 14b": "Table B15", "Table 14c": "Table B16", "Table 14d": "Table B17",
+             "Table 9b": "Table B12", "Table 9": "Table B10", "Table 8": "Table B9",
+             "Table 7": "Table B8", "Table 10": "Table B13"}
+
+
+def load(name):
+    return open(os.path.join(PARTS, name), encoding="utf-8").read().strip()
+
+
+def parse_v4_tables():
+    txt = open(os.path.join(PAPER, "TABLES_V4.md"), encoding="utf-8").read()
+    blocks = {}
+    cur = None
+    buf = []
+    for line in txt.splitlines():
+        m = re.match(r"^## (Table .+)$", line.strip())
+        if not m:
+            m = re.match(r"^\*\*(Table .+?)\*\*$", line.strip())
+        if m:
+            if cur:
+                blocks[cur] = "\n".join(buf).strip()
+            cur = m.group(1)
+            buf = []
+        elif cur is not None:
+            buf.append(line)
+    if cur:
+        blocks[cur] = "\n".join(buf).strip()
+    return blocks
+
+
+def clean_note(text):
+    for a, b in SECTION_FIX.items():
+        text = text.replace(a, b)
+    # longest keys first so Table 14b is not eaten by Table 14
+    for a in sorted(TABLE_FIX, key=len, reverse=True):
+        text = re.sub(re.escape(a) + r"(?!\d)", TABLE_FIX[a], text)
+    return text
+
+
+def main():
+    parts = [TITLE, "", "## Abstract", "", load("00_abstract.md"), "", KEYWORDS, ""]
+    for fname, header in SECTIONS:
+        parts += [header, "", load(fname), ""]
+    v4 = open(os.path.join(PAPER, "DRAFT_V4.md"), encoding="utf-8").read()
+    refs = v4.split("## References")[1].split("## Figure captions")[0].strip()
+    parts += ["## References", "", refs, ""]
+    parts += [load("appendix_a_proofs.md"), ""]
+
+    tables = parse_v4_tables()
+    by_key = {}
+    for cap, body in tables.items():
+        for prefix, label in APPENDIX:
+            if cap.startswith(prefix):
+                by_key[label] = (cap, body)
+                break
+    parts += ["## Appendix B. Additional tables", ""]
+    for prefix, label in APPENDIX:
+        if label not in by_key:
+            raise RuntimeError("missing appendix table " + label)
+        cap, body = by_key[label]
+        rest = cap[len(prefix):].strip()
+        body = clean_note(body)
+        parts += [f"## Table {label}. {rest}", "", body, ""]
+
+    figcaps = v4.split("## Figure captions")[1].strip()
+    lines = []
+    for line in figcaps.splitlines():
+        m = re.match(r"^\*\*Fig\. (\d+)\.\*\*\s*(.+)$", line.strip())
+        if m:
+            num = int(m.group(1))
+            if num in (9, 10):
+                continue  # Fig. 1 and Fig. 3 of v5 reuse the v4 boundary and fusion figures
+            cap = m.group(2).split("Source:")[0].strip()
+            lines.append(f"**Figure B{num}.** {cap}")
+    parts += ["## Appendix C. Additional figures", ""] + lines + [""]
+
+    out = os.path.join(PAPER, "DRAFT_V5.md")
+    s = "\n".join(parts)
+    open(out, "w", encoding="utf-8").write(s)
+    print("wrote", out, "chars", len(s))
+
+
+if __name__ == "__main__":
+    main()
