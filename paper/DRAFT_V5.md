@@ -10,7 +10,7 @@ Graph in-context learning (graph ICL) predicts node labels from a few labeled co
 
 Graph neural networks (GNNs) are the default tool for node classification, yet their deployment still assumes a labeled training set of reasonable size for every new graph. Graph foundation models have recently challenged this assumption. A particularly clean form of adaptation is graph in-context learning (graph ICL): a model pretrained on synthetic graphs receives a handful of labeled context nodes of a test graph and predicts the labels of all remaining nodes in a single forward pass, with no parameter updates [1, 2, 6]. Backbones differ in architecture and in the pretraining prior, and a growing benchmark literature ranks them [3, 7].
 
-The ranking question has crowded out a prior one. Structure is not free information: a neighbor average helps only when neighbors carry the class signal, and it hurts when they do not. Prior work on heterophily shows that GNNs fail when the homophily assumption breaks [9, 10, 30], and work on contextual stochastic block models (CSBMs) quantifies when structure helps a Bayes classifier [8, 13, 14, 38]. For graph ICL, however, three questions remain open. First, why does structure help at all, and when should it stop helping? Second, how does graph ICL behave when the structural properties of the graph change at test time, and how much of its apparent robustness is real? Third, can a training-free correction extend its operating envelope, and when should such a correction abstain?
+The ranking question has crowded out a prior one. Structure is not free information: a neighbor average helps only when neighbors carry the class signal, and it hurts when they do not. Prior work on heterophily shows that GNNs fail when the homophily assumption breaks [9, 10, 30], and work on contextual stochastic block models (CSBMs) quantifies when structure helps a Bayes classifier [8, 22, 23]. For graph ICL, however, three questions remain open. First, why does structure help at all, and when should it stop helping? Second, how does graph ICL behave when the structural properties of the graph change at test time, and how much of its apparent robustness is real? Third, can a training-free correction extend its operating envelope, and when should such a correction abstain?
 
 This paper answers these questions with a finite-context theory, a controlled synthetic grid, a stress test on public graphs, and a principled fusion rule. The theory starts from the neighbor-mean discriminant alpha = (C h - 1)/(C - 1) and a finite-context variance term, then models the pretrained predictor as a prior-locked propagator whose effective neighbor weight is anti-aligned at small context and is corrected only once the context is large enough. This yields a signed boundary in (k, alpha): on the CSBM grid it is well approximated by the semi-empirical line k* = 3.75 - 3.25 alpha, with two constants fitted once, and it predicts out of sample both on an independent grid and on six public graphs. The same analysis yields a Brier-optimal fusion weight lambda* with a closed-form out-of-fold estimate, which decides both whether and how much to fuse label propagation with the backbone, and which abstains on its own when label propagation is weaker than the backbone. We also document where the rule stops working: a context-size floor, an unrealised per-query oracle gap, and a safe but marginal behaviour on the largest graph.
 
@@ -20,17 +20,17 @@ Section 2 positions the work; Section 3 fixes the protocol; Section 4 develops t
 
 ## 2. Related Work
 
-**Graph in-context learning and graph foundation models.** In-context learning (ICL) was popularised by large language models, where a handful of input-output pairs in the prompt steers a frozen model [11], and was then isolated in controlled settings [12]. Graph ICL transfers the idea to graphs. GILT is a tuning-free graph transformer that uses class semantics and node features as tokens [2]; Ephris replaces dense attention with sparse message passing and is pretrained on synthetic structural causal models [1]; Node4All, NodePFN, Acacia, GTAlign and NodeGround extend the family with different pretraining corpora, priors and benchmarks [3, 4, 5, 6, 7]. Most of this literature compares architectures or ranks models; we instead ask when the graph channel itself helps or hurts, and our theory is orthogonal to the choice of backbone.
+**In-context learning and graph foundation models.** In-context learning (ICL) was popularised by large language models, where a handful of input-output pairs in the prompt steers a frozen model [11], and was then isolated in controlled settings [12]; theoretical work reads ICL as implicit gradient descent or Bayesian inference [13, 14, 15, 16]. Graph ICL transfers the idea to graphs. GILT is a tuning-free graph transformer that uses class semantics and node features as tokens [2]; Ephris replaces dense attention with sparse message passing and is pretrained on synthetic structural causal models [1]; Node4All, NodePFN, Acacia, GTAlign and NodeGround extend the family with different pretraining corpora, priors and benchmarks [3, 4, 5, 6, 7]. Closely related are prompt- and propagation-based approaches for node classification [17, 18, 19, 20, 21]. Most of this literature compares architectures or ranks models; we instead ask when the graph channel itself helps or hurts, and our theory is orthogonal to the choice of backbone.
 
-**Heterophily and structural bias.** GNNs degrade when edges connect different classes, and heterophily-aware designs such as GPRGNN and H2GCN recover part of the loss [9, 10]. A parallel line studies CSBMs and the conditions under which a Bayes classifier gains from the graph [8, 13, 14, 38]; our Propositions 1 to 3 are close in spirit to the known-mean analysis of [8, 13] but add the finite-context estimation variance and, more importantly, a model of the *pretrained* predictor as a prior-locked propagator. That model explains why a model that ignores the sign of the discriminant can lose to its own no-edge control, a regime that sign-adaptive analyses cannot represent.
+**Heterophily, oversmoothing and structural theory.** GNNs degrade when edges connect different classes, and heterophily-aware designs such as GPRGNN and H2GCN recover part of the loss [9, 10]; related analyses of homophily and heterophily include [27, 28, 29, 30, 31, 32]. Graph convolutions and oversmoothing have been analysed in terms of propagation operators and random walks [22, 23, 24, 25, 26]. Our Propositions 1 to 3 are close in spirit to the known-mean CSBM analysis of [8] but add the finite-context estimation variance and, more importantly, a model of the pretrained predictor as a prior-locked propagator; that model explains why a predictor that ignores the sign of the discriminant can lose to its own no-edge control, a regime that sign-adaptive analyses cannot represent. Distribution shift on graphs has been studied through invariance, robustness and out-of-distribution detection [38, 39, 40, 41, 42]; our shift suite complements these methods with a controlled structural perturbation grid.
 
-**Calibration, abstention and training-free correction.** Expected calibration error [15] and selective prediction are standard tools for deciding when a prediction should be trusted [16, 34]; temperature scaling is the simplest post-hoc calibrator [17]. Our fusion rule is in the same spirit but training-free and closed-form: the Brier-optimal mixture weight is a ratio of two out-of-fold covariances, and its sign decides whether to fuse at all. This connects to the older idea of optimal linear opinion pools [18] and to conformal abstention [16, 34], which we do not evaluate. Evaluation methodology also matters here: unfair splits, missing repeated runs and weak baselines distort graph-learning comparisons [53, 54, 30], and our L1/L2 result is a case in point.
+**Calibration, abstention and training-free correction.** Expected calibration error [45], modern calibration analyses [46, 47, 48, 49, 50] and conformal or selective prediction [51, 52] are standard tools for deciding when a prediction should be trusted. Test-time adaptation modifies the predictor at deployment [43, 44]; our fusion rule is training-free and closed-form instead: the Brier-optimal mixture weight is a ratio of two out-of-fold covariances, and its sign decides whether to fuse at all. This connects to classical label-propagation and graph-diffusion scores [33, 34, 35, 36, 37]. Evaluation methodology also matters here: unfair splits, missing repeated runs and weak baselines distort graph-learning comparisons [53, 54], and our L1/L2 result is a case in point.
 
 ## 3. Problem Setup and Protocol
 
 ### 3.1 Datasets, budgets and metrics
 
-We use seven public node classification graphs (Table 1): five core graphs (Cora, Cornell, Texas, Wisconsin, Reed98) and two larger citation graphs (Citeseer, PubMed). An eighth graph, Coauthor-CS (18,333 nodes, 6,805 features, 15 classes, homophily 0.808), is used only for the large-graph test of Section 8.4; because 15 classes exceed the 10-way head of the Ephris checkpoint, the model decodes with an eight-column error-correcting output code. Label budgets follow the earlier protocol: the high regime puts 50% of the labeled nodes per class in the context, the low regime k = 5 per class, and the shift suite uses k in {1, 3, 10, 20} per class. Splits are stratified and class-balanced unless a shift changes the balance; seeds are 42, 0, 1, 2, 3 for the baseline suite and 42, 0, 1 for the shift and fusion suites.
+We use seven public node classification graphs (Table 1): five core graphs (Cora, Cornell, Texas, Wisconsin [55, 56] and Reed98 [57]) and two larger citation graphs (Citeseer and PubMed [55, 58, 59]). An eighth graph, Coauthor-CS (18,333 nodes, 6,805 features, 15 classes, homophily 0.808), is used only for the large-graph test of Section 8.4; because 15 classes exceed the 10-way head of the Ephris checkpoint, the model decodes with an eight-column error-correcting output code. Label budgets follow the earlier protocol: the high regime puts 50% of the labeled nodes per class in the context, the low regime k = 5 per class, and the shift suite uses k in {1, 3, 10, 20} per class. Splits are stratified and class-balanced unless a shift changes the balance; seeds are 42, 0, 1, 2, 3 for the baseline suite and 42, 0, 1 for the shift and fusion suites.
 
 **Table 1.** Dataset statistics.
 
@@ -44,11 +44,11 @@ We use seven public node classification graphs (Table 1): five core graphs (Cora
 | Wisconsin | 251 | 575 | 1703 | 5 | 0.178 | 4.58 |
 | Reed98 | 962 | 19293 | 745 | 2 | 0.450 | 40.11 |
 
-Metrics are accuracy, macro-F1, and expected calibration error (ECE) with 15 equal-width bins [15]. The structure gain of a cell is accuracy(full graph) minus accuracy(no-edge control), where the no-edge control is the same model with all edges removed.
+Metrics are accuracy, macro-F1, and expected calibration error (ECE) with 15 equal-width bins [45]. The structure gain of a cell is accuracy(full graph) minus accuracy(no-edge control), where the no-edge control is the same model with all edges removed.
 
 ### 3.2 Backbones and baselines
 
-The primary backbone is Ephris [1], a sparse message-passing graph ICL model with released weights; it consumes raw node features. The second backbone is GILT [2], a tuning-free graph transformer that uses its own preprocessing (PCA to 128 dimensions and batch normalization) and test-time augmentation; it is evaluated on Cora, the three WebKB graphs, and two reproduction checks. The baselines are GCN [60], GAT [61], GraphSAGE [62], APPNP [63], GPRGNN [9], H2GCN [10], label propagation (LP) with normalized adjacency and alpha = 0.9 [34], and a two-layer MLP. All baselines are trained on the context nodes only, with 200 full-batch epochs, dropout 0.5, weight decay 5 x 10^-4, and hyperparameters (learning rate in {0.01, 0.005}, hidden width in {64, 128}) selected by three-fold stratified cross-validation inside the context and refit on the full context. The official protocol row-normalizes inputs to unit L1 norm for the GNN baselines; Ephris receives raw features. Section 7 shows that this asymmetry matters, and reruns the full shift suite with L2-normalized baselines.
+The primary backbone is Ephris [1], a sparse message-passing graph ICL model with released weights; it consumes raw node features. The second backbone is GILT [2], a tuning-free graph transformer that uses its own preprocessing (PCA to 128 dimensions and batch normalization) and test-time augmentation; it is evaluated on Cora, the three WebKB graphs, and two reproduction checks. The baselines are GCN [60], GAT [61], GraphSAGE [62], APPNP [63], GPRGNN [9], H2GCN [10], label propagation (LP) with normalized adjacency and alpha = 0.9 [33, 34], and a two-layer MLP. All models are implemented in PyTorch Geometric [64], and all baselines are trained on the context nodes only, with 200 full-batch epochs, dropout 0.5, weight decay 5 x 10^-4, and hyperparameters (learning rate in {0.01, 0.005}, hidden width in {64, 128}) selected by three-fold stratified cross-validation inside the context and refit on the full context. The official protocol row-normalizes inputs to unit L1 norm for the GNN baselines; Ephris receives raw features. Section 7 shows that this asymmetry matters, and reruns the full shift suite with L2-normalized baselines.
 
 ### 3.3 Shift operators and synthetic protocol
 
@@ -56,27 +56,23 @@ The shift suite applies sixteen perturbations in six families to the four core g
 
 ## 4. A Finite-Context Theory of Graph Structure in In-Context Learning
 
-### 4.1 The neighbor-mean discriminant
+### 4.1 Setting and the discriminant
 
-Let G = (V, E, X) be an undirected graph with C classes, edge homophily h (the probability that an edge joins same-class nodes), and node features drawn from class-conditional Gaussians with class means mu_c and isotropic noise. Let x̄_i be the mean feature of the neighbors of node i (self-loop excluded), and let x_i be its own feature.
+We work with a contextual stochastic block model (CSBM) with C classes, orthogonal class means mu_c (||mu_c||^2 = mu^2, &lt;mu_c, mu_c'&gt; = 0 for c != c'), node features x_i = mu_{c_i} + eps_i with eps_i ~ N(0, I_d), edge homophily h, and average degree d_bar. The neighbor mean of node i is x_bar_i = (x_i + sum_{j in N(i)} x_j)/(1 + d_bar); when the self-loop is removed we write x_bar_i^0 = sum_{j in N(i)} x_j/d_bar. We write alpha = (C h - 1)/(C - 1) for the discriminant and consider the family of propagated representations z_b = x + b x_bar with b in R: b = d_bar is the self-loop graph, b = 0 the no-edge control, and b > 0 a prior-locked positive propagator. Given the class, z_b has mean gamma_b mu_c with gamma_b = 1 + b alpha and covariance sigma_b^2 I_d with sigma_b^2 = 1 + b^2 tau^2 + 2 b c, where c = 1/(1 + d_bar) and tau^2 = (1 + d_bar (mu^2 (1 - alpha^2) + 1))/(1 + d_bar)^2 are the covariance parameters of the self-loop pair (x, x_bar). For two classes let L^2 = ||mu_c - mu_c'||^2 and m_0 = &lt;mu_c, mu_c - mu_c'&gt; (m_0 = mu^2 and L^2 = 2 mu^2 for orthogonal means). For C classes with equal pairwise margins m and equicorrelation rho of the C - 1 pairwise score differences, A_C(m; rho) = integral phi(z) Phi((m - sqrt(rho) z)/sqrt(1 - rho))^{C-1} dz is the accuracy of the maximum-score rule; it is strictly increasing in m, and rho = 1/2 for orthogonal means.
 
-**Proposition 1 (neighbor-mean signal).** E[x̄_i | c_i = c] = alpha mu_c with alpha = (C h - 1)/(C - 1). Hence the neighbor mean carries class information in proportion to alpha, is uninformative at h = 1/C, and is anti-aligned when h < 1/C.
+**Proposition 1 (neighbor-mean signal).** E[x_bar_i | c_i = c] = alpha mu_c. The neighbor mean carries class information in proportion to alpha, is uninformative at h = 1/C, and is anti-aligned when h < 1/C.
 
-**Proposition 2 (Bayes gain).** A sign-adaptive classifier that uses the neighbor mean with the optimal sign has a Bayes structure gain that is monotone in |alpha| and vanishes at h = 1/C. The discriminant alpha, not the homophily h alone, is the quantity that governs whether structure helps.
+**Proposition 2 (structure gain is monotone in |alpha|).** Assume in addition that, given the class, x_i ~ N(mu_c, I_d) and the self-loop-free neighbor mean x_bar_i^0 ~ N(alpha mu_c, tau^2 I_d) are independent, and let r(alpha) = mu sqrt(1 + alpha^2/tau^2). Then (1) the Bayes classifier on (x_i, x_bar_i^0) has accuracy A_C(r(alpha)); (2) A_C is strictly increasing in r; (3) the structure gain Delta(alpha) = A_C(r(alpha)) - A_C(mu) satisfies Delta(alpha) >= 0, with equality if and only if alpha = 0, and Delta is strictly increasing in |alpha|. The discriminant alpha, not the homophily h alone, is the quantity that governs whether structure helps.
 
 ### 4.2 Finite-context reference
 
-In context, a plug-in prototype classifier estimates each class mean from k labeled nodes and applies it to the neighbor-averaged representation z = x + d_bar x̄. Its pairwise score difference has mean gamma^2 mu^2 and variance
+Let hat mu_c be the bias-corrected Gaussian prototype built from k exemplars of class c, hat mu_c = mu_c + bar eps_c with bar eps_c ~ N(0, I_d/k), and let the plug-in score be g_c(x, x_bar) = &lt;(x, x_bar), (hat mu_c, alpha_eff hat mu_c)&gt; - (1 + alpha_eff^2)||hat mu_c||^2/2, with alpha_eff = (1 + d_bar alpha)/(1 + d_bar).
 
-V(k) = L^2 + 2 mu^2/k + 2 d/k + d/k^2,
-
-where L^2 is the high-budget variance, d the feature dimension, and gamma = 1 + d_bar alpha the amplification of the class mean by the propagated representation.
-
-**Proposition 3 (finite-context reference).** The accuracy of the plug-in classifier is A_C(m(k); 1/2) with standardized margin m(k) = gamma^2 mu^2 / sqrt(V(k)), where A_C is the Gaussian accuracy function. The structure gain is therefore predicted, with no free parameter, by Delta_ref(alpha, k) = A_C(m_graph(k); 1/2) - A_C(m_feat(k); 1/2), which is non-negative for every alpha and k because the classifier is free to choose the sign of the neighbor term.
+**Proposition 3 (finite-context reference).** (1) Feature-only: the pairwise score difference D_{cc'} = g_c(x) - g_{c'}(x) has mean m_0 and variance V(k) = L^2 + 2 mu^2/k + 2 d/k + d/k^2, so the standardized margin is m_feat(k) = m_0/sqrt(V(k)) and the accuracy is A_C(m_feat(k); rho); as k tends to infinity m_feat(k) tends to m_0/L, the known-mean value of Proposition 2. (2) With the self-loop graph: the pair (x, x_bar) has mean difference (Delta, alpha_eff Delta) and covariance M tensor I_d with M = [[1, c], [c, tau^2]], and the standardized margin is m_graph^2(k) = (mu^2/2) v^T M^{-1} v phi(k), where v = (1, alpha_eff)^T and phi(k) = 2 mu^2/(2 mu^2 + 2 mu^2/k + 2 d/k + d/k^2). The reference structure gain is Delta_ref(alpha, k) = A_C(m_graph(k); 1/2) - A_C(m_feat(k); 1/2), which is non-negative for every alpha and k because the reference classifier is free to choose the sign of the neighbor term. For a regular simplex the attenuation is governed by (C - 1)/k, so the same k is much less sufficient when there are many classes; the reference is quantitative for k >= 10 and fails for k <= 5 (Section 5.1).
 
 ### 4.3 The prior-locked propagator and the semi-empirical signed boundary
 
-A pretrained graph ICL model is not free to choose that sign: its propagation is learned on homophilous pretraining graphs, and a short context cannot tell it whether neighbors are informative or anti-informative. Consider the one-parameter family z_b = x + b x̄ with b in R. Given the class, z_b has mean gamma_b mu_c with gamma_b = 1 + b alpha and covariance sigma_b^2 I_d with sigma_b^2 = 1 + b^2 tau^2 + 2 b c, where c = 1/(1 + d_bar) and tau^2 are covariance parameters. A plug-in classifier built from k context nodes on z_b has standardized margin m_b(k) = gamma_b^2 mu^2 / sqrt(V_b(k)) with V_b(k) = 2 gamma_b^2 sigma_b^2 mu^2 (1 + 1/k) + 2 d sigma_b^4/k + d sigma_b^4/k^2, and accuracy A_C(m_b(k); 1/2). Maximizing the limiting signal-to-noise ratio gamma_b^2/sigma_b^2 gives the sign-adaptive optimum b* = (alpha - c)/(tau^2 - alpha c).
+A pretrained graph ICL model is not free to choose the sign of the neighbor term: its propagation is learned on homophilous pretraining graphs, and a short context cannot tell it whether neighbors are informative or anti-informative. A plug-in classifier built from k context nodes on z_b = x + b x_bar has standardized margin m_b(k) = gamma_b^2 mu^2 / sqrt(V_b(k)) with V_b(k) = 2 gamma_b^2 sigma_b^2 mu^2 (1 + 1/k) + 2 d sigma_b^4/k + d sigma_b^4/k^2, and accuracy A_C(m_b(k); 1/2). Maximizing the limiting signal-to-noise ratio gamma_b^2/sigma_b^2 gives the sign-adaptive optimum b* = (alpha - c)/(tau^2 - alpha c).
 
 **Proposition 4 (sign of a prior-locked propagator).** Let G(b, k) = A_C(m_b(k); 1/2) - A_C(m_0(k); 1/2). Then (1) sign G(b, k) = sign(m_b(k) - m_0(k)); (2) as k tends to infinity, G(b, infinity) > 0 if and only if b (alpha - c + (b/2)(alpha^2 - tau^2)) > 0; (3) for b > 0: (a) if alpha < 0 and alpha^2 <= tau^2, then G(b, infinity) < 0 for every b > 0; (b) if alpha < 0 and alpha^2 > tau^2, then G(b, infinity) < 0 for 0 < b < b_H = 2(c - alpha)/(alpha^2 - tau^2) and G(b, infinity) > 0 for b > b_H; (c) if alpha > c, then G(b, infinity) > 0 for every b > 0. In words, a predictor that always propagates with a positive weight cannot benefit from a graph whose neighbor signal is anti-aligned, because the propagated representation dilutes the class mean; only the cells with alpha^2 > tau^2 and a large enough positive weight escape.
 
@@ -86,9 +82,9 @@ A pretrained graph ICL model is not free to choose that sign: its propagation is
 
 ### 4.4 Brier-optimal fusion and the plug-in rule
 
-Suppose two posteriors are available for each query: the backbone p_E and label propagation p_L. Consider the mixture p_lambda = (1 - lambda) p_E + lambda p_L and the Brier score E ||e - p_lambda||^2, where e is the one-hot label.
+Suppose two posteriors are available for each query: the backbone p_E and label propagation p_L. Consider the mixture p_lambda = (1 - lambda) p_E + lambda p_L and the Brier risk E ||p_lambda - e||^2, where e is the one-hot label.
 
-**Proposition 6 (Brier-optimal fusion).** The Brier score is minimized by lambda* = <e - p_E, p_L - p_E> / ||p_L - p_E||^2, clipped to [0, 1]. The condition lambda* > 0 is a test of whether fusing beats not fusing: when the two posteriors disagree in the direction of the label, lambda* is positive; when label propagation is weaker and anti-correlated with the residual, lambda* is negative and the rule abstains.
+**Proposition 6 (Brier-optimal fusion).** The Brier risk is a convex quadratic in lambda and is minimized by lambda* = &lt;e - p_E, p_L - p_E&gt; / ||p_L - p_E||^2, clipped to [0, 1], with R(lambda*) < R(0) if and only if &lt;e - p_E, p_L - p_E&gt; > 0. The condition lambda* > 0 is therefore a test of whether fusing beats not fusing: when the two posteriors disagree in the direction of the label, lambda* is positive; when label propagation is weaker and anti-correlated with the residual, lambda* is negative and the rule abstains.
 
 The weight is not available at deployment because query labels are hidden, but both posteriors are computable on the labeled context. We split the context into three stratified folds, compute p_E and p_L out of fold, and form the plug-in estimate lambda_hat* as the ratio of the averaged inner products to the averaged squared norm. The deployed weight is clip(lambda_hat*, 0, 1) when lambda_hat* > 0 and zero otherwise, and the deployed prediction uses the full-context posteriors. A conservative variant (the out-of-fold guard) fuses only when lambda_hat* > 0 and the out-of-fold accuracy of the fused prediction exceeds that of the backbone. Neither variant uses query labels, and neither has a hand-set threshold: the sign of lambda_hat* is the fusion test.
 
@@ -145,7 +141,7 @@ Under the official L1 inputs Ephris attains the best or tied accuracy in 48 of 6
 
 The feature-noise gap has an uncomfortable explanation. The official protocol row-normalizes features to unit L1 norm; when isotropic Gaussian noise is added, the row norm grows with the noise variance, so dividing by the L1 norm shrinks the signal along with the noise and amplifies the relative noise level. Ephris, which receives raw features, is unaffected. A first control on the noise family showed that under L2 normalization GCN loses only 2.14 pp at 2 dB instead of 18.88 pp, GraphSAGE 4.87 pp instead of 13.63 pp, and the MLP 6.78 pp instead of 26.11 pp (Appendix Table B11).
 
-The natural question is whether the artifact is confined to the noise family. We therefore reran the whole 64-cell suite for the seven feature-based baselines (GCN, GAT, GraphSAGE, APPNP, GPRGNN, H2GCN, MLP) with row-L2-normalized inputs, re-selecting hyperparameters by three-fold cross-validation on the clean graph under L2 inputs with the same protocol (84 tuning records, 1,428 shifted records, no errors). Every baseline gains: GraphSAGE +3.08 pp (95% CI [+2.32, +3.85]), APPNP +2.75 ([+1.30, +4.26]), GPRGNN +3.41 ([+2.50, +4.33]), H2GCN +2.20 ([+1.26, +3.12]) and the MLP +4.78 ([+3.57, +6.12]); GCN reaches 59.61% against 58.30% for its fixed-protocol L1 row. The gap to the best baseline therefore collapses: from +2.34 pp to +0.11 pp by cell mean (median +1.07 pp), from 48 to 41 of 64 cells where Ephris is best or tied, and from +1.79 pp to -0.78 pp paired (95% CI [-1.89, +0.25], 95 wins, 80 losses, p = 0.27). The family decomposition (Table 3, Fig. 2) is informative. The noise-family gap falls from +6.06 to +2.10 pp, but the mean over the 48 non-noise cells falls from +1.10 to -0.55 pp, the homophily gap from +2.80 to +1.64 pp, the query-prior gap from +2.64 to +1.73 pp, and the budget gap widens from -3.95 to -6.57 pp; only context imbalance (+4.90 pp) and degree (+3.25 pp) remain clearly in Ephris's favour. In other words, the L1 protocol accounts not only for the apparent noise robustness of graph ICL but for most of its overall margin over tuned GNNs on this suite.
+The natural question is whether the artifact is confined to the noise family. We therefore reran the whole 64-cell suite for the seven feature-based baselines (GCN, GAT, GraphSAGE, APPNP, GPRGNN, H2GCN, MLP) with row-L2-normalized inputs, re-selecting hyperparameters by three-fold cross-validation on the clean graph under L2 inputs with the same protocol (84 tuning records, 1,428 shifted records, no errors). Every baseline gains: GraphSAGE +3.08 pp (95% CI [+2.32, +3.85]), APPNP +2.75 ([+1.30, +4.26]), GPRGNN +3.41 ([+2.50, +4.33]), H2GCN +2.20 ([+1.26, +3.12]) and the MLP +4.78 ([+3.57, +6.12]); GCN reaches 59.61% against 58.30% for its fixed-protocol L1 row (no hardened L1 run of GCN exists under shift, so this pair is not symmetric; every other baseline is compared under the same hardened protocol on both sides). The gap to the best baseline therefore collapses: from +2.34 pp to +0.11 pp by cell mean (median +1.07 pp), from 48 to 41 of 64 cells where Ephris is best or tied, and from +1.79 pp to -0.78 pp paired (95% CI [-1.89, +0.25], 95 wins, 80 losses, p = 0.27). The family decomposition (Table 3, Fig. 2) is informative. The noise-family gap falls from +6.06 to +2.10 pp, but the mean over the 48 non-noise cells falls from +1.10 to -0.55 pp, the homophily gap from +2.80 to +1.64 pp, the query-prior gap from +2.64 to +1.73 pp, and the budget gap widens from -3.95 to -6.57 pp; only context imbalance (+4.90 pp) and degree (+3.25 pp) remain clearly in Ephris's favour. In other words, the L1 protocol accounts not only for the apparent noise robustness of graph ICL but for most of its overall margin over tuned GNNs on this suite.
 
 ![](outputs/figures/fig12_v5_l1l2.png)
 
@@ -171,7 +167,7 @@ Graph ICL is not fragile under structural shift in general, but its advantage ov
 | budget | 16 | 59.18 | 63.13 | -3.95 | 65.75 | -6.57 | 0.1301 | 0.1773 | 0.1209 |
 | all 64 (cell mean) | 64 | 79.58 | 77.24 | +2.34 | 79.47 | +0.11 | 0.0970 | 0.1303 | 0.1054 |
 
-Note: best L1 is the best hardened baseline per cell under the official L1 inputs (Ephris and LP unchanged); best L2 is the best baseline under row-L2-normalized inputs (E25: 7 feature-based baselines with hyperparameters re-selected under L2, 1,428 records). Paired over 192 (cell, seed) records, Ephris - best baseline is +1.79 pp under L1 and -0.78 pp under L2 (Table B12). Per-method averages and the full per-family details are Appendix Tables B9 and B12.
+Note: best L1 is the best hardened baseline per cell under the official L1 inputs (Ephris and LP unchanged); best L2 is the best baseline under row-L2-normalized inputs (seven feature-based baselines with hyperparameters re-selected under L2, 1,428 records). Paired over 192 (cell, seed) records, Ephris - best baseline is +1.79 pp under L1 and -0.78 pp under L2 (Table B12). Per-method averages and the full per-family details are Appendix Tables B9 and B12.
 
 ## 8. Training-Free Corrections: From a Grid Rule to a Principled Rule
 
@@ -238,6 +234,18 @@ We studied graph in-context learning through a finite-context theory of structur
 Proposition 6 turns the fusion problem into a single cross-fitted scalar: the Brier-optimal weight lambda* decides both whether and how much to fuse, removes three hand-set thresholds and a five-point grid, gains +8.70 pp over the backbone on the design seeds and +7.82 pp on held-out seeds, matches the cross-validated grid rule within 1.4 pp, and abstains by itself on 12 of 18 out-of-trigger cells. Its limits are explicit: a context-size floor, an unrealised per-query oracle gap, and a safe but marginal large-graph behaviour.
 
 On the stress test, graph ICL is not fragile under structural shift, but its margin over tuned GNNs is smaller than the official protocol suggests: under L1 inputs it is best or tied in 48 of 64 shifted cells (+1.79 pp paired), and when the baselines are retrained with L2-normalized inputs the margin falls to +0.11 pp by cell mean (41 of 64, paired -0.78 pp) and the ECE gap vanishes. Most of the apparent robustness of graph ICL in prior protocols is therefore an artifact of input normalization. The boundary we describe is semi-empirical and the evidence base is narrow, but the questions it asks, when structure hurts, where the harm region lies, and when a training-free correction should abstain, are the ones that determine whether graph in-context learning is a robust default or a protocol artifact.
+
+## Declarations
+
+**Data and code availability.** All datasets are public benchmarks. The code, the shift operators, the fusion rule and every result file reported in this paper are available in the accompanying repository (graph-icl-shift), and all tables and figures can be regenerated from the recorded JSON files.
+
+**Competing interests.** The author declares no competing interests.
+
+**Funding.** This research received no specific grant from any funding agency in the public, commercial or not-for-profit sectors.
+
+**Author contributions.** Fengrui Dong is the sole author: conceptualization, methodology, theory, software, experiments, formal analysis, writing, and revision.
+
+**Declaration of generative AI and AI-assisted technologies.** During the preparation of this work the author used generative AI tools for code debugging and language editing. The author reviewed and edited all content, verified every experiment and number against the recorded result files, and takes full responsibility for the content of the publication.
 
 ## References
 
@@ -373,21 +381,23 @@ On the stress test, graph ICL is not fragile under structural shift, but its mar
 
 ## Appendix A. Proofs and numerical check
 
-**Proof of Proposition 1.** For a node of class c, each neighbor is same-class with probability h and otherwise uniform over the other C - 1 classes. With zero-mean class means, E[x̄_i | c] = h mu_c + (1 - h)(-mu_c)/(C - 1) = ((C h - 1)/(C - 1)) mu_c = alpha mu_c. The statements about h = 1/C and h < 1/C follow immediately.
+**Proof of Proposition 1.** For a node of class c, each neighbor is same-class with probability h and otherwise uniform over the other C - 1 classes. With zero-mean class means, E[x_bar_i | c] = h mu_c + (1 - h)(-mu_c)/(C - 1) = ((C h - 1)/(C - 1)) mu_c = alpha mu_c. The statements about h = 1/C and h < 1/C follow immediately.
 
-**Proof of Proposition 2.** The Bayes accuracy of a classifier that uses z = x + b x̄ is increasing in the standardized margin gamma_b^2 mu^2/sqrt(V_b(infinity)); with the optimal sign of b this margin is monotone in |alpha| and equals the feature-only margin at alpha = 0, i.e. at h = 1/C.
+**Proof of Proposition 2.** (1) The log-likelihood of class c given (x, x_bar^0) is, up to a class-independent constant, &lt;x, mu_c&gt; + (alpha/tau^2) &lt;x_bar^0, mu_c&gt; - (1 + alpha^2)||mu_c||^2/2, so the pair enters the likelihood only through the sufficient statistic T = x + (alpha/tau^2) x_bar^0. Given c, T ~ N(s mu_c, s I_d) with s = 1 + alpha^2/tau^2; dividing by s gives an observation with mean mu_c and noise variance 1/s, i.e. signal-to-noise ratio r(alpha) = mu sqrt(s). (2) For r_1 < r_2 an observation T_1 ~ N(mu_c, r_1^{-2} I) can be written as (r_1/r_2) T_2 + xi with T_2 ~ N(mu_c, r_2^{-2} I) and xi ~ N(0, (r_1^{-2} - r_2^{-2}) I) independent of T_2, so any rule on T_1 is a rule on T_2 and A_C(r_2) >= A_C(r_1); strictness follows because the Gaussian vector of pairwise scores has full support and the correct-decision event is strictly nested as r grows. (3) r(alpha)^2 = mu^2 (1 + alpha^2/tau^2) is strictly increasing in |alpha|, so A_C(r(alpha)) is strictly increasing in |alpha|; at alpha = 0, r = mu and Delta(0) = 0.
+
+**Proof of Proposition 3.** (1) With x = mu_c + eps and hat mu_c = mu_c + bar eps_c, the bias-corrected score difference expands into five zero-mean terms: &lt;mu_c, bar eps_c - bar eps_{c'}&gt; (variance 2 mu^2/k), &lt;eps, mu_c - mu_{c'}&gt; (variance L^2), &lt;eps, bar eps_c - bar eps_{c'}&gt; (variance 2 d/k), -&lt;mu_c, bar eps_c&gt; + &lt;mu_{c'}, bar eps_{c'}&gt; (variance 2 mu^2/k) and -||bar eps_c||^2/2 + ||bar eps_{c'}||^2/2 (variance d/k^2). The only non-zero covariance is between the first and fourth terms, -mu^2/k; summing gives V(k) = L^2 + 2 mu^2/k + 2 d/k + d/k^2. The mean is &lt;mu_c, mu_c - mu_{c'}&gt; = m_0 because the quadratic bias terms have zero mean, hence m_feat(k) = m_0/sqrt(V(k)). (2) The mean of x_bar_i given c_i = c is alpha_eff mu_c up to a class-independent constant (Proposition 1 with self-loops), and its covariance follows from the independent neighbor draws, giving M = [[1, c], [c, tau^2]]; the optimal linear score in (x, x_bar) is M^{-1}(Delta, alpha_eff Delta), whose standardized mean is the Mahalanobis distance divided by two, m_graph^2(k) = (mu^2/2) v^T M^{-1} v phi(k) with v = (1, alpha_eff)^T. The finite-context attenuation phi(k) is the ratio of the known-mean to the finite-context feature variance, applied to both blocks. Since A_C is strictly increasing in m and m_graph(k) >= m_feat(k), Delta_ref >= 0.
 
 **Proof of Proposition 4.** (1) A_C is strictly increasing in m. (2) As k tends to infinity, V_b tends to 2 gamma_b^2 sigma_b^2 mu^2, so m_b^2 tends to gamma_b^2 mu^2/(2 sigma_b^2) and m_0^2 tends to mu^2/2; the difference of the squares has the sign of gamma_b^2/sigma_b^2 - 1 = [(1 + b alpha)^2 - (1 + b^2 tau^2 + 2 b c)]/sigma_b^2, whose numerator is b [2(alpha - c) + b(alpha^2 - tau^2)]. (3) For b > 0 the bracket is affine in b: if alpha < 0 and alpha^2 <= tau^2 it is at most 2(alpha - c) < 0; if alpha < 0 and alpha^2 > tau^2 it vanishes at b_H = 2(c - alpha)/(alpha^2 - tau^2); if alpha > c it is positive at b = 0 and increasing in b. In each case the sign of G follows from (2).
 
 **Proof of Proposition 5.** By Proposition 4(3a), for alpha < 0 and alpha^2 <= tau^2 the gain is negative for every b > 0 and positive for every b < 0, since the bracket in Proposition 4(2) is negative for 0 < b < b_H and the product b (alpha - c + (b/2)(alpha^2 - tau^2)) is positive for b < 0. Under the interpolation b_k decreases monotonically from b_0 > 0 to b* < 0, so G_k changes sign exactly when b_k crosses zero; solving for k gives the stated boundary. The condition alpha^2 <= tau^2 is not satisfied everywhere: at C = 2, h = 0.1 (alpha = -0.8) the bracket turns positive for b > b_H and the observed gain is +13.8 and +14.8 pp at k = 10 and 20, a cell that Proposition 5 does not cover and that only the empirical line of Remark 4.1 extends to.
 
-**Proof of Proposition 6.** E ||e - p_lambda||^2 = E ||e - p_E||^2 - 2 lambda <e - p_E, p_L - p_E> + lambda^2 ||p_L - p_E||^2 is a convex quadratic in lambda with minimizer lambda* = <e - p_E, p_L - p_E>/||p_L - p_E||^2; clipping to [0, 1] gives the constrained minimizer, and lambda* > 0 holds exactly when the two posteriors disagree in the direction of the label.
+**Proof of Proposition 6.** E ||p_lambda - e||^2 = E ||p_E - e||^2 - 2 lambda &lt;e - p_E, p_L - p_E&gt; + lambda^2 ||p_L - p_E||^2 is a convex quadratic in lambda with minimizer lambda* = &lt;e - p_E, p_L - p_E&gt;/||p_L - p_E||^2; clipping to [0, 1] gives the constrained minimizer, and R(lambda*) < R(0) holds exactly when the inner product is positive, i.e. when the two posteriors disagree in the direction of the label.
 
 **Numerical check.** We simulated the plug-in classifier on z_b directly (orthogonal simplex, d = 10, 400 queries per class, 480 cells over C in {2, 3, 5}, s in {0.5, 1.0}, h in {0.1, 0.3, 0.5, 0.7, 0.9}, k in {1, 3, 5, 10} and b in {0.5, 1, 2, 5}). The simulated accuracy matches A_C(m_b(k); 1/2) with mean absolute error 2.6, 1.9 and 1.4 pp at k = 3, 5 and 10, and the sign of the simulated gain matches Proposition 4 in 114/120, 116/120 and 117/120 cells; for alpha < 0 and b > 0 the simulated gain is negative in 90.6% of the 160 cells. At k = 1 the approximation is coarser (MAE 5.2 pp, 104/120).
 
 ## Appendix B. Additional tables
 
-## Table B1. Finite-context law: reference prediction vs observed structure gain on the CSBM grid (E11)
+## Table B1. Finite-context law: reference prediction vs observed structure gain on the CSBM grid
 
 | k | n | Spearman | MAE (pp) | bias (pp) |
 |---|---|---|---|---|
@@ -399,9 +409,9 @@ On the stress test, graph ICL is not fragile under structural shift, but its mar
 | 1-5 (pooled) | 120 | 0.251 | 8.84 | +4.91 |
 | 10-20 (pooled) | 80 | 0.966 | 3.64 | -3.43 |
 
-Note: observed gain = accuracy(Ephris) - accuracy(Ephris-noEdge); prediction = Delta_ref(alpha, k) of Proposition 3 with no free parameter; bias = prediction - observation. Grid: C in {2, 3, 5, 7} x h in {0.1, 0.3, 0.5, 0.7, 0.9} x s in {0.5, 1.0} x 3 seeds. Source: `outputs/e11_csbm_grid.json`, `outputs/e11_theory_v3.json`.
+Note: observed gain = accuracy(Ephris) - accuracy(Ephris-noEdge); prediction = Delta_ref(alpha, k) of Proposition 3 with no free parameter; bias = prediction - observation. Grid: C in {2, 3, 5, 7} x h in {0.1, 0.3, 0.5, 0.7, 0.9} x s in {0.5, 1.0} x 3 seeds.
 
-## Table B2. Sign of the structure gain by discriminant sign and context regime (E11, 200 cells)
+## Table B2. Sign of the structure gain by discriminant sign and context regime (, 200 cells)
 
 | region | n | mean gain (pp) | negative | predicted negative | sign agree |
 |---|---|---|---|---|---|
@@ -411,9 +421,9 @@ Note: observed gain = accuracy(Ephris) - accuracy(Ephris-noEdge); prediction = D
 | alpha > 0, k >= 10 | 52 | +17.24 | 0.0% | 0 | 52 |
 | alpha = 0 (C = 2, h = 0.5) | 10 | +0.26 | 20.0% | 0 | 8 |
 
-Note: cells are means over three seeds; the reference of Proposition 3 predicts a non-negative gain (exactly zero at alpha = 0) and never a negative one; "sign agree" counts cells where this non-negative prediction matches the observed sign (overall 151/200 = 75.5%; the ten alpha = 0 cells have a zero prediction and agree in the eight cells with a positive observed gain). Source: `outputs/e11_csbm_grid.json`, `outputs/e11_theory_v3.json`, `outputs/e16_signed_law.json`.
+Note: cells are means over three seeds; the reference of Proposition 3 predicts a non-negative gain (exactly zero at alpha = 0) and never a negative one; "sign agree" counts cells where this non-negative prediction matches the observed sign (overall 151/200 = 75.5%; the ten alpha = 0 cells have a zero prediction and agree in the eight cells with a positive observed gain).
 
-## Table B3. Signed boundary and effective-weight inversion (E11)
+## Table B3. Signed boundary and effective-weight inversion
 
 | fit | train | test | k0 | slope |
 |---|---|---|---|---|
@@ -430,9 +440,9 @@ Note: cells are means over three seeds; the reference of Proposition 3 predicts 
 | alpha > 0: mean b_hat | -0.28 | -0.36 | +0.39 | +0.42 | +0.19 | +6.1 |
 | alpha > 0: sign agree | 7/25 | 6/21 | 7/16 | 5/7 | 2/3 | - |
 
-Note: top: the boundary k* = k0 - slope * alpha is fitted by maximizing sign agreement; "all cells" is in-sample evaluation, the other rows fit on one subset and test on the complement. Bottom: b_hat inverts the observed Ephris accuracy through the plug-in reference of Proposition 4 (root closest to b*; cells at 100% accuracy have no root and are excluded; the alpha > 0 samples at k = 10 and k = 20 are 7 and 3); the optimum b* is averaged over the cells with a root; sign agree counts cells where b_hat and b* have the same sign. Source: `outputs/e16_signed_law.json`.
+Note: top: the boundary k* = k0 - slope * alpha is fitted by maximizing sign agreement; "all cells" is in-sample evaluation, the other rows fit on one subset and test on the complement. Bottom: b_hat inverts the observed Ephris accuracy through the plug-in reference of Proposition 4 (root closest to b*; cells at 100% accuracy have no root and are excluded; the alpha > 0 samples at k = 10 and k = 20 are 7 and 3); the optimum b* is averaged over the cells with a root; sign agree counts cells where b_hat and b* have the same sign.
 
-## Table B4. Independent validation of the signed boundary (E17: seeds 7/8, budgets 2/4/6/8/12/15, C = 2..7)
+## Table B4. Independent validation of the signed boundary (seeds 7/8, budgets 2/4/6/8/12/15, C = 2..7)
 
 | split | sign accuracy |
 |---|---|
@@ -456,9 +466,9 @@ Note: top: the boundary k* = k0 - slope * alpha is fitted by maximizing sign agr
 | unsigned reference (Proposition 3) | 298/360 (82.8%) | 6/61 (9.8%) | 53.9% | 0.163 |
 | semi-empirical boundary (Propositions 4-5) | 312/360 (86.7%) | 33/61 (54.1%) | 73.9% | 0.509 |
 
-Note: the semi-empirical boundary k* = 3.75 - 3.25 alpha is fitted on E11 and not refitted; cells are means over two seeds. A refit on E17 gives k0 = 2.75, slope 6.25, 314/360. The last block compares the two predictors on the same 360 cells (61 harmful); Wilson 95% CI for the boundary sign accuracy is [82.8, 89.8] and [92.7, 97.8] for |gain| >= 2 pp. Source: `outputs/e17_boundary_validation.json`, `outputs/e18_boundary_validation.json`, `outputs/e20_law_comparison.json`.
+Note: the semi-empirical boundary k* = 3.75 - 3.25 alpha is fitted on the CSBM grid and not refitted; cells are means over two seeds. A refit on the independent grid gives k0 = 2.75, slope 6.25, 314/360. The last block compares the two predictors on the same 360 cells (61 harmful); Wilson 95% CI for the boundary sign accuracy is [82.8, 89.8] and [92.7, 97.8] for |gain| >= 2 pp.
 
-## Table B5. Signed boundary on real graphs (E24: six graphs, k in {1, 3, 5, 10, 20})
+## Table B5. Signed boundary on real graphs (six graphs, k in {1, 3, 5, 10, 20})
 
 | graph | C | h | alpha | k* | gain at k = 1 | k = 3 | k = 5 | k = 10 | k = 20 | agree |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -476,7 +486,7 @@ Note: the semi-empirical boundary k* = 3.75 - 3.25 alpha is fitted on E11 and no
 | alpha > 0, k <= k* | 3 | +0.09 | 33.3% |
 | alpha > 0, k > k* | 6 | +6.00 | 16.7% |
 
-Note: top: gain = accuracy(Ephris) - accuracy(Ephris-noEdge) in pp, mean ± seed SD over 3 (WebKB) or 5 (citation) seeds; alpha = (C h - 1)/(C - 1) from the graph's class count and edge homophily; k* = 3.75 - 3.25 alpha; the boundary predicts a negative gain iff k <= k*; "agree" counts cells whose observed sign matches. The citation graphs were not run at k = 10 and 20; their k = 1 cells (the predicted harm region, k* = 1.22 to 1.53) give +0.46 (Cora), -0.69 (Citeseer) and +0.51 (PubMed) pp. Bottom: sign agreement is 19/24 (79.2%, Wilson 95% CI [59.5, 90.8]), against 18/24 (75.0%) for a rule that always predicts a gain; recall on the six negative cells 5/6 (83.3%), specificity 14/18 (77.8%), balanced accuracy 80.6%, MCC 0.547; one-sided Mann-Whitney for alpha < 0 below against above k*, p = 0.0088. The six negative cells lose at most 1.9 pp against seed SD of 1.8 to 8.8 pp, and the mean gain below the boundary on the heterophilous graphs (+0.01 pp) is a null effect. Spearman(h_feat, alpha) = 0.903 over the 24 cells (0.771 over the six graphs). Source: `outputs/e14_abstain.json` (k = 3, 5), `outputs/e24_realgraph_boundary.json` (WebKB k = 1, 10, 20), `outputs/e24_realgraph_boundary_cite_k1.json` (citation k = 1), `outputs/e24_realgraph_boundary_stats.json`.
+Note: top: gain = accuracy(Ephris) - accuracy(Ephris-noEdge) in pp, mean ± seed SD over 3 (WebKB) or 5 (citation) seeds; alpha = (C h - 1)/(C - 1) from the graph's class count and edge homophily; k* = 3.75 - 3.25 alpha; the boundary predicts a negative gain iff k <= k*; "agree" counts cells whose observed sign matches. The citation graphs were not run at k = 10 and 20; their k = 1 cells (the predicted harm region, k* = 1.22 to 1.53) give +0.46 (Cora), -0.69 (Citeseer) and +0.51 (PubMed) pp. Bottom: sign agreement is 19/24 (79.2%, Wilson 95% CI [59.5, 90.8]), against 18/24 (75.0%) for a rule that always predicts a gain; recall on the six negative cells 5/6 (83.3%), specificity 14/18 (77.8%), balanced accuracy 80.6%, MCC 0.547; one-sided Mann-Whitney for alpha < 0 below against above k*, p = 0.0088. The six negative cells lose at most 1.9 pp against seed SD of 1.8 to 8.8 pp, and the mean gain below the boundary on the heterophilous graphs (+0.01 pp) is a null effect. Spearman(h_feat, alpha) = 0.903 over the 24 cells (0.771 over the six graphs).
 
 ## Table B6. Clean accuracy (%) on seven graphs, mean ± std over five seeds
 
@@ -502,7 +512,7 @@ Note: top: gain = accuracy(Ephris) - accuracy(Ephris-noEdge) in pp, mean ± seed
 | wisconsin | 62.39 ± 4.79 | 39.73 ± 4.16 | 33.81 ± 3.43 | 45.58 ± 5.68 | 33.81 ± 3.16 | 62.48 ± 5.88 | 34.78 ± 4.29 | 59.12 ± 7.71 | 20.27 ± 2.30 |
 | reed98 | 50.90 ± 1.79 | 50.29 ± 2.81 | 50.67 ± 1.51 | 52.42 ± 1.20 | 50.92 ± 2.04 | 52.00 ± 3.95 | 52.65 ± 1.53 | 51.30 ± 1.52 | 51.86 ± 4.26 |
 
-## Table B8. Clean reference on the five core graphs (E3 protocol, seeds 42/0/1), accuracy % / ECE
+## Table B8. Clean reference on the five core graphs (the fixed-protocol run, seeds 42/0/1), accuracy % / ECE
 
 | Dataset | Ephris | GILT | GCN | SAGE | APPNP | LP | MLP |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -527,14 +537,14 @@ Note: top: gain = accuracy(Ephris) - accuracy(Ephris-noEdge) in pp, mean ± seed
 
 | Method | Acc (%) | ECE | Source |
 | --- | --- | --- | --- |
-| Ephris | 79.58 | 0.0970 | E3 |
-| GCN | 58.30 | 0.1653 | E3 (fixed protocol) |
-| SAGE | 71.36 | 0.1338 | E6b (hardened) |
-| APPNP | 55.97 | 0.1872 | E6b (hardened) |
-| MLP | 68.64 | 0.1533 | E6b (hardened) |
-| GPRGNN | 68.28 | 0.1486 | E6b (hardened) |
-| H2GCN | 73.40 | 0.1303 | E6b (hardened) |
-| LP | 47.34 | 0.1774 | E3 |
+| Ephris | 79.58 | 0.0970 | fixed protocol |
+| GCN | 58.30 | 0.1653 | fixed protocol |
+| SAGE | 71.36 | 0.1338 | hardened |
+| APPNP | 55.97 | 0.1872 | hardened |
+| MLP | 68.64 | 0.1533 | hardened |
+| GPRGNN | 68.28 | 0.1486 | hardened |
+| H2GCN | 73.40 | 0.1303 | hardened |
+| LP | 47.34 | 0.1774 | fixed protocol |
 
 ## Table B11. Normalization control on Cora: accuracy (%) by input normalization
 
@@ -555,7 +565,7 @@ Note: top: gain = accuracy(Ephris) - accuracy(Ephris-noEdge) in pp, mean ± seed
 | Ephris | native | 88.81 | 88.95 | 88.78 | 88.81 | 88.76 |
 | GILT | native | 77.93 | 76.73 | 76.97 | 78.75 | 78.11 |
 
-## Table B12. L2-normalized hardened baselines on the 64 shifted cells (E25)
+## Table B12. L2-normalized hardened baselines on the 64 shifted cells
 
 | method | L1 acc (%) | L2 acc (%) | L2 - L1 (pp) | 95% CI | L1 ECE | L2 ECE |
 |---|---|---|---|---|---|---|
@@ -577,7 +587,7 @@ Note: top: gain = accuracy(Ephris) - accuracy(Ephris-noEdge) in pp, mean ± seed
 | degree | 8 | 89.41 | 85.03 | +4.38 | 86.15 | +3.25 | 0.1347 | 0.1646 | 0.1076 |
 | budget | 16 | 59.18 | 63.13 | -3.95 | 65.75 | -6.57 | 0.1301 | 0.1773 | 0.1209 |
 
-Note: E25 reruns the seven feature-based baselines with row-L2-normalized inputs, hyperparameters re-selected by three-fold cross-validation on the clean graph under L2 inputs (84 tuning records), 200 full-batch epochs; 1,428 shifted records, no errors. LP uses labels and edges only and Ephris uses raw features, so neither changes. *GCN L1 is the E3 fixed-protocol row (no hardened L1 run under shift); its L2 row uses the same CV protocol as the other baselines. Top: paired L2 - L1 per method over 192 (cell, seed) records. Bottom: paired over the same 192 records, Ephris - best baseline is +1.79 pp under L1 (95% CI [+0.60, +2.94], 124 wins, 55 losses, p = 3 x 10^-6) and -0.78 pp under L2 (95% CI [-1.89, +0.25], 95 wins, 80 losses, p = 0.27); cell means are +2.34 against +0.11 pp, best or tied in 48 against 41 of 64 cells, and the non-noise mean is +1.10 against -0.55 pp. Under L2 the overall ECE gap vanishes (-0.0001, p = 0.96) and the best L2 baseline has lower ECE than Ephris in the homophily, query-prior and degree families. Source: `outputs/e3_shift.json`, `outputs/e6b_shift_baselines.json`, `outputs/e25_l2_tuning.json`, `outputs/e25_l2_stress.json`, `outputs/e25_l2_stats.json`.
+Note: the L2 rerun the seven feature-based baselines with row-L2-normalized inputs, hyperparameters re-selected by three-fold cross-validation on the clean graph under L2 inputs (84 tuning records), 200 full-batch epochs; 1,428 shifted records, no errors. LP uses labels and edges only and Ephris uses raw features, so neither changes. *GCN L1 is the fixed-protocol row (no hardened L1 run under shift); its L2 row uses the same CV protocol as the other baselines. Top: paired L2 - L1 per method over 192 (cell, seed) records. Bottom: paired over the same 192 records, Ephris - best baseline is +1.79 pp under L1 (95% CI [+0.60, +2.94], 124 wins, 55 losses, p = 3 x 10^-6) and -0.78 pp under L2 (95% CI [-1.89, +0.25], 95 wins, 80 losses, p = 0.27); cell means are +2.34 against +0.11 pp, best or tied in 48 against 41 of 64 cells, and the non-noise mean is +1.10 against -0.55 pp. Under L2 the overall ECE gap vanishes (-0.0001, p = 0.96) and the best L2 baseline has lower ECE than Ephris in the homophily, query-prior and degree families.
 
 ## Table B13. Robustness summary over the 64 shifted cells (hardened comparison)
 
@@ -592,9 +602,9 @@ Note: E25 reruns the seven feature-based baselines with row-L2-normalized inputs
 | MLP | 68.64 | +19.18 | +70.02 | 7/64 | 0.1533 |
 | LP | 47.34 | +40.49 | +77.70 | 1/64 | 0.1774 |
 
-Note: GCN uses the fixed-protocol baseline run (E3); SAGE, APPNP, MLP, GPRGNN, H2GCN use the hardened E6b run; Ephris and LP are shared.
+Note: GCN uses the fixed-protocol baseline run; SAGE, APPNP, MLP, GPRGNN, H2GCN use the hardened run; Ephris and LP are shared.
 
-## Table B14. Plug-in Brier-optimal fusion vs the grid rule (E12): accuracy (%), decisions, and weight agreement
+## Table B14. Plug-in Brier-optimal fusion vs the grid rule: accuracy (%), decisions, and weight agreement
 
 | group | n cells | Ephris | grid (trigger-free) | plug-in | plug-in + guard | mixture NLL | decisions plug / guard / grid | Spearman(lambda_cv, lambda_hat*) |
 |---|---|---|---|---|---|---|---|---|
@@ -603,9 +613,9 @@ Note: GCN uses the fixed-protocol baseline run (E3); SAGE, APPNP, MLP, GPRGNN, H
 | WebKB (trigger never fires) | 18 | 56.50 | 54.53 | 56.10 | 56.42 | 35.84 | 6 / 1 / 6 | 0.565 |
 | all six graphs, all seeds | 48 | 52.12 | 56.65 | 57.19 | 56.55 | 43.45 | 34 / 20 / 31 | 0.865 |
 
-Note: grid = F2R-CV weight selection applied to every cell without the hand-set trigger; plug-in = lambda_hat* > 0 with lambda = clip(lambda_hat*, 0, 1); guard = plug-in with the out-of-fold accuracy guard described in Section 8.2; mixture NLL = convex log-loss minimiser. Paired differences against Ephris on the citation design seeds: plug-in +8.70 pp (95% CI [+5.23, +12.72], 16/0, p = 4.4 x 10^-4), grid +9.80 pp ([+6.29, +13.68], 15/0, p = 6.6 x 10^-4), plug-in - grid -1.10 pp (p = 0.036); on the held-out seeds: plug-in +7.82 pp ([+4.83, +10.94], 12/0, p = 4.9 x 10^-4), grid +6.39 pp ([+3.00, +9.64], 9/1, p = 0.0059), plug-in - grid +1.43 pp (p = 0.37); on WebKB: grid -1.97 pp ([−5.76, +0.06], p = 0.17), plug-in -0.40 pp ([−1.19, +0.07], p = 0.29). Mean ECE on the citation cells (design / held-out): Ephris 0.0961 / 0.0961, grid 0.0878 / 0.0832, plug-in 0.0825 / 0.0735. Source: `outputs/e12_plugin_fusion.json`, `outputs/e12_stats.json`.
+Note: grid = F2R-CV weight selection applied to every cell without the hand-set trigger; plug-in = lambda_hat* > 0 with lambda = clip(lambda_hat*, 0, 1); guard = plug-in with the out-of-fold accuracy guard described in Section 8.2; mixture NLL = convex log-loss minimiser. Paired differences against Ephris on the citation design seeds: plug-in +8.70 pp (95% CI [+5.23, +12.72], 16/0, p = 4.4 x 10^-4), grid +9.80 pp ([+6.29, +13.68], 15/0, p = 6.6 x 10^-4), plug-in - grid -1.10 pp (p = 0.036); on the held-out seeds: plug-in +7.82 pp ([+4.83, +10.94], 12/0, p = 4.9 x 10^-4), grid +6.39 pp ([+3.00, +9.64], 9/1, p = 0.0059), plug-in - grid +1.43 pp (p = 0.37); on WebKB: grid -1.97 pp ([−5.76, +0.06], p = 0.17), plug-in -0.40 pp ([−1.19, +0.07], p = 0.29). Mean ECE on the citation cells (design / held-out): Ephris 0.0961 / 0.0961, grid 0.0878 / 0.0832, plug-in 0.0825 / 0.0735.
 
-## Table B15. Plug-in rule on Reed98, the seventh graph (E21: C = 2, k in {3, 5}, seeds 42/0/1)
+## Table B15. Plug-in rule on Reed98, the seventh graph (C = 2, k in {3, 5}, seeds 42/0/1)
 
 | arm | mean accuracy (%) | mean ECE |
 |---|---|---|
@@ -623,9 +633,9 @@ Note: grid = F2R-CV weight selection applied to every cell without the hand-set 
 | k = 5, seed 1 | 10 | 2.99 | 1.00 | 49.12 | 52.05 | 52.05 | 52.05 |
 | k = 5, seed 42 | 10 | 0.52 | 0.50 | 49.36 | 51.81 | 51.46 | 49.36 |
 
-Note: Reed98 is binary (h = 0.45, alpha = -0.10) and was not used in any design step; its out-of-fold context has 6 or 10 nodes, the smallest in the study. lambda_hat* exceeds 1 in 4 of 6 cells and is clipped to 1, so the plug-in rule reduces to label propagation there; the rule fires in all 6 cells. Plug-in - Ephris: -0.37 pp (95% CI [-5.14, +4.24], 4 wins / 2 losses, p = 1.0); grid - Ephris: -0.21 pp ([-5.01, +4.47], 4 / 2, p = 1.0). Source: `outputs/e21_reed98.json`, `outputs/e21_reed98_stats.json`.
+Note: Reed98 is binary (h = 0.45, alpha = -0.10) and was not used in any design step; its out-of-fold context has 6 or 10 nodes, the smallest in the study. lambda_hat* exceeds 1 in 4 of 6 cells and is clipped to 1, so the plug-in rule reduces to label propagation there; the rule fires in all 6 cells. Plug-in - Ephris: -0.37 pp (95% CI [-5.14, +4.24], 4 wins / 2 losses, p = 1.0); grid - Ephris: -0.21 pp ([-5.01, +4.47], 4 / 2, p = 1.0).
 
-## Table B16. Per-query adaptive fusion weight (E22) vs the global plug-in rule (48 cells)
+## Table B16. Per-query adaptive fusion weight vs the global plug-in rule (48 cells)
 
 | group | n | Ephris | global plug-in | per-query ridge | per-query bin | per-query oracle | ridge - plug (pp) | bin - plug (pp) |
 |---|---|---|---|---|---|---|---|---|
@@ -634,9 +644,9 @@ Note: Reed98 is binary (h = 0.45, alpha = -0.10) and was not used in any design 
 | WebKB | 18 | 56.64 | 56.21 | 51.02 | 53.61 | 65.74 | -5.19 | -2.60 |
 | all | 48 | 52.17 | 57.23 | 55.35 | 56.82 | 69.13 | -1.88 | -0.41 |
 
-Note: per-query ridge regresses the per-node optimal weight lambda_i on seven label-free observables of a node (LP confidence, LP entropy, backbone confidence, backbone entropy, ||p_L - p_E||, argmax agreement, LP top-two margin), fitted on the pooled out-of-fold nodes of the cell and clipped to [0, 1]; per-query bin uses three quantile bins of the LP margin with per-bin mean lambda_i shrunk to the global mean by n/(n + 5); per-query oracle uses the query labels and is a diagnostic upper bound only. Paired differences against the global plug-in rule: design +0.58 (95% CI [-0.83, +1.74], 13/5, p = 0.17) and +1.31 ([+0.38, +2.15], 15/3, p = 0.0056); held-out -0.62 ([-2.31, +0.94], 5/7, p = 0.52) and +0.30 ([-1.17, +1.84], 6/6, p = 0.96); WebKB -5.19 ([-10.09, -1.94], 1/14, p = 0.001) and -2.60 ([-4.82, -1.03], 2/16, p = 0.001); all 48 cells -1.88 ([-4.04, -0.30], 19/26, p = 0.08) and -0.41 ([-1.51, +0.52], 23/25, p = 0.87). Mean ECE over 48 cells: Ephris 0.1184, global 0.1072, ridge 0.1153, bin 0.1095, oracle 0.1477. Source: `outputs/e22_perquery_lambda.json`, `outputs/e22_stats.json`.
+Note: per-query ridge regresses the per-node optimal weight lambda_i on seven label-free observables of a node (LP confidence, LP entropy, backbone confidence, backbone entropy, ||p_L - p_E||, argmax agreement, LP top-two margin), fitted on the pooled out-of-fold nodes of the cell and clipped to [0, 1]; per-query bin uses three quantile bins of the LP margin with per-bin mean lambda_i shrunk to the global mean by n/(n + 5); per-query oracle uses the query labels and is a diagnostic upper bound only. Paired differences against the global plug-in rule: design +0.58 (95% CI [-0.83, +1.74], 13/5, p = 0.17) and +1.31 ([+0.38, +2.15], 15/3, p = 0.0056); held-out -0.62 ([-2.31, +0.94], 5/7, p = 0.52) and +0.30 ([-1.17, +1.84], 6/6, p = 0.96); WebKB -5.19 ([-10.09, -1.94], 1/14, p = 0.001) and -2.60 ([-4.82, -1.03], 2/16, p = 0.001); all 48 cells -1.88 ([-4.04, -0.30], 19/26, p = 0.08) and -0.41 ([-1.51, +0.52], 23/25, p = 0.87). Mean ECE over 48 cells: Ephris 0.1184, global 0.1072, ridge 0.1153, bin 0.1095, oracle 0.1477.
 
-## Table B17. Plug-in fusion on the large graph (E23: Coauthor-CS; 18,333 nodes, 6,805 features, 15 classes)
+## Table B17. Plug-in fusion on the large graph (Coauthor-CS; 18,333 nodes, 6,805 features, 15 classes)
 
 | arm | mean accuracy (%) | mean macro-F1 (%) | mean ECE |
 |---|---|---|---|
@@ -654,9 +664,9 @@ Note: per-query ridge regresses the per-node optimal weight lambda_i on seven la
 | k = 5, seed 1 | 75 | 0.038 | 0.50 | 87.03 | 85.77 | 87.06 | 69.21 |
 | k = 5, seed 42 | 75 | -0.188 | 0.00 | 88.08 | 88.08 | 88.08 | 88.08 |
 
-Note: six cells (k in {3, 5}, seeds 42/0/1) on Coauthor-CS. The graph has 15 classes, above the 10-way head of the checkpoint, so Ephris decodes with an eight-column ECOC codebook; each cell is therefore run once (3-fold out-of-fold context, n_oof = 45 at k = 3 and 75 at k = 5; n_query = 18,288 and 18,258). The feature homophily is h_feat = 6.647 and the old trigger fires in all six cells. Paired differences: plug-in - Ephris +0.20 pp (95% CI [0.00, +0.57], 3 wins, 0 losses, p = 0.25), grid - Ephris +0.15 pp ([-0.45, +0.74], 2 wins, 1 loss, p = 1.0), plug-in - grid +0.05 pp ([-0.54, +0.66], 3 wins, 1 loss, p = 0.63). lambda_hat* is positive in three cells (0.216, 0.038, 0.014) and negative in three (-0.070, -0.152, -0.188), where clipping to 0 makes the plug-in rule abstain from fusion and coincide with Ephris; it exceeds 1 in none of the six cells, and Spearman(lambda_cv, lambda_hat*) = 0.679. Out-of-fold accuracy is 74.7-88.9% for Ephris against 57.8-66.7% for label propagation. The NLL arm drops to 68.91% because lambda_nll = 1.5 in five cells and -0.5 in one, so clipping to [0, 1] sends it to pure label propagation (five cells) or pure Ephris (one). On this graph the plug-in rule does not lower ECE (0.2077 against 0.1941 for Ephris and 0.2408 for the grid rule). Source: `outputs/e23_coauthor.json`, `outputs/e23_coauthor_stats.json`; script `scripts/e23_coauthor_analyze.py`.
+Note: six cells (k in {3, 5}, seeds 42/0/1) on Coauthor-CS. The graph has 15 classes, above the 10-way head of the checkpoint, so Ephris decodes with an eight-column ECOC codebook; each cell is therefore run once (3-fold out-of-fold context, n_oof = 45 at k = 3 and 75 at k = 5; n_query = 18,288 and 18,258). The feature homophily is h_feat = 6.647 and the old trigger fires in all six cells. Paired differences: plug-in - Ephris +0.20 pp (95% CI [0.00, +0.57], 3 wins, 0 losses, p = 0.25), grid - Ephris +0.15 pp ([-0.45, +0.74], 2 wins, 1 loss, p = 1.0), plug-in - grid +0.05 pp ([-0.54, +0.66], 3 wins, 1 loss, p = 0.63). lambda_hat* is positive in three cells (0.216, 0.038, 0.014) and negative in three (-0.070, -0.152, -0.188), where clipping to 0 makes the plug-in rule abstain from fusion and coincide with Ephris; it exceeds 1 in none of the six cells, and Spearman(lambda_cv, lambda_hat*) = 0.679. Out-of-fold accuracy is 74.7-88.9% for Ephris against 57.8-66.7% for label propagation. The NLL arm drops to 68.91% because lambda_nll = 1.5 in five cells and -0.5 in one, so clipping to [0, 1] sends it to pure label propagation (five cells) or pure Ephris (one). On this graph the plug-in rule does not lower ECE (0.2077 against 0.1941 for Ephris and 0.2408 for the grid rule).
 
-## Table B18. Second backbone: GILT on the budget grid with the plug-in and grid rules (E13)
+## Table B18. Second backbone: GILT on the budget grid with the plug-in and grid rules
 
 | dataset | level | GILT | GILT+LPplug | GILT+F2R-CV | LP | lambda_hat* | lambda_cv | decisions |
 |---|---|---|---|---|---|---|---|---|
@@ -667,9 +677,9 @@ Note: six cells (k in {3, 5}, seeds 42/0/1) on Coauthor-CS. The graph has 15 cla
 | pubmed | k3 | 56.6 | 61.0 | 61.4 | 61.6 | 0.46 | 0.50 | 4/5 |
 | pubmed | k5 | 63.8 | 66.9 | 65.7 | 68.1 | 0.25 | 0.20 | 4/5 |
 
-Note: mean over five seeds (seeds 42, 0, 1, 2, 3); lambda_hat* is the mean closed-form Brier weight and lambda_cv the mean grid weight selected by F2R-CV; decisions = seeds with lambda_hat* > 0. Source: `outputs/e13_gilt_budget.json`.
+Note: mean over five seeds (seeds 42, 0, 1, 2, 3); lambda_hat* is the mean closed-form Brier weight and lambda_cv the mean grid weight selected by F2R-CV; decisions = seeds with lambda_hat* > 0.
 
-## Table B19. Training-free fixes over 104 shifted cells (E4: 13 shifted configs x 4 graphs x 2 seeds)
+## Table B19. Training-free fixes over 104 shifted cells (13 shifted configs x 4 graphs x 2 seeds)
 
 | Method | Acc (%) | ECE | dAcc vs Ephris (pp) | dECE vs Ephris | dAcc vs Ephris-75 (pp) | dECE vs Ephris-75 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -710,7 +720,7 @@ Note: mean over five seeds (seeds 42, 0, 1, 2, 3); lambda_hat* is the mean close
 | pubmed | k3 | 0.158 | 0.130 | 0.046 | 0.177 |
 | pubmed | k5 | 0.171 | 0.098 | 0.107 | 0.163 |
 
-## Table B21. Paired statistics on seven graphs (E6 + E7): Ephris - baseline
+## Table B21. Paired statistics on seven graphs (the hardened suite): Ephris - baseline
 
 | Regime | Baseline | n | dAcc (pp) | 95% CI | wins/losses | p | dECE |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -731,7 +741,7 @@ Note: mean over five seeds (seeds 42, 0, 1, 2, 3); lambda_hat* is the mean close
 | low | H2GCN | 35 | -1.46 | [-4.58, +1.73] | 11/24 | 0.238288 | -0.0521 |
 | low | LP | 35 | +15.65 | [+8.15, +23.40] | 22/13 | 0.002667 | -0.0291 |
 
-## Table B22. Paired statistics under shift (E6b, 64 cells x 3 seeds): Ephris - baseline
+## Table B22. Paired statistics under shift (the hardened run, 64 cells x 3 seeds): Ephris - baseline
 
 | Baseline | n | dAcc (pp) | 95% CI | wins/losses | p | dECE |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -766,11 +776,35 @@ Note: mean over five seeds (seeds 42, 0, 1, 2, 3); lambda_hat* is the mean close
 
 ## Appendix C. Additional figures
 
+![](outputs/figures/fig2_v2_csbm.png)
+
 **Figure B1.** CSBM structure gain. Left: accuracy of Ephris, its no-edge control, the MLP, and GraphSAGE against homophily h at s = 0.5 (C = 3, high budget). Right: structure gain against the discriminant |C h - 1|/(C - 1) for C in {2, 3, 5}.
+
+![](outputs/figures/fig7_v3_phase.png)
+
 **Figure B2.** Finite-context phase diagram at C = 7, s = 0.5. Left: observed structure gain of Ephris over its no-edge control (pp) on the (h, k) grid. Right: reference prediction Delta_ref(alpha, k) of Proposition 3 with no free parameter.
+
+![](outputs/figures/fig8_v3_efficiency.png)
+
 **Figure B3.** Left: reference prediction against observed structure gain for the 200 cells of the CSBM grid, with marker size increasing in k and one marker shape per C. Right: in-context efficiency gap A_C(m_feat(k)) - acc(no-edge) against k for each C.
+
+![](outputs/figures/fig1_v2_baselines.png)
+
 **Figure B4.** Clean accuracy on seven public graphs under high and low label budgets (mean over five seeds; hardened baseline protocol) for Ephris and the strongest hardened baselines (MLP, H2GCN, GPRGNN, GraphSAGE, APPNP); the full set of eight baselines is in Table 6.
+
+![](outputs/figures/fig3_v2_homophily.png)
+
 **Figure B5.** Homophily sweeps on the five core graphs (common target grid h in {0.7, 0.5, 0.3, 0.2}): accuracy of Ephris, GraphSAGE, GCN, and the MLP control.
+
+![](outputs/figures/fig4_v2_shift_families.png)
+
 **Figure B6.** Mean OOD gap by shift family for Ephris and the baselines (four core graphs, hardened baselines for GraphSAGE, APPNP, GPRGNN, H2GCN, and MLP).
+
+![](outputs/figures/fig5_v2_noise_control.png)
+
 **Figure B7.** Normalization control for feature noise on Cora: GCN, GraphSAGE, and MLP under L1, L2, z-score, and PCA-128 input normalization, with Ephris and GILT for reference.
+
+![](outputs/figures/fig6_v2_fixes.png)
+
 **Figure B8.** Training-free correction. Left: Cora low-budget accuracy at k = 3 and k = 5 for Ephris, the matched control Ephris-75, F2, F2R, and F2R-CV (three seeds). Right: distribution of F3's relative ECE change against the matched control across shifted cells.
+

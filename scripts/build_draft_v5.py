@@ -77,6 +77,21 @@ def parse_v4_tables():
 
 
 def clean_note(text):
+    # drop source paths and experiment identifiers carried over from the technical report
+    text = re.sub(r"\s*Source:.*$", "", text, flags=re.M)
+    text = re.sub(r"`outputs/[^`]*`", "", text)
+    text = re.sub(r"outputs/\S+", "", text)
+    for a, b in [("E25 reruns", "the L2 rerun"), ("E6 + E7", "the hardened suite"),
+                 ("E6b, 64 cells", "the hardened run, 64 cells"), ("E3 protocol", "the fixed-protocol run"),
+                 ("E3 (fixed protocol)", "fixed protocol"), ("E6b (hardened)", "hardened"),
+                 ("| E3 |", "| fixed protocol |"), ("fitted on E11", "fitted on the CSBM grid"),
+                 ("from E11", "from the CSBM grid"), ("on E17", "on the independent grid"),
+                 ("on E11", "on the CSBM grid"), ("in E11", "on the CSBM grid")]:
+        text = text.replace(a, b)
+    text = re.sub(r"\(E\d+[a-z]?:\s*([^)]*)\)", r"(\1)", text)
+    text = re.sub(r"\s*\(E\d+[a-z]?\)", "", text)
+    text = re.sub(r"\bE\d+[a-z]?\b", "", text)
+    text = re.sub(r"  +", " ", text)
     for a, b in SECTION_FIX.items():
         text = text.replace(a, b)
     # longest keys first so Table 14b is not eaten by Table 14
@@ -89,6 +104,7 @@ def main():
     parts = [TITLE, "", "## Abstract", "", load("00_abstract.md"), "", KEYWORDS, ""]
     for fname, header in SECTIONS:
         parts += [header, "", load(fname), ""]
+    parts += [load("declarations.md"), ""]
     v4 = open(os.path.join(PAPER, "DRAFT_V4.md"), encoding="utf-8").read()
     refs = v4.split("## References")[1].split("## Figure captions")[0].strip()
     parts += ["## References", "", refs, ""]
@@ -106,7 +122,7 @@ def main():
         if label not in by_key:
             raise RuntimeError("missing appendix table " + label)
         cap, body = by_key[label]
-        rest = cap[len(prefix):].strip()
+        rest = clean_note(cap[len(prefix):].strip())
         body = clean_note(body)
         parts += [f"## Table {label}. {rest}", "", body, ""]
 
@@ -119,7 +135,13 @@ def main():
             if num in (9, 10):
                 continue  # Fig. 1 and Fig. 3 of v5 reuse the v4 boundary and fusion figures
             cap = m.group(2).split("Source:")[0].strip()
+            fm = re.search(r"`outputs/figures/([^`]+?)\.pdf`", line)
+            if not fm:
+                raise RuntimeError("figure file not found for Fig. " + str(num))
+            lines.append("![](outputs/figures/%s.png)" % fm.group(1))
+            lines.append("")
             lines.append(f"**Figure B{num}.** {cap}")
+            lines.append("")
     parts += ["## Appendix C. Additional figures", ""] + lines + [""]
 
     out = os.path.join(PAPER, "DRAFT_V5.md")

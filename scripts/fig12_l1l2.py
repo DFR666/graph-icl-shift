@@ -42,8 +42,9 @@ b.set_yticklabels(ms, fontsize=9)
 b.axvline(0, color="black", lw=0.8)
 b.set_xlabel("L2 - L1 accuracy on 64 shifted cells (pp)")
 b.set_title("(b) Baseline gain from L2 inputs (E25)", fontsize=10)
-for yy, vv in zip(y, v):
-    b.text(vv + 0.25, yy, f"+{vv:.2f}", va="center", fontsize=8)
+for yy, vv, hh in zip(y, v, hi):
+    b.text(vv + hh + 0.18, yy, f"+{vv:.2f}", va="center", fontsize=8)
+b.set_xlim(0, max(vv + hh for vv, hh in zip(v, hi)) + 1.1)
 fig.tight_layout()
 fig.savefig(os.path.join(FIG, "fig12_v5_l1l2.pdf"), bbox_inches="tight")
 fig.savefig(os.path.join(FIG, "fig12_v5_l1l2.png"), dpi=180, bbox_inches="tight")
