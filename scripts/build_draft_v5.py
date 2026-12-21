@@ -1,8 +1,8 @@
 """Assemble paper/DRAFT_V5.md (compressed main text) from paper/v5_parts,
 the references of DRAFT_V4.md, and selected appendix tables relabelled B1..Bn.
 
-Main text: abstract <= 250 words, 10 sections, 5 tables, 3 figures.
-Appendix A: proofs. Appendix B: additional tables. Appendix C: remaining figure captions.
+Main text: abstract <= 250 words (structured), 10 sections, 8 tables, 5 figures.
+Appendix A: proofs. Appendix B: additional tables (21). Appendix C: remaining figures (6).
 """
 import os
 import re
@@ -31,13 +31,15 @@ SECTIONS = [
 ]
 
 # appendix table relabelling: source heading in TABLES_V4.md -> (new label, keep note)
+# Table 3e (real graphs), Table 9b top (per-method L1/L2) and Table A2 (paired shift stats)
+# were promoted to the main text as Tables 3, 5 and 4, so they are not listed here.
 APPENDIX = [
     ("Table 3.", "B1"), ("Table 3b.", "B2"), ("Table 3c.", "B3"), ("Table 3d.", "B4"),
-    ("Table 3e.", "B5"), ("Table 6 (high).", "B6"), ("Table 6 (low).", "B7"), ("Table 7.", "B8"),
-    ("Table 8.", "B9"), ("Table 9.", "B10"), ("Table 11.", "B11"), ("Table 9b.", "B12"),
-    ("Table 10.", "B13"), ("Table 14.", "B14"), ("Table 14b.", "B15"), ("Table 14c.", "B16"),
-    ("Table 14d.", "B17"), ("Table 15.", "B18"), ("Table 12.", "B19"), ("Table 13.", "B20"),
-    ("Table A1.", "B21"), ("Table A2.", "B22"), ("Table A3.", "B23"), ("Table A3b.", "B24"),
+    ("Table 6 (high).", "B5"), ("Table 6 (low).", "B6"), ("Table 7.", "B7"),
+    ("Table 8.", "B8"), ("Table 9.", "B9"), ("Table 11.", "B10"),
+    ("Table 10.", "B11"), ("Table 14.", "B12"), ("Table 14b.", "B13"), ("Table 14c.", "B14"),
+    ("Table 14d.", "B15"), ("Table 15.", "B16"), ("Table 12.", "B17"), ("Table 13.", "B18"),
+    ("Table A1.", "B19"), ("Table A3.", "B20"), ("Table A3b.", "B21"),
 ]
 SECTION_FIX = {
     "Section 8.5": "Section 8.2", "Section 8.4": "Section 8.1", "Section 5.4": "Section 5",
@@ -128,19 +130,22 @@ def main():
 
     figcaps = v4.split("## Figure captions")[1].strip()
     lines = []
+    idx = 0
     for line in figcaps.splitlines():
         m = re.match(r"^\*\*Fig\. (\d+)\.\*\*\s*(.+)$", line.strip())
         if m:
             num = int(m.group(1))
-            if num in (9, 10):
-                continue  # Fig. 1 and Fig. 3 of v5 reuse the v4 boundary and fusion figures
+            # 9 and 10 become main Figs. 5 and 1; 4 and 7 are promoted as main Figs. 2 and 3
+            if num in (4, 7, 9, 10):
+                continue
             cap = m.group(2).split("Source:")[0].strip()
             fm = re.search(r"`outputs/figures/([^`]+?)\.pdf`", line)
             if not fm:
                 raise RuntimeError("figure file not found for Fig. " + str(num))
+            idx += 1
             lines.append("![](outputs/figures/%s.png)" % fm.group(1))
             lines.append("")
-            lines.append(f"**Figure B{num}.** {cap}")
+            lines.append(f"**Figure B{idx}.** {cap}")
             lines.append("")
     parts += ["## Appendix C. Additional figures", ""] + lines + [""]
 

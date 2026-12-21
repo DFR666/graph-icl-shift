@@ -14,7 +14,7 @@ We use seven public node classification graphs (Table 1): five core graphs (Cora
 | Wisconsin | 251 | 575 | 1703 | 5 | 0.178 | 4.58 |
 | Reed98 | 962 | 19293 | 745 | 2 | 0.450 | 40.11 |
 
-Metrics are accuracy, macro-F1, and expected calibration error (ECE) with 15 equal-width bins [45]. The structure gain of a cell is accuracy(full graph) minus accuracy(no-edge control), where the no-edge control is the same model with all edges removed.
+Metrics are accuracy, macro-F1, and expected calibration error (ECE) with 15 equal-width bins [45]. The structure gain of a cell is accuracy(full graph) minus accuracy(no-edge control), where the no-edge control is the same model with all edges removed. Paired comparisons use two-sided Wilcoxon signed-rank tests over (cell, seed) records; where a family of such tests supports one claim, Holm-adjusted p values are reported alongside the raw ones (Section 9.3).
 
 ### 3.2 Backbones and baselines
 

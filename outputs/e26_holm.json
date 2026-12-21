@@ -1,0 +1,344 @@
+{
+ "method": "Holm-Bonferroni within family",
+ "families": {
+  "clean_accuracy": [
+   {
+    "label": "high/GCN",
+    "p": 0.0,
+    "p_holm": 0.0
+   },
+   {
+    "label": "high/GAT",
+    "p": 0.0,
+    "p_holm": 0.0
+   },
+   {
+    "label": "high/SAGE",
+    "p": 2e-06,
+    "p_holm": 1.8e-05
+   },
+   {
+    "label": "high/APPNP",
+    "p": 1e-06,
+    "p_holm": 1.1e-05
+   },
+   {
+    "label": "high/MLP",
+    "p": 0.0,
+    "p_holm": 0.0
+   },
+   {
+    "label": "high/GPRGNN",
+    "p": 1e-06,
+    "p_holm": 1.1e-05
+   },
+   {
+    "label": "high/H2GCN",
+    "p": 0.0,
+    "p_holm": 0.0
+   },
+   {
+    "label": "high/LP",
+    "p": 0.0,
+    "p_holm": 0.0
+   },
+   {
+    "label": "low/GCN",
+    "p": 0.27261,
+    "p_holm": 1.0
+   },
+   {
+    "label": "low/GAT",
+    "p": 0.222356,
+    "p_holm": 1.0
+   },
+   {
+    "label": "low/SAGE",
+    "p": 0.5439,
+    "p_holm": 1.0
+   },
+   {
+    "label": "low/APPNP",
+    "p": 0.195418,
+    "p_holm": 1.0
+   },
+   {
+    "label": "low/MLP",
+    "p": 0.061866,
+    "p_holm": 0.433062
+   },
+   {
+    "label": "low/GPRGNN",
+    "p": 0.294711,
+    "p_holm": 1.0
+   },
+   {
+    "label": "low/H2GCN",
+    "p": 0.238288,
+    "p_holm": 1.0
+   },
+   {
+    "label": "low/LP",
+    "p": 0.002667,
+    "p_holm": 0.021336
+   }
+  ],
+  "clean_ece": [
+   {
+    "label": "high/GCN",
+    "p": 3e-06,
+    "p_holm": 3e-05
+   },
+   {
+    "label": "high/GAT",
+    "p": 0.0,
+    "p_holm": 0.0
+   },
+   {
+    "label": "high/SAGE",
+    "p": 0.0,
+    "p_holm": 0.0
+   },
+   {
+    "label": "high/APPNP",
+    "p": 0.0,
+    "p_holm": 0.0
+   },
+   {
+    "label": "high/MLP",
+    "p": 0.0,
+    "p_holm": 0.0
+   },
+   {
+    "label": "high/GPRGNN",
+    "p": 0.000635,
+    "p_holm": 0.00508
+   },
+   {
+    "label": "high/H2GCN",
+    "p": 0.0,
+    "p_holm": 0.0
+   },
+   {
+    "label": "high/LP",
+    "p": 0.0,
+    "p_holm": 0.0
+   },
+   {
+    "label": "low/GCN",
+    "p": 0.013025,
+    "p_holm": 0.07815
+   },
+   {
+    "label": "low/GAT",
+    "p": 0.001843,
+    "p_holm": 0.012901
+   },
+   {
+    "label": "low/SAGE",
+    "p": 0.13966,
+    "p_holm": 0.312604
+   },
+   {
+    "label": "low/APPNP",
+    "p": 0.078151,
+    "p_holm": 0.312604
+   },
+   {
+    "label": "low/MLP",
+    "p": 0.090215,
+    "p_holm": 0.312604
+   },
+   {
+    "label": "low/GPRGNN",
+    "p": 0.000443,
+    "p_holm": 0.003987
+   },
+   {
+    "label": "low/H2GCN",
+    "p": 0.014366,
+    "p_holm": 0.07815
+   },
+   {
+    "label": "low/LP",
+    "p": 0.20706,
+    "p_holm": 0.312604
+   }
+  ],
+  "shift_accuracy": [
+   {
+    "label": "vs_best",
+    "p": 3e-06,
+    "p_holm": 3e-06
+   },
+   {
+    "label": "GCN",
+    "p": 0.0,
+    "p_holm": 0.0
+   },
+   {
+    "label": "SAGE",
+    "p": 0.0,
+    "p_holm": 0.0
+   },
+   {
+    "label": "APPNP",
+    "p": 0.0,
+    "p_holm": 0.0
+   },
+   {
+    "label": "MLP",
+    "p": 0.0,
+    "p_holm": 0.0
+   },
+   {
+    "label": "GPRGNN",
+    "p": 0.0,
+    "p_holm": 0.0
+   },
+   {
+    "label": "H2GCN",
+    "p": 0.0,
+    "p_holm": 0.0
+   },
+   {
+    "label": "LP",
+    "p": 0.0,
+    "p_holm": 0.0
+   }
+  ],
+  "l2_rerun_accuracy": [
+   {
+    "label": "L2-L1/SAGE",
+    "p": 0.0,
+    "p_holm": 0.0
+   },
+   {
+    "label": "L2-L1/APPNP",
+    "p": 0.004251,
+    "p_holm": 0.008502
+   },
+   {
+    "label": "L2-L1/GPRGNN",
+    "p": 0.0,
+    "p_holm": 0.0
+   },
+   {
+    "label": "L2-L1/H2GCN",
+    "p": 0.0,
+    "p_holm": 0.0
+   },
+   {
+    "label": "L2-L1/MLP",
+    "p": 0.0,
+    "p_holm": 0.0
+   },
+   {
+    "label": "gap/L1",
+    "p": 3e-06,
+    "p_holm": 9e-06
+   },
+   {
+    "label": "gap/L2",
+    "p": 0.267569,
+    "p_holm": 0.267569
+   }
+  ],
+  "l2_rerun_ece": [
+   {
+    "label": "gap/L1",
+    "p": 0.0,
+    "p_holm": 0.0
+   },
+   {
+    "label": "gap/L2",
+    "p": 0.958624,
+    "p_holm": 0.958624
+   }
+  ],
+  "fusion_accuracy": [
+   {
+    "label": "Citation graphs | Ephris+F2R-CV - Ephris",
+    "p": 0.000655,
+    "p_holm": 0.00524
+   },
+   {
+    "label": "Citation graphs | Ephris+LPplug - Ephris",
+    "p": 0.000438,
+    "p_holm": 0.00438
+   },
+   {
+    "label": "Citation graphs | LPplug - F2R-CV",
+    "p": 0.0356,
+    "p_holm": 0.2136
+   },
+   {
+    "label": "Citation graphs | Ephris+F2R-CV - Ephris",
+    "p": 0.00586,
+    "p_holm": 0.04102
+   },
+   {
+    "label": "Citation graphs | Ephris+LPplug - Ephris",
+    "p": 0.000488,
+    "p_holm": 0.004392
+   },
+   {
+    "label": "Citation graphs | LPplug - F2R-CV",
+    "p": 0.365,
+    "p_holm": 1.0
+   },
+   {
+    "label": "WebKB graphs | Ephris+F2R-CV - Ephris",
+    "p": 0.173,
+    "p_holm": 0.865
+   },
+   {
+    "label": "WebKB graphs | Ephris+LPplug - Ephris",
+    "p": 0.285,
+    "p_holm": 1.0
+   },
+   {
+    "label": "WebKB graphs | LPplug - F2R-CV",
+    "p": 0.273,
+    "p_holm": 1.0
+   },
+   {
+    "label": "All six graphs | Ephris+F2R-CV - Ephris",
+    "p": 0.000133,
+    "p_holm": 0.001463
+   },
+   {
+    "label": "All six graphs | Ephris+LPplug - Ephris",
+    "p": 8.65e-06,
+    "p_holm": 0.000104
+   },
+   {
+    "label": "All six graphs | LPplug - F2R-CV",
+    "p": 0.6,
+    "p_holm": 1.0
+   }
+  ],
+  "f2r_accuracy": [
+   {
+    "label": "Ephris-75",
+    "p": 0.005664,
+    "p_holm": 0.022656
+   },
+   {
+    "label": "Ephris+F2",
+    "p": 0.741069,
+    "p_holm": 0.741069
+   },
+   {
+    "label": "Ephris+F2R",
+    "p": 0.231059,
+    "p_holm": 0.693177
+   },
+   {
+    "label": "Ephris+F2R+T",
+    "p": 0.231059,
+    "p_holm": 0.693177
+   }
+  ]
+ }
+}
