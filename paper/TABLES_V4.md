@@ -84,9 +84,9 @@ Note: observed gain = accuracy(Ephris) - accuracy(Ephris-noEdge); prediction = D
 | alpha < 0, k >= 10 | 24 | +3.97 | 4.2% | 0 | 23 |
 | alpha > 0, k <= 5 | 78 | +9.84 | 30.8% | 0 | 54 |
 | alpha > 0, k >= 10 | 52 | +17.24 | 0.0% | 0 | 52 |
-| alpha = 0 (C = 2, h = 0.5) | 10 | +0.26 | 20.0% | 0 | 6 |
+| alpha = 0 (C = 2, h = 0.5) | 10 | +0.26 | 20.0% | 0 | 8 |
 
-Note: cells are means over three seeds; "predicted negative" counts cells where the reference of Proposition 3 is negative; "sign agree" counts cells where the sign of the reference matches the observed sign. Source: `outputs/e11_csbm_grid.json`, `outputs/e11_theory_v3.json`, `outputs/e16_signed_law.json`.
+Note: cells are means over three seeds; the reference of Proposition 3 predicts a non-negative gain (exactly zero at alpha = 0) and never a negative one; "sign agree" counts cells where this non-negative prediction matches the observed sign (overall 151/200 = 75.5%; the ten alpha = 0 cells have a zero prediction and agree in the eight cells with a positive observed gain). Source: `outputs/e11_csbm_grid.json`, `outputs/e11_theory_v3.json`, `outputs/e16_signed_law.json`.
 
 ## Table 3c. Signed boundary and effective-weight inversion (E11)
 
@@ -128,21 +128,21 @@ Note: top: the boundary k* = k0 - slope * alpha is fitted by maximizing sign agr
 
 | predictor | sign accuracy | harmful cells detected | balanced accuracy | MCC |
 |---|---|---|---|---|
-| v3 reference (Proposition 3) | 298/360 (82.8%) | 6/61 (9.8%) | 53.9% | 0.163 |
-| signed boundary (Proposition 5) | 312/360 (86.7%) | 33/61 (54.1%) | 73.9% | 0.509 |
+| unsigned reference (Proposition 3) | 298/360 (82.8%) | 6/61 (9.8%) | 53.9% | 0.163 |
+| semi-empirical boundary (Propositions 4-5) | 312/360 (86.7%) | 33/61 (54.1%) | 73.9% | 0.509 |
 
-Note: the boundary k* = 3.75 - 3.25 alpha is fixed from E11 and not refitted; cells are means over two seeds. A refit on E17 gives k0 = 2.75, slope 6.25, 314/360. The last block compares the two predictors on the same 360 cells (61 harmful); Wilson 95% CI for the signed sign accuracy is [82.8, 89.8] and [92.7, 97.8] for |gain| >= 2 pp. Source: `outputs/e17_boundary_validation.json`, `outputs/e18_boundary_validation.json`, `outputs/e20_law_comparison.json`.
+Note: the semi-empirical boundary k* = 3.75 - 3.25 alpha is fitted on E11 and not refitted; cells are means over two seeds. A refit on E17 gives k0 = 2.75, slope 6.25, 314/360. The last block compares the two predictors on the same 360 cells (61 harmful); Wilson 95% CI for the boundary sign accuracy is [82.8, 89.8] and [92.7, 97.8] for |gain| >= 2 pp. Source: `outputs/e17_boundary_validation.json`, `outputs/e18_boundary_validation.json`, `outputs/e20_law_comparison.json`.
 
 ## Table 3e. Signed boundary on real graphs (E24: six graphs, k in {1, 3, 5, 10, 20})
 
 | graph | C | h | alpha | k* | gain at k = 1 | k = 3 | k = 5 | k = 10 | k = 20 | agree |
 |---|---|---|---|---|---|---|---|---|---|---|
-| cora | 7 | 0.81 | +0.78 | 1.22 | +0.46 | +8.09 | +15.76 | - | - | 2/3 |
-| citeseer | 6 | 0.74 | +0.68 | 1.53 | -0.69 | +5.86 | +7.54 | - | - | 3/3 |
-| pubmed | 3 | 0.80 | +0.70 | 1.47 | +0.51 | +0.01 | -1.25 | - | - | 1/3 |
-| cornell | 5 | 0.12 | -0.10 | 4.06 | +0.94 | -0.40 | +1.27 | +2.51 | +6.52 | 4/5 |
-| texas | 5 | 0.06 | -0.17 | 4.32 | -0.75 | +2.75 | +9.26 | +2.58 | +7.62 | 4/5 |
-| wisconsin | 5 | 0.18 | -0.03 | 3.84 | -1.90 | -0.56 | +0.44 | +0.49 | +2.88 | 5/5 |
+| cora | 7 | 0.81 | +0.78 | 1.22 | +0.46±2.17 | +8.09±5.14 | +15.76±2.67 | - | - | 2/3 |
+| citeseer | 6 | 0.74 | +0.68 | 1.53 | -0.69±2.29 | +5.86±1.99 | +7.54±2.03 | - | - | 3/3 |
+| pubmed | 3 | 0.80 | +0.70 | 1.47 | +0.51±1.32 | +0.01±1.99 | -1.25±1.91 | - | - | 1/3 |
+| cornell | 5 | 0.12 | -0.10 | 4.06 | +0.94±8.19 | -0.40±1.91 | +1.27±1.10 | +2.51±3.71 | +6.52±1.88 | 4/5 |
+| texas | 5 | 0.06 | -0.17 | 4.32 | -0.75±1.81 | +2.75±1.89 | +9.26±9.09 | +2.58±6.54 | +7.62±3.43 | 4/5 |
+| wisconsin | 5 | 0.18 | -0.03 | 3.84 | -1.90±8.76 | -0.56±3.85 | +0.44±2.90 | +0.49±5.51 | +2.88±3.77 | 5/5 |
 
 | region | n | mean gain (pp) | negative |
 |---|---|---|---|
@@ -151,7 +151,7 @@ Note: the boundary k* = 3.75 - 3.25 alpha is fixed from E11 and not refitted; ce
 | alpha > 0, k <= k* | 3 | +0.09 | 33.3% |
 | alpha > 0, k > k* | 6 | +6.00 | 16.7% |
 
-Note: top: gain = accuracy(Ephris) - accuracy(Ephris-noEdge) in pp, mean over 3 (WebKB) or 5 (citation) seeds; alpha = (C h - 1)/(C - 1) from the graph's class count and edge homophily; k* = 3.75 - 3.25 alpha; the boundary predicts a negative gain iff k <= k*; "agree" counts cells whose observed sign matches. The citation graphs were not run at k = 10 and 20; their k = 1 cells (the predicted harm region, k* = 1.22 to 1.53) give +0.46 (Cora), -0.69 (Citeseer) and +0.51 (PubMed) pp. Bottom: sign agreement is 19/24 (79.2%, Wilson 95% CI [59.5, 90.8]), recall on the six negative cells 5/6 (83.3%), specificity 14/18 (77.8%), balanced accuracy 80.6%, MCC 0.547; one-sided Mann-Whitney for alpha < 0 below against above k*, p = 0.0088. Spearman(h_feat, alpha) = 0.903 over the 24 cells (0.771 over the six graphs). Source: `outputs/e14_abstain.json` (k = 3, 5), `outputs/e24_realgraph_boundary.json` (WebKB k = 1, 10, 20), `outputs/e24_realgraph_boundary_cite_k1.json` (citation k = 1), `outputs/e24_realgraph_boundary_stats.json`.
+Note: top: gain = accuracy(Ephris) - accuracy(Ephris-noEdge) in pp, mean ± seed SD over 3 (WebKB) or 5 (citation) seeds; alpha = (C h - 1)/(C - 1) from the graph's class count and edge homophily; k* = 3.75 - 3.25 alpha; the boundary predicts a negative gain iff k <= k*; "agree" counts cells whose observed sign matches. The citation graphs were not run at k = 10 and 20; their k = 1 cells (the predicted harm region, k* = 1.22 to 1.53) give +0.46 (Cora), -0.69 (Citeseer) and +0.51 (PubMed) pp. Bottom: sign agreement is 19/24 (79.2%, Wilson 95% CI [59.5, 90.8]), against 18/24 (75.0%) for a rule that always predicts a gain; recall on the six negative cells 5/6 (83.3%), specificity 14/18 (77.8%), balanced accuracy 80.6%, MCC 0.547; one-sided Mann-Whitney for alpha < 0 below against above k*, p = 0.0088. The six negative cells lose at most 1.9 pp against seed SD of 1.8 to 8.8 pp, and the mean gain below the boundary on the heterophilous graphs (+0.01 pp) is a null effect. Spearman(h_feat, alpha) = 0.903 over the 24 cells (0.771 over the six graphs). Source: `outputs/e14_abstain.json` (k = 3, 5), `outputs/e24_realgraph_boundary.json` (WebKB k = 1, 10, 20), `outputs/e24_realgraph_boundary_cite_k1.json` (citation k = 1), `outputs/e24_realgraph_boundary_stats.json`.
 
 ## Table 4. In-context efficiency gap EG = A_C(m_feat(k)) - acc(no-edge) (pp) by C and k (E11)
 
@@ -319,7 +319,7 @@ Note: GCN uses the fixed-protocol baseline run (E3); SAGE, APPNP, MLP, GPRGNN, H
 | WebKB (trigger never fires) | 18 | 56.50 | 54.53 | 56.10 | 56.42 | 35.84 | 6 / 1 / 6 | 0.565 |
 | all six graphs, all seeds | 48 | 52.12 | 56.65 | 57.19 | 56.55 | 43.45 | 34 / 20 / 31 | 0.865 |
 
-Note: grid = F2R-CV weight selection applied to every cell without the hand-set trigger; plug-in = lambda_hat* > 0 with lambda = clip(lambda_hat*, 0, 1); guard = plug-in with the out-of-fold accuracy guard of Section 3.5; mixture NLL = convex log-loss minimiser. Paired differences against Ephris on the citation design seeds: plug-in +8.70 pp (95% CI [+5.23, +12.72], 16/0, p = 4.4 x 10^-4), grid +9.80 pp ([+6.29, +13.68], 15/0, p = 6.6 x 10^-4), plug-in - grid -1.10 pp (p = 0.036); on the held-out seeds: plug-in +7.82 pp ([+4.83, +10.94], 12/0, p = 4.9 x 10^-4), grid +6.39 pp ([+3.00, +9.64], 9/1, p = 0.0059), plug-in - grid +1.43 pp (p = 0.37); on WebKB: grid -1.97 pp ([−5.76, +0.06], p = 0.17), plug-in -0.40 pp ([−1.19, +0.07], p = 0.29). Mean ECE on the citation cells (design / held-out): Ephris 0.0961 / 0.0961, grid 0.0878 / 0.0832, plug-in 0.0825 / 0.0735. Source: `outputs/e12_plugin_fusion.json`, `outputs/e12_stats.json`.
+Note: grid = F2R-CV weight selection applied to every cell without the hand-set trigger; plug-in = lambda_hat* > 0 with lambda = clip(lambda_hat*, 0, 1); guard = plug-in with the out-of-fold accuracy guard described in Section 8.5; mixture NLL = convex log-loss minimiser. Paired differences against Ephris on the citation design seeds: plug-in +8.70 pp (95% CI [+5.23, +12.72], 16/0, p = 4.4 x 10^-4), grid +9.80 pp ([+6.29, +13.68], 15/0, p = 6.6 x 10^-4), plug-in - grid -1.10 pp (p = 0.036); on the held-out seeds: plug-in +7.82 pp ([+4.83, +10.94], 12/0, p = 4.9 x 10^-4), grid +6.39 pp ([+3.00, +9.64], 9/1, p = 0.0059), plug-in - grid +1.43 pp (p = 0.37); on WebKB: grid -1.97 pp ([−5.76, +0.06], p = 0.17), plug-in -0.40 pp ([−1.19, +0.07], p = 0.29). Mean ECE on the citation cells (design / held-out): Ephris 0.0961 / 0.0961, grid 0.0878 / 0.0832, plug-in 0.0825 / 0.0735. Source: `outputs/e12_plugin_fusion.json`, `outputs/e12_stats.json`.
 
 ## Table 14b. Plug-in rule on Reed98, the seventh graph (E21: C = 2, k in {3, 5}, seeds 42/0/1)
 
@@ -370,7 +370,7 @@ Note: per-query ridge regresses the per-node optimal weight lambda_i on seven la
 | k = 5, seed 1 | 75 | 0.038 | 0.50 | 87.03 | 85.77 | 87.06 | 69.21 |
 | k = 5, seed 42 | 75 | -0.188 | 0.00 | 88.08 | 88.08 | 88.08 | 88.08 |
 
-Note: six cells (k in {3, 5}, seeds 42/0/1) on Coauthor-CS. The graph has 15 classes, above the 10-way head of the checkpoint, so Ephris decodes with an eight-column ECOC codebook and one inference takes 10 to 12 minutes; each cell is therefore run once (3-fold out-of-fold context, n_oof = 45 at k = 3 and 75 at k = 5; n_query = 18,288 and 18,258). The feature homophily is h_feat = 6.647 and the old trigger fires in all six cells. Paired differences: plug-in - Ephris +0.20 pp (95% CI [0.00, +0.57], 3 wins, 0 losses, p = 0.25), grid - Ephris +0.15 pp ([-0.45, +0.74], 2 wins, 1 loss, p = 1.0), plug-in - grid +0.05 pp ([-0.54, +0.66], 3 wins, 1 loss, p = 0.63). lambda_hat* is positive in three cells (0.216, 0.038, 0.014) and negative in three (-0.070, -0.152, -0.188), where clipping to 0 makes the plug-in rule abstain from fusion and coincide with Ephris; it exceeds 1 in none of the six cells, and Spearman(lambda_cv, lambda_hat*) = 0.679. Out-of-fold accuracy is 74.7-88.9% for Ephris against 57.8-66.7% for label propagation. The NLL arm drops to 68.91% because lambda_nll = 1.5 in five cells and -0.5 in one, so clipping to [0, 1] sends it to pure label propagation (five cells) or pure Ephris (one). On this graph the plug-in rule does not lower ECE (0.2077 against 0.1941 for Ephris and 0.2408 for the grid rule). Source: `outputs/e23_coauthor.json`, `outputs/e23_coauthor_stats.json`; script `scripts/e23_coauthor_analyze.py`.
+Note: six cells (k in {3, 5}, seeds 42/0/1) on Coauthor-CS. The graph has 15 classes, above the 10-way head of the checkpoint, so Ephris decodes with an eight-column ECOC codebook; each cell is therefore run once (3-fold out-of-fold context, n_oof = 45 at k = 3 and 75 at k = 5; n_query = 18,288 and 18,258). The feature homophily is h_feat = 6.647 and the old trigger fires in all six cells. Paired differences: plug-in - Ephris +0.20 pp (95% CI [0.00, +0.57], 3 wins, 0 losses, p = 0.25), grid - Ephris +0.15 pp ([-0.45, +0.74], 2 wins, 1 loss, p = 1.0), plug-in - grid +0.05 pp ([-0.54, +0.66], 3 wins, 1 loss, p = 0.63). lambda_hat* is positive in three cells (0.216, 0.038, 0.014) and negative in three (-0.070, -0.152, -0.188), where clipping to 0 makes the plug-in rule abstain from fusion and coincide with Ephris; it exceeds 1 in none of the six cells, and Spearman(lambda_cv, lambda_hat*) = 0.679. Out-of-fold accuracy is 74.7-88.9% for Ephris against 57.8-66.7% for label propagation. The NLL arm drops to 68.91% because lambda_nll = 1.5 in five cells and -0.5 in one, so clipping to [0, 1] sends it to pure label propagation (five cells) or pure Ephris (one). On this graph the plug-in rule does not lower ECE (0.2077 against 0.1941 for Ephris and 0.2408 for the grid rule). Source: `outputs/e23_coauthor.json`, `outputs/e23_coauthor_stats.json`; script `scripts/e23_coauthor_analyze.py`.
 
 ## Table 15. Second backbone: GILT on the budget grid with the plug-in and grid rules (E13)
 

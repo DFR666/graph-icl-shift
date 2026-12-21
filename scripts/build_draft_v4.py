@@ -28,7 +28,7 @@ def main():
 
     # 1. title
     old_title = "# When Does Graph Structure Help Graph In-Context Learning? A Finite-Context Law and a Principled Fusion Rule"
-    new_title = "# When Does Graph Structure Hurt Graph In-Context Learning? A Signed Finite-Context Law and a Principled Fusion Rule"
+    new_title = "# When Does Graph Structure Hurt Graph In-Context Learning? A Semi-Empirical Signed Boundary and a Principled Fusion Rule"
     assert old_title in s
     s = s.replace(old_title, new_title, 1)
 
@@ -42,19 +42,22 @@ def main():
     key = "Structure substitutes for labels when the context is small, and that is where a training-free correction has something to correct."
     assert key in s
     signed_par = (
-        "\n\n**A signed law: structure can hurt.** The reference of Proposition 3 is sign-adaptive and "
+        "\n\n**A signed boundary: structure can hurt.** The reference of Proposition 3 is sign-adaptive and "
         "therefore non-negative, but the pretrained model is not: its propagation is learned on "
-        "homophilous pretraining graphs. Propositions 4 and 5 model this prior-locked propagator and "
-        "predict that the graph hurts when the neighbor signal is anti-aligned (alpha < 0) and the "
-        "context is too small to identify the sign. The 3000-run grid confirms the prediction: structure "
+        "homophilous pretraining graphs. Propositions 4 and 5 model this prior-locked propagator: the graph "
+        "hurts when the neighbor signal is anti-aligned (alpha < 0) and the context is too small to "
+        "identify the sign, and with finite context the effective weight stays anti-aligned until the "
+        "context exceeds k* = k_0 ln(1 + b_0/|b*|). The 3000-run grid confirms the prediction: structure "
         "loses to its own no-edge control in 61% of the cells with alpha < 0 and k <= 5 (mean -2.95 pp), "
-        "against 4% of the same cells at k >= 10 (+3.97 pp). A linear boundary k* = 3.75 - 3.25 alpha "
-        "predicts the sign of the observed gain in 173 of 200 cells (125 of 132 with |gain| >= 2 pp) and "
+        "against 4% of the same cells at k >= 10 (+3.97 pp). On that grid the boundary is well "
+        "approximated by the semi-empirical line k* = 3.75 - 3.25 alpha, fitted with two constants, which "
+        "reproduces the observed sign in 173 of 200 cells in sample (125 of 132 with |gain| >= 2 pp) and "
         "transfers to held-out signal scale and class count at 81-84%. An inversion of the observed "
         "accuracy locates the mechanism: at small k the effective neighbor weight has the wrong sign "
-        "relative to the sign-adaptive optimum, and it is corrected later when alpha < 0. On an "
-        "independent grid with new seeds, budgets and class counts the same fixed boundary predicts "
-        "312 of 360 signs (237 of 247 with |gain| >= 2 pp)."
+        "relative to the sign-adaptive optimum, and it is corrected later when alpha < 0. Out of sample, "
+        "on an independent grid with new seeds, budgets and class counts, the fixed boundary predicts "
+        "312 of 360 signs (86.7%, against 83.1% for always predicting a gain; 237 of 247 with "
+        "|gain| >= 2 pp; on the 61 harmful cells recall 54.1%, MCC 0.509)."
     )
     s = s.replace(key, key + signed_par, 1)
 
@@ -63,16 +66,17 @@ def main():
     c1 = s.find("\n\n", c0)
     assert c0 > 0 and c1 > c0
     contributions = (
-        "**Contributions.** First, we give a signed finite-context theory of graph ICL: two first-moment "
+        "**Contributions.** First, we give a finite-context theory of graph ICL: two first-moment "
         "propositions for the discriminant alpha (Propositions 1 and 2), a finite-context proposition that "
         "adds the prototype-estimation variance V(k) and the (C - 1)/k penalty (Proposition 3), two "
-        "propositions that model a prior-locked propagator and predict the sign boundary "
+        "propositions that model a prior-locked propagator and give the sign boundary "
         "k* = k_0 ln(1 + b_0/|b*|) (Propositions 4 and 5), and a Brier-optimal fusion proposition with a "
         "closed-form weight and an automatic fusion test (Proposition 6) (Section 4). Second, we test the "
         "theory on a 3000-run CSBM grid: the sign-adaptive reference is quantitative for k >= 10 and fails "
-        "for k <= 5, the signed boundary predicts the sign of the gain in 173 of 200 cells (125 of 132 "
-        "with |gain| >= 2 pp), and the harm region alpha < 0 with small k is where the feature-channel "
-        "headroom that edges can fill is largest; the fixed boundary predicts 312 of 360 signs on an "
+        "for k <= 5, the semi-empirical line k* = 3.75 - 3.25 alpha (two constants fitted on the grid) "
+        "reproduces the observed sign in 173 of 200 cells in sample (125 of 132 with |gain| >= 2 pp), and "
+        "the harm region alpha < 0 with small k is where the feature-channel headroom that edges can fill "
+        "is largest; out of sample, with the constants fixed, the boundary predicts 312 of 360 signs on an "
         "independent grid with new seeds, budgets and class counts (Section 5.4). Third, we provide a hardened stress test "
         "over seven graphs, eight baselines, and six shift families, with paired statistics and a "
         "normalization control (Sections 6 and 7). Fourth, we derive and evaluate a training-free fusion "
@@ -137,10 +141,11 @@ def main():
              "point closest to 1/C, and is monotone in |alpha| within each C. Second, the finite-context term "
              "of Proposition 3 is confirmed quantitatively for k >= 10 (Spearman 0.966, MAE 3.64 pp) and "
              "fails for k <= 5 (Spearman 0.251, MAE 8.84 pp), so the reference has a boundary that is itself "
-             "predicted by the (C - 1)/k penalty. Third, the sign of the gain obeys the signed boundary of "
-             "Proposition 5: it agrees with the observed sign in 173 of 200 cells (125 of 132 with "
-             "|gain| >= 2 pp), and the harm region alpha < 0 with k <= 5 is where structure loses to its own "
-             "no-edge control (61% of cells, mean -2.95 pp, against 4% at k >= 10). Fourth, the in-context "
+             "predicted by the (C - 1)/k penalty. Third, the sign of the gain follows the semi-empirical "
+             "boundary: with two constants fitted on the grid, the line k* = 3.75 - 3.25 alpha reproduces "
+             "the observed sign in 173 of 200 cells in sample (125 of 132 with |gain| >= 2 pp), and the "
+             "harm region alpha < 0 with k <= 5 is where structure loses to its own no-edge control (61% of "
+             "cells, mean -2.95 pp, against 4% at k >= 10). Fourth, the in-context "
              "efficiency gap is largest in the failing regime, which identifies low context as the place "
              "where the graph can substitute for labels and where a training-free correction has something "
              "to correct.")
@@ -151,7 +156,7 @@ def main():
     h85 = "### 8.5 From a grid to a rule: the Brier-optimal plug-in fusion"
     assert h85 in s
     s8 = (
-        "**The trigger region through the signed law.** The trigger of F2R and F2R-CV was fixed a priori from "
+        "**The trigger region through the signed boundary.** The trigger of F2R and F2R-CV was fixed a priori from "
         "observable quantities: a small context (2 <= k_hat <= 5), at least three classes, and a feature "
         "homophily ratio h_feat >= 1.5. Proposition 4 explains why these conditions select a useful region. A "
         "high feature homophily is a label-free proxy for alpha > 0, and a small k places the predictor below "
@@ -169,7 +174,7 @@ def main():
         "control is +0.62 pp over Ephris (7 of 10 cells), which is the graph with the highest feature "
         "homophily (h_feat = 3.80), where the harm region is thin; even there the no-edge control remains "
         "9.0 pp below label propagation (55.9 against 64.8; `outputs/e14_abstain.json`). Abstention "
-        "from the graph is therefore not a free lunch; what the signed law supports is abstention from "
+        "from the graph is therefore not a free lunch; what the signed boundary supports is abstention from "
         "fusion, which the sign condition of Proposition 6 already provides."
     )
     s = s.replace(h85, s8 + "\n\n" + h85, 1)
@@ -228,7 +233,7 @@ def main():
         "**Large graph (E23: Coauthor-CS).** Coauthor-CS (18,333 nodes, 6,805 features, 15 classes, "
         "homophily 0.808) is the only graph in the study large enough to test the rule at scale. Because "
         "15 classes exceed the 10-way head of the checkpoint, Ephris decodes with an eight-column ECOC "
-        "codebook and one inference takes 10 to 12 minutes, so the six cells (k in {3, 5}, seeds 42/0/1; "
+        "codebook, so the six cells (k in {3, 5}, seeds 42/0/1; "
         "Table 14d; `outputs/e23_coauthor.json`) are run once each, with out-of-fold contexts of 45 and 75 "
         "nodes. The plug-in rule averages 84.51% against 84.31% for Ephris (+0.20 pp, 95% CI [0.00, +0.57], "
         "3 wins, 0 losses, p = 0.25), the grid rule 84.47% (+0.15 pp, 2 wins, 1 loss) and the NLL arm "
@@ -251,20 +256,23 @@ def main():
     key_d = "points to a second mechanism, denoising by aggregation, that a first-moment analysis does not capture."
     assert key_d in s
     disc = (
-        "\n\n**A signed law.** The two regimes of Section 5.2 are a projection of a single signed boundary. "
-        "Proposition 4 shows that a prior-locked propagator loses when the neighbor signal is anti-aligned, "
-        "and Proposition 5 locates the crossover at k* = k_0 ln(1 + b_0/|b*|), which on the grid is the line "
-        "k* = 3.75 - 3.25 alpha. The harm is not a small effect: structure loses to its own no-edge control "
-        "in 61% of the cells with alpha < 0 and k <= 5, while the same cells at k >= 10 are positive in 96% "
-        "of cases. The effective-weight inversion locates the mechanism: at small k the inferred weight has "
-        "the wrong sign relative to the sign-adaptive optimum, and it is corrected later for alpha < 0 than "
-        "for alpha > 0. Two consequences follow. For evaluation, graph ICL should be characterized by the "
-        "sign of the discriminant and not only by its magnitude: alpha < 0 with a small context is a "
-        "different regime from small |alpha|. For pretraining, the prior that helps on homophilous graphs is "
-        "a liability on heterophilous graphs when the context is short, which suggests augmenting synthetic "
-        "pretraining with anti-aligned graphs and short contexts. The boundary is not an artifact of "
-        "the grid on which it was fitted: on an independent 1440-run grid with new seeds, new budgets "
-        "and new class counts the fixed line predicts 312 of 360 signs (237 of 247 with |gain| >= 2 pp)."
+        "\n\n**A semi-empirical signed boundary.** The two regimes of Section 5.2 are a projection of a "
+        "single boundary. Proposition 4 shows that a prior-locked propagator loses when the neighbor "
+        "signal is anti-aligned (alpha < 0 and alpha^2 <= tau^2), and Proposition 5 gives the crossover "
+        "k* = k_0 ln(1 + b_0/|b*|), which on the grid is well approximated by the empirical line "
+        "k* = 3.75 - 3.25 alpha, fitted with two constants. The harm is not a small effect: structure loses "
+        "to its own no-edge control in 61% of the cells with alpha < 0 and k <= 5, while the same cells at "
+        "k >= 10 are positive in 96% of cases. The effective-weight inversion locates the mechanism: at "
+        "small k the inferred weight has the wrong sign relative to the sign-adaptive optimum, and it is "
+        "corrected later for alpha < 0 than for alpha > 0. Two consequences follow. For evaluation, graph "
+        "ICL should be characterized by the sign of the discriminant and not only by its magnitude: "
+        "alpha < 0 with a small context is a different regime from small |alpha|. For pretraining, the "
+        "prior that helps on homophilous graphs is a liability on heterophilous graphs when the context is "
+        "short, which suggests augmenting synthetic pretraining with anti-aligned graphs and short "
+        "contexts. The boundary is not an artifact of the grid on which it was fitted: out of sample, on "
+        "an independent 1440-run grid with new seeds, new budgets and new class counts, the fixed line "
+        "predicts 312 of 360 signs (86.7%, against 83.1% for always predicting a gain; 237 of 247 with "
+        "|gain| >= 2 pp; on the 61 harmful cells recall 54.1%, MCC 0.509)."
     )
     s = s.replace(key_d, key_d + disc, 1)
 
@@ -272,17 +280,23 @@ def main():
     key_l = "which would require pooling contexts from several graphs or a hierarchical prior over lambda."
     assert key_l in s
     lim = (
-        " (viii) The signed boundary of Proposition 5 is calibrated on the E11 grid: the constants k_0 = 3.75 "
-        "and slope 3.25 are fitted, the transfer within E11 is 81-84% sign accuracy, and a fixed-boundary "
-        "test on the independent E17 grid (new seeds, budgets and class counts) gives 312/360 = 86.7% "
-        "(237/247 with |gain| >= 2 pp). A refit on E17 gives the same accuracy with a different slope "
-        "(k_0 = 2.75, slope 6.25), so the level of the boundary is better identified than its slope, and the "
-        "effective-weight inversion is model-based. The harm region has been tested on the CSBM grid "
-        "(E11, E17) and, with the fixed constants, on six real graphs at k in {1, 3, 5, 10, 20} (E24: "
-        "19/24 signs, 79.2%; below the boundary on the heterophilous graphs the mean gain is +0.01 pp "
-        "with 67% negative cells against +3.73 pp and none negative above it, p = 0.0088), where the harm "
-        "is shallow (at most 1.9 pp) and the citation graphs were not run at k = 10, 20; alpha itself "
-        "needs labels, and the label-free feature homophily ranks the six graphs in the same order "
+        " (viii) The signed boundary is semi-empirical: Proposition 5 fixes the functional form "
+        "k* = k_0 ln(1 + b_0/|b*|) only under alpha < 0 and alpha^2 <= tau^2, and the line "
+        "k* = 3.75 - 3.25 alpha is fitted on the E11 grid with two constants (in-sample sign agreement "
+        "173/200). The cells with alpha^2 > tau^2 (for example C = 2, h = 0.1, alpha = -0.8, observed gain "
+        "+13.8 and +14.8 pp at k = 10 and 20) lie outside the condition of Proposition 5 and are covered "
+        "only by the empirical line. Out of sample, the transfer within E11 is 81-84% sign accuracy, and a "
+        "fixed-boundary test on the independent E17 grid (new seeds, budgets and class counts) gives "
+        "312/360 = 86.7% against 83.1% for always predicting a gain (237/247 with |gain| >= 2 pp; on the "
+        "61 harmful cells recall 54.1%, MCC 0.509). A refit on E17 gives the same accuracy with a different "
+        "slope (k_0 = 2.75, slope 6.25), so the level of the boundary is better identified than its slope, "
+        "and the effective-weight inversion is model-based. The harm region has been tested on the CSBM "
+        "grid (E11, E17) and, with the fixed constants, on six real graphs at k in {1, 3, 5, 10, 20} (E24: "
+        "19/24 signs, 79.2%, against 75.0% for always predicting a gain; below the boundary on the "
+        "heterophilous graphs the mean gain is +0.01 pp with 67% negative cells against +3.73 pp and none "
+        "negative above it, p = 0.0088), where the harm is shallow (at most 1.9 pp against seed SD of 1.8 "
+        "to 8.8 pp on the six negative cells) and the citation graphs were not run at k = 10, 20; alpha "
+        "itself needs labels, and the label-free feature homophily ranks the six graphs in the same order "
         "(Spearman 0.903 over the 24 cells, 0.771 per graph) but is only a proxy for its sign (Section 8.4)."
     )
     lim7 = (
@@ -300,11 +314,20 @@ def main():
     )
     lim9 = (
         " (xi) The large-graph test (E23: Coauthor-CS, 15 classes) covers six cells at k in {3, 5} with "
-        "three seeds and one run per cell, because the eight-column ECOC decoder makes a single inference "
-        "take 10 to 12 minutes; there the plug-in rule is safe (never below Ephris, +0.20 pp, 3 wins and "
-        "0 losses) and abstains in three cells, but it does not lower ECE (0.2077 against 0.1941 for Ephris)."
+        "three seeds and one run per cell, because the eight-column ECOC decoder makes each cell expensive; "
+        "there the plug-in rule is safe (never below Ephris, +0.20 pp, 3 wins and 0 losses) and abstains "
+        "in three cells, but it does not lower ECE (0.2077 against 0.1941 for Ephris)."
     )
-    s = s.replace(key_l, key_l + lim + lim7 + lim8 + lim9, 1)
+    lim10 = (
+        " (xii) The evidence base is narrow in several respects: the only backbone that is competitive "
+        "throughout is Ephris (GILT is weaker, reproduces the published numbers only partly, and collapses "
+        "on WebKB); the baselines are trained from scratch on the 9 to 21 context nodes; the shift suite "
+        "covers four graphs, two of which (Cornell, Texas) have 183 nodes and an accuracy granularity of "
+        "0.55 pp; the F2R-CV gain of +10.06 pp rests on six triggered cells (18 records) whose trigger "
+        "region was identified in the same budget cells; and the paired tests are reported without "
+        "family-wise correction."
+    )
+    s = s.replace(key_l, key_l + lim + lim7 + lim8 + lim9 + lim10, 1)
 
     # 13. conclusion
     old_c1 = ("Proposition 3 adds the prototype-estimation variance V(k) = L^2 + 2 mu^2/k + 2 d/k + d/k^2 and "
@@ -313,8 +336,10 @@ def main():
               "fusing.")
     new_c1 = ("Proposition 3 adds the prototype-estimation variance V(k) = L^2 + 2 mu^2/k + 2 d/k + d/k^2 and "
               "predicts the gain of the graph over features with no free parameter; Proposition 4 shows that a "
-              "prior-locked positive propagator loses whenever alpha < 0, Proposition 5 turns this into the "
-              "sign boundary k* = 3.75 - 3.25 alpha, and Proposition 6 gives the Brier-optimal fusion weight "
+              "prior-locked positive propagator loses whenever alpha < 0 and alpha^2 <= tau^2 (and, when "
+              "alpha^2 > tau^2, below a threshold weight), Proposition 5 gives the functional form of the "
+              "sign boundary, which on the CSBM grid is well approximated by the empirical line "
+              "k* = 3.75 - 3.25 alpha (two fitted constants), and Proposition 6 gives the Brier-optimal fusion weight "
               "lambda* and the condition lambda* > 0 under which fusing beats not fusing.")
     assert old_c1 in s
     s = s.replace(old_c1, new_c1, 1)
@@ -323,13 +348,15 @@ def main():
               "boundary at k <= 5 (Spearman 0.251, MAE 8.84 pp), and shows that the headroom that edges can "
               "fill is largest in the failing regime.")
     new_c2 = ("A 3000-run CSBM grid confirms the reference for k >= 10 (Spearman 0.966, MAE 3.64 pp), locates "
-              "its failure at k <= 5 (Spearman 0.251, MAE 8.84 pp), shows that the sign of the gain follows "
-              "the boundary k* = 3.75 - 3.25 alpha in 173 of 200 cells (125 of 132 with |gain| >= 2 pp), with "
+              "its failure at k <= 5 (Spearman 0.251, MAE 8.84 pp), shows that the semi-empirical boundary "
+              "k* = 3.75 - 3.25 alpha reproduces the sign of the gain in 173 of 200 cells in sample "
+              "(125 of 132 with |gain| >= 2 pp), with "
               "structure losing to its own no-edge control in 61% of the cells with alpha < 0 and k <= 5 "
               "against 4% at k >= 10, shows that the headroom that edges can fill is largest in the "
               "failing regime, and, on an independent 1440-run grid with new seeds, budgets and class "
-              "counts, predicts 312 of 360 signs (237 of 247 with |gain| >= 2 pp), and, with the fixed constants on "
-              "six real graphs at k in {1, 3, 5, 10, 20}, predicts 19 of 24 signs (79.2%), with the "
+              "counts, predicts 312 of 360 signs (86.7%, against 83.1% for always predicting a gain; "
+              "237 of 247 with |gain| >= 2 pp), and, with the fixed constants on "
+              "six real graphs at k in {1, 3, 5, 10, 20}, predicts 19 of 24 signs (79.2%, against 75.0%), with the "
               "harm region below the boundary on the heterophilous graphs (+0.01 pp, 67% negative) "
               "separated from the region above it (+3.73 pp, none negative, p = 0.0088).")
     assert old_c2 in s
@@ -345,10 +372,9 @@ def main():
               "takes more than 11 minutes on our hardware; we note this in the limitations.")
     assert old_ds in s
     new_ds = ("An eighth graph, Coauthor-CS (18333 nodes, 6805 features, 15 classes, homophily 0.808), is "
-              "used only for the large-graph test of the plug-in fusion rule (Section 8.5, E23): a single "
-              "Ephris inference takes 10 to 12 minutes on our hardware because 15 classes exceed the 10-way "
-              "head of the checkpoint and trigger an eight-column ECOC decoder, so the graph is run at "
-              "k in {3, 5} with three seeds (six cells).")
+              "used only for the large-graph test of the plug-in fusion rule (Section 8.5, E23): 15 classes "
+              "exceed the 10-way head of the checkpoint and trigger an eight-column ECOC decoder, so the "
+              "graph is run at k in {3, 5} with three seeds (six cells).")
     s = s.replace(old_ds, new_ds, 1)
 
     old_l3 = ("(iii) The shift comparison with hardened baselines covers four graphs and three seeds; "
@@ -366,6 +392,64 @@ def main():
                "rule is safe and mostly abstains: lambda_hat* stays in [-0.19, 0.22], it never falls below "
                "Ephris, and it gains +0.20 pp with three wins and no losses.")
     s = s.replace(old_c3b, new_c3b, 1)
+
+    # 16. reviewer fixes: consistency, references, protocol paragraphs
+    fixes = [
+        ("(-0.19 pp)", "(-0.20 pp)"),
+        ("(-9.21 pp)", "(-9.20 pp)"),
+        ("(-13.10 pp", "(-13.09 pp"),
+        ("and its clean ECE is the lowest of all methods on four of five graphs (0.028 on Cora, 0.050 on Reed98, 0.086 on Wisconsin, 0.088 on Texas, 0.100 on Cornell).",
+         "and its clean ECE is the lowest of all methods on three of the five graphs (0.028 on Cora, 0.086 on Wisconsin, 0.100 on Cornell; on Texas GraphSAGE reaches 0.084 against 0.088, and on Reed98 GCN and LP reach 0.045 and 0.042 against 0.050)."),
+        ("(F3a) loses only 0.07 pp relative to Ephris-75", "(F3a) gains 0.07 pp relative to Ephris-75"),
+        ("and five seeds: design seeds 42, 0, 1 and held-out seeds 2 and 3, which were not used to fix any part of the protocol.",
+         "with five seeds on the three citation graphs and three seeds on the WebKB graphs: design seeds 42, 0, 1 and held-out seeds 2 and 3, which were not used to fix the fusion rule (they were used for baseline hyper-parameter selection in Sections 6 and 7)."),
+        ("We implement the rule as stated in Section 3.5:", "We implement the rule as stated in the fusion protocol at the end of this subsection:"),
+        ("meets the G4 criterion", "meets a practical criterion"),
+        ("untuned protocol used in our earlier version:", "untuned protocol:"),
+        ("the out-of-fold guard of Section 3.5 reduces the false positives further", "the out-of-fold guard described at the end of this subsection reduces the false positives further"),
+    ]
+    for a, b in fixes:
+        assert s.count(a) == 1, a[:60]
+        s = s.replace(a, b, 1)
+
+    # move the two misplaced protocol paragraphs from Section 3.6 to their sections
+    ph_i = s.find("**Phase-diagram grid (Section 5.2).**")
+    fu_i = s.find("**Fusion protocol (Section 8.5).**")
+    assert 0 < ph_i < fu_i
+    ph = s[ph_i:s.find("\n\n", ph_i)]
+    fu = s[fu_i:s.find("\n\n", fu_i)]
+    block = "\n\n---\n\n" + ph + "\n\n" + fu + "\n\n---\n\n"
+    assert s.count(block) == 1
+    s = s.replace(block, "\n\n---\n\n", 1)
+    h53 = "### 5.3 The in-context efficiency factor"
+    h86 = "### 8.6 A second backbone: GILT"
+    assert s.count(h53) == 1 and s.count(h86) == 1
+    s = s.replace(h53, ph + "\n\n" + h53, 1)
+    s = s.replace(h86, fu + "\n\n" + h86, 1)
+
+    # references [1]-[7] and [56]
+    old_refs = (
+        "[1] Lee, et al. Ephris: Message Passing Does More with Less for In-Context Learning on Graphs. arXiv:2609.37057, 2026.\n\n"
+        "[2] GILT: An LLM-Free, Tuning-Free Graph Foundational Model for In-Context Learning. arXiv:2510.04567, 2025.\n\n"
+        "[3] Node4All: A Universal Graph Model for Node-Level Tasks. arXiv:2607.17272, KDD 2026.\n\n"
+        "[4] NodePFN: A Prior-Data Fitted Network for Graph Node-Level Tasks. arXiv:2604.19028, 2026.\n\n"
+        "[5] Acacia: A Graph Foundation Model Trained from Scratch on Web Graphs. arXiv:2609.30894, 2026.\n\n"
+        "[6] GTAlign: Surprisingly Simple and Effective Multi-Domain Graph Foundation Model through Graph-to-Table Alignment. arXiv:2607.11374, 2026.\n\n"
+        "[7] NodeGround: A Node Classification Benchmark in the Graph Foundation Model Era. arXiv:2609.39673, 2026."
+    )
+    new_refs = (
+        "[1] Lee, D., Lee, J., Jeong, M., Shin, K., Yoo, J. Message Passing Does More with Less for In-Context Learning on Graphs (Ephris). arXiv:2609.37057, 2026.\n\n"
+        "[2] Ma, W., Wang, Y., Wang, X., Zou, L., Zhang, M. GILT: An LLM-Free, Tuning-Free Graph Foundational Model for In-Context Learning. arXiv:2510.04567, 2025.\n\n"
+        "[3] Lee, D., Yoo, J. Node4All: Learning Node Representation Beyond Datasets. arXiv:2607.17272, KDD 2026.\n\n"
+        "[4] Choi, J., Kim, J., Kang, W., Park, N. Learning Posterior Predictive Distributions for Node Classification from Synthetic Graph Priors (NodePFN). arXiv:2604.19028, ICLR 2026.\n\n"
+        "[5] Sato, R. Training Graph Foundation Models on The Web Graph (Acacia). arXiv:2609.30894, 2026.\n\n"
+        "[6] Hu, C., Liao, T., Lan, G., Zhang, X., Li, J., Cui, P., Zhang, Z. Surprisingly Simple and Effective Multi-Domain Graph Foundation Model through Graph-to-Table Alignment (GTAlign). arXiv:2607.11374, 2026.\n\n"
+        "[7] Lee, J., Lee, D., Jeong, M., Yoo, J. NodeGround: A Node Classification Benchmark in the Graph Foundation Model Era. arXiv:2609.39673, 2026."
+    )
+    assert s.count(old_refs) == 1
+    s = s.replace(old_refs, new_refs, 1)
+    assert s.count("DiPasquio") == 1
+    s = s.replace("DiPasquio", "DiPasquale", 1)
 
     # 14. Fig. 10 caption
     fig10 = (

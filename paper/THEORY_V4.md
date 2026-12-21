@@ -6,11 +6,11 @@ fusion proposition of `THEORY_V3.md` is Proposition 6 in the manuscript) and rec
 empirical validation on the 3000-run E11 grid (`outputs/e16_signed_law.json`), the
 independent E17/E18 grid (`outputs/e17_boundary_validation.json`), the Monte Carlo check
 of Propositions 4-5 (`outputs/e19_props45_check.json`), the comparison against the
-v3 reference (`outputs/e20_law_comparison.json`) and the two scope results of the
+unsigned reference (`outputs/e20_law_comparison.json`) and the two scope results of the
 plug-in fusion rule (E21 Reed98, `outputs/e21_reed98_stats.json`; E22 per-query
 weights, `outputs/e22_stats.json`).
 
-## 0. Why a signed law
+## 0. Why a signed boundary
 
 Proposition 3 compares a plug-in prototype classifier that uses the graph
 channel *optimally* (including the sign of the discriminant) with a feature-only
@@ -131,11 +131,11 @@ Equation (3) predicts gain > 0 iff k > k*.
 | alpha < 0, k >= 10 | 24 | +3.97 | 4.2% | 0 | 23 |
 | alpha > 0, k <= 5 | 78 | +9.84 | 30.8% | 0 | 54 |
 | alpha > 0, k >= 10 | 52 | +17.24 | 0.0% | 0 | 52 |
-| alpha = 0 (C = 2, h = 0.5) | 10 | +0.26 | 20.0% | 0 | 6 |
+| alpha = 0 (C = 2, h = 0.5) | 10 | +0.26 | 20.0% | 0 | 8 |
 
 Proposition 3 predicts a non-negative gain in all 200 cells and is therefore
 right about the sign only when the gain is positive; its sign agreement is
-143/200 (71.5%).  The harm is concentrated where Proposition 5 places it:
+151/200 (75.5%).  The harm is concentrated where Proposition 5 places it:
 alpha < 0 with small k (61% negative), while the same cells at k >= 10 are
 positive in 96% of cases.
 
@@ -200,7 +200,7 @@ negative cells (n = 32), k in {6, 8} has +1.21 pp and 28.1%, and k >= 12 has
 to 1.2% at k >= 12.  A refit on E17 gives k0 = 2.75, slope 6.25, 314/360: the level
 of the boundary generalizes, its slope is less tightly identified.
 
-## 4d. Harmful-cell detection: signed boundary against the v3 reference (E20)
+## 4d. Harmful-cell detection: signed boundary against the unsigned reference (E20)
 
 Sign accuracy over all cells is dominated by the positive majority (299 of the 360
 E17 cells have gain > 0), so a non-negative reference is right by default.  The
@@ -209,12 +209,12 @@ discriminating test is the 61 harmful cells (gain < 0).  On the same 360 E17 cel
 
 | predictor | sign accuracy | predicted negative | harmful detected | balanced accuracy | MCC |
 |---|---|---|---|---|---|
-| v3 reference (Prop. 3, non-negative) | 298/360 (82.8%) | 12 | 6/61 (recall 9.8%) | 53.9% | 0.163 |
+| unsigned reference (Prop. 3, non-negative) | 298/360 (82.8%) | 12 | 6/61 (recall 9.8%) | 53.9% | 0.163 |
 | signed boundary (Eq. 3, fixed) | 312/360 (86.7%) | 52 | 33/61 (recall 54.1%) | 73.9% | 0.509 |
 
 Wilson 95% intervals for the E17 sign accuracy are [82.8, 89.8] for the signed
-boundary and [78.5, 86.3] for the v3 reference; for |gain| >= 2 pp they are
-[92.7, 97.8] (237/247).  The signed law is not merely more accurate on average; it
+boundary and [78.5, 86.3] for the unsigned reference; for |gain| >= 2 pp they are
+[92.7, 97.8] (237/247).  The semi-empirical boundary is not merely more accurate on average; it
 is the only one of the two that locates the harm region at all (precision 33/52 =
 63.5% against 6/12 = 50.0% for the reference).
 
@@ -284,7 +284,7 @@ script `e24_realgraph_analyze.py`.
 
 Coauthor-CS (18,333 nodes, 6,805 features, 15 classes, homophily 0.808) is the largest graph in
 the study.  Because 15 classes exceed the 10-way head of the checkpoint, Ephris decodes with an
-eight-column ECOC codebook, so one inference takes 10 to 12 minutes and each cell is run once
+eight-column ECOC codebook, so each cell is run once
 (3-fold out-of-fold context, n_oof = 45 at k = 3 and 75 at k = 5).  Six cells (k in {3, 5},
 seeds 42/0/1): Ephris 84.31%, grid 84.47%, plug-in 84.51%, NLL 68.91% mean accuracy.  plug-in -
 Ephris = +0.20 pp (95% CI [0.00, +0.57], 3 wins / 0 losses, p = 0.25); grid - Ephris +0.15 pp
@@ -297,7 +297,7 @@ and 75 the weight stays inside [0, 1], the counterpart of the Reed98 overshoot a
 10.  Source: `outputs/e23_coauthor.json`, `outputs/e23_coauthor_stats.json`; script
 `e23_coauthor_analyze.py`.
 
-## 5. What the signed law adds
+## 5. What the semi-empirical boundary adds
 
 1. It explains why Proposition 3 fails at low context: the model's effective
    weight is anti-aligned with the optimum until the context is large enough,
@@ -310,9 +310,11 @@ and 75 the weight stays inside [0, 1], the counterpart of the Reed98 overshoot a
 
 ## 6. Caveats
 
-(i) The boundary (3) is calibrated on the grid; k_0^emp and s^emp are not
-derived from first principles.  Proposition 5 fixes the functional form (2), not
-the constants.  The fixed-boundary test on E17 gives 86.7% sign accuracy, so the
+(i) The boundary (3) is semi-empirical: it is calibrated on the grid, and
+k_0^emp and s^emp are not derived from first principles.  Proposition 5 fixes
+the functional form (2), not the constants, and only under alpha < 0 and
+alpha^2 <= tau^2; cells with alpha^2 > tau^2 (C = 2, h = 0.1, observed gain
++13.8 and +14.8 pp at k = 10 and 20) are covered only by the fitted line.  The fixed-boundary test on E17 gives 86.7% sign accuracy, so the
 level generalizes, but a refit changes the slope (6.25), so the slope is not
 tightly identified.  (ii) The Gaussian reference A_C(m; 1/2) is an approximation
 (Remark 3.3), and at k = 1 it over-predicts the gain even for positive alpha.

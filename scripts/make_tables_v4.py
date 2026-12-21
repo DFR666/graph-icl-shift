@@ -25,6 +25,8 @@ def main():
     block3 = open(os.path.join(PARTS, "tables_14c.md"), encoding="utf-8").read().strip()
     block4 = open(os.path.join(PARTS, "tables_14d.md"), encoding="utf-8").read().strip()
     s = s.replace("## Table 15.", block2 + "\n\n" + block3 + "\n\n" + block4 + "\n\n## Table 15.", 1)
+    assert s.count("the out-of-fold accuracy guard of Section 3.5") == 1
+    s = s.replace("the out-of-fold accuracy guard of Section 3.5", "the out-of-fold accuracy guard described in Section 8.5", 1)
     out = os.path.join(PAPER, "TABLES_V4.md")
     open(out, "w", encoding="utf-8").write(s)
     print("wrote", out, "chars", len(s))

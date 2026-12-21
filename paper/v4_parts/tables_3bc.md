@@ -6,9 +6,9 @@
 | alpha < 0, k >= 10 | 24 | +3.97 | 4.2% | 0 | 23 |
 | alpha > 0, k <= 5 | 78 | +9.84 | 30.8% | 0 | 54 |
 | alpha > 0, k >= 10 | 52 | +17.24 | 0.0% | 0 | 52 |
-| alpha = 0 (C = 2, h = 0.5) | 10 | +0.26 | 20.0% | 0 | 6 |
+| alpha = 0 (C = 2, h = 0.5) | 10 | +0.26 | 20.0% | 0 | 8 |
 
-Note: cells are means over three seeds; "predicted negative" counts cells where the reference of Proposition 3 is negative; "sign agree" counts cells where the sign of the reference matches the observed sign. Source: `outputs/e11_csbm_grid.json`, `outputs/e11_theory_v3.json`, `outputs/e16_signed_law.json`.
+Note: cells are means over three seeds; the reference of Proposition 3 predicts a non-negative gain (exactly zero at alpha = 0) and never a negative one; "sign agree" counts cells where this non-negative prediction matches the observed sign (overall 151/200 = 75.5%; the ten alpha = 0 cells have a zero prediction and agree in the eight cells with a positive observed gain). Source: `outputs/e11_csbm_grid.json`, `outputs/e11_theory_v3.json`, `outputs/e16_signed_law.json`.
 
 ## Table 3c. Signed boundary and effective-weight inversion (E11)
 
@@ -50,7 +50,7 @@ Note: top: the boundary k* = k0 - slope * alpha is fitted by maximizing sign agr
 
 | predictor | sign accuracy | harmful cells detected | balanced accuracy | MCC |
 |---|---|---|---|---|
-| v3 reference (Proposition 3) | 298/360 (82.8%) | 6/61 (9.8%) | 53.9% | 0.163 |
-| signed boundary (Proposition 5) | 312/360 (86.7%) | 33/61 (54.1%) | 73.9% | 0.509 |
+| unsigned reference (Proposition 3) | 298/360 (82.8%) | 6/61 (9.8%) | 53.9% | 0.163 |
+| semi-empirical boundary (Propositions 4-5) | 312/360 (86.7%) | 33/61 (54.1%) | 73.9% | 0.509 |
 
-Note: the boundary k* = 3.75 - 3.25 alpha is fixed from E11 and not refitted; cells are means over two seeds. A refit on E17 gives k0 = 2.75, slope 6.25, 314/360. The last block compares the two predictors on the same 360 cells (61 harmful); Wilson 95% CI for the signed sign accuracy is [82.8, 89.8] and [92.7, 97.8] for |gain| >= 2 pp. Source: `outputs/e17_boundary_validation.json`, `outputs/e18_boundary_validation.json`, `outputs/e20_law_comparison.json`.
+Note: the semi-empirical boundary k* = 3.75 - 3.25 alpha is fitted on E11 and not refitted; cells are means over two seeds. A refit on E17 gives k0 = 2.75, slope 6.25, 314/360. The last block compares the two predictors on the same 360 cells (61 harmful); Wilson 95% CI for the boundary sign accuracy is [82.8, 89.8] and [92.7, 97.8] for |gain| >= 2 pp. Source: `outputs/e17_boundary_validation.json`, `outputs/e18_boundary_validation.json`, `outputs/e20_law_comparison.json`.
