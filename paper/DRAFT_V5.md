@@ -237,7 +237,7 @@ On the stress test, graph ICL is not fragile under structural shift, but its mar
 
 ## Declarations
 
-**Data and code availability.** All datasets are public benchmarks. The code, the shift operators, the fusion rule and every result file reported in this paper are available in the accompanying repository (graph-icl-shift), and all tables and figures can be regenerated from the recorded JSON files.
+**Data and code availability.** All datasets are public benchmarks. The code, the shift operators, the fusion rule and every result file reported in this paper are available at https://github.com/DFR666/graph-icl-shift, and all tables and figures can be regenerated from the recorded JSON files.
 
 **Competing interests.** The author declares no competing interests.
 
